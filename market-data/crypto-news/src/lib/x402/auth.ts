@@ -14,12 +14,19 @@
 import { type NextRequest, NextResponse } from 'next/server';
 import { paymentProxy } from '@x402/next';
 import { withX402 as withX402Next } from '@x402/next';
-import type { HTTPRequestContext, RouteConfig as X402RouteConfig } from '@x402/core/server';
+import {
+  x402HTTPResourceServer,
+  type HTTPAdapter,
+  type HTTPProcessResult,
+  type HTTPRequestContext,
+  type RouteConfig as X402RouteConfig,
+} from '@x402/core/server';
 import { x402Server } from './server';
-import { createRoutes, getRoutePrice } from './routes';
+import { createRoutes, createRoutesConfig, getRoutePrice } from './routes';
+import { createLogger } from '@/lib/logger';
 import { validateApiKey, checkRateLimit as checkKvRateLimit, type ApiKeyData } from '@/lib/api-keys';
 import { API_TIERS, API_PRICING, PREMIUM_PRICING, type PremiumEndpoint } from './pricing';
-import { PAYMENT_ADDRESS, CURRENT_NETWORK, getAcceptedAssets, IS_PRODUCTION } from './config';
+import { PAYMENT_ADDRESS, CURRENT_NETWORK, getAcceptedAssets, getNetworkDisplayName, IS_PRODUCTION } from './config';
 
 // =============================================================================
 // TYPE DEFINITIONS
@@ -256,9 +263,9 @@ export async function hybridAuthMiddleware(
     request.headers.get('Payment');
 
   if (paymentSignature) {
-    // Payment signature present - let x402 middleware handle verification
-    // The paymentProxy middleware will verify the signature and process payment
-    return null;
+    // Payment signature present - verify and settle it with the facilitator
+    // before granting access. Nothing upstream of the route does this.
+    return verifyAndSettlePayment(request, endpoint, price, paymentSignature);
   }
 
   // 3. No authentication provided
@@ -294,23 +301,121 @@ function extractApiKeyFromAdapter(adapter: { getHeader(name: string): string | u
   return null;
 }
 
-/**
- * Extract API key from request headers (for hybridAuthMiddleware)
- * Supports multiple header formats for compatibility
- */
-function extractApiKey(headers: Headers): string | null {
-  // X-API-Key header (preferred)
-  const xApiKey = headers.get('X-API-Key');
-  if (xApiKey) return xApiKey;
+// =============================================================================
+// PAYMENT VERIFICATION
+// =============================================================================
 
-  // Authorization: Bearer token (if it's an API key)
-  const authHeader = headers.get('Authorization');
-  if (authHeader?.startsWith('Bearer ')) {
-    const token = authHeader.slice(7);
-    if (token.startsWith('cda_')) return token;
+const log = createLogger('x402-auth');
+
+let paymentServer: x402HTTPResourceServer | null = null;
+let paymentServerReady: Promise<x402HTTPResourceServer> | null = null;
+
+/**
+ * Lazily build and initialize the HTTP resource server used to verify and
+ * settle payment signatures. Initialization fetches the facilitator's
+ * supported kinds; a failed attempt is not cached so the next request retries.
+ */
+function getPaymentServer(): Promise<x402HTTPResourceServer> {
+  if (!paymentServerReady) {
+    paymentServerReady = (async () => {
+      paymentServer ??= new x402HTTPResourceServer(x402Server, createRoutesConfig());
+      await paymentServer.initialize();
+      return paymentServer;
+    })().catch((error: unknown) => {
+      paymentServerReady = null;
+      throw error;
+    });
+  }
+  return paymentServerReady;
+}
+
+function createNextAdapter(request: NextRequest): HTTPAdapter {
+  return {
+    getHeader: (name) => request.headers.get(name) ?? undefined,
+    getMethod: () => request.method,
+    getPath: () => request.nextUrl.pathname,
+    getUrl: () => request.url,
+    getAcceptHeader: () => request.headers.get('accept') ?? '',
+    getUserAgent: () => request.headers.get('user-agent') ?? '',
+    getQueryParams: () => Object.fromEntries(request.nextUrl.searchParams.entries()),
+  };
+}
+
+function paymentUnavailableResponse(): NextResponse {
+  return NextResponse.json(
+    {
+      error: 'Payment Verification Unavailable',
+      message: 'The payment facilitator could not be reached. Retry shortly or use an API key.',
+      code: 'PAYMENT_VERIFICATION_UNAVAILABLE',
+    },
+    { status: 503, headers: { 'Retry-After': '30' } }
+  );
+}
+
+function paymentErrorResponse(result: Extract<HTTPProcessResult, { type: 'payment-error' }>): NextResponse {
+  const { status, headers, body, isHtml } = result.response;
+  if (isHtml) {
+    return new NextResponse(typeof body === 'string' ? body : '', {
+      status,
+      headers: { ...headers, 'Content-Type': 'text/html; charset=utf-8' },
+    });
+  }
+  return NextResponse.json(body ?? {}, { status, headers });
+}
+
+/**
+ * Verify a payment signature against the route's requirements and settle it
+ * on-chain via the facilitator. Returns null only after settlement succeeds.
+ * Fails closed: facilitator errors yield 503, invalid payments yield 402.
+ */
+async function verifyAndSettlePayment(
+  request: NextRequest,
+  endpoint: string,
+  price: string | null,
+  paymentSignature: string
+): Promise<NextResponse | null> {
+  const context: HTTPRequestContext = {
+    adapter: createNextAdapter(request),
+    path: request.nextUrl.pathname,
+    method: request.method,
+    paymentHeader: paymentSignature,
+  };
+
+  let result: HTTPProcessResult;
+  let server: x402HTTPResourceServer;
+  try {
+    server = await getPaymentServer();
+    result = await server.processHTTPRequest(context);
+  } catch (error) {
+    log.error('Payment verification failed', error);
+    return paymentUnavailableResponse();
   }
 
-  return null;
+  if (result.type === 'payment-error') {
+    return paymentErrorResponse(result);
+  }
+
+  if (result.type === 'no-payment-required') {
+    return price ? create402Response(endpoint, price) : null;
+  }
+
+  try {
+    const settlement = await server.processSettlement(result.paymentPayload, result.paymentRequirements);
+    if (settlement.success) {
+      return null;
+    }
+    return NextResponse.json(
+      {
+        error: 'Payment Settlement Failed',
+        message: settlement.errorReason,
+        code: 'PAYMENT_SETTLEMENT_FAILED',
+      },
+      { status: 402 }
+    );
+  } catch (error) {
+    log.error('Payment settlement failed', error);
+    return paymentUnavailableResponse();
+  }
 }
 
 /**
@@ -358,6 +463,7 @@ export function create402Response(endpoint: string, price: string): NextResponse
     mimeType: 'application/json',
     paymentNonce: requestId,
   }));
+  const networks = [...new Set(accepts.map((a) => a.network))];
 
   const paymentRequirements = {
     x402Version: 2,
@@ -377,7 +483,7 @@ export function create402Response(endpoint: string, price: string): NextResponse
       price: price,
       priceUSDC: priceInUSDC,
       endpoint: endpoint,
-      supportedNetworks: accepts.map((a) => a.network),
+      supportedNetworks: networks,
       authentication: {
         methods: [
           {
@@ -393,7 +499,7 @@ export function create402Response(endpoint: string, price: string): NextResponse
           {
             type: 'x402',
             description: 'Pay per request with USDC - no rate limits',
-            networks: ['Base Mainnet', 'Base Sepolia'],
+            networks: networks.map(getNetworkDisplayName),
             price: price,
             docs: 'https://docs.x402.org',
           },
@@ -410,7 +516,7 @@ export function create402Response(endpoint: string, price: string): NextResponse
         'X-Network': CURRENT_NETWORK,
         'WWW-Authenticate': `X402 realm="${endpoint}"`,
         'X-X402-Version': '2',
-        'X-Accepts-Networks': 'eip155:8453,eip155:84532',
+        'X-Accepts-Networks': networks.join(','),
       },
     }
   );

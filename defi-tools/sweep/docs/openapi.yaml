@@ -259,6 +259,8 @@ paths:
           description: Quote not found
         '410':
           description: Quote expired
+        '503':
+          description: Payment verification or settlement unavailable or pending; retry after the Retry-After interval
 
   /api/sweep/preview:
     post:
@@ -888,9 +890,12 @@ components:
     X402PaymentRequired:
       type: object
       properties:
-        x402Version:
-          type: integer
-          example: 1
+        error:
+          type: string
+          example: Payment required
+        code:
+          type: string
+          example: PAYMENT_REQUIRED
         accepts:
           type: array
           items:
@@ -914,6 +919,21 @@ components:
                 type: string
               description:
                 type: string
+              mimeType:
+                type: string
+                example: application/json
+              maxTimeoutSeconds:
+                type: integer
+              extra:
+                type: object
+                description: EIP-712 domain of the asset, used to sign the authorization
+                properties:
+                  name:
+                    type: string
+                    example: USD Coin
+                  version:
+                    type: string
+                    example: '2'
 
     # ============================================================
     # DeFi Schemas

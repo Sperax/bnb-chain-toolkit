@@ -44,6 +44,14 @@ const SUPPORTED_TOKENS: Record<string, {
   },
 };
 
+const ERC20_TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+
+interface RpcLog {
+  address: string;
+  topics: string[];
+  data: string;
+}
+
 // RPC endpoints
 const RPC_ENDPOINTS: Record<string, string> = {
   "base-sepolia": "https://sepolia.base.org",
@@ -222,8 +230,15 @@ export async function verifyPayment(
   error?: string;
 }> {
   const rpc = RPC_ENDPOINTS[network];
-  if (!rpc) {
+  const token = SUPPORTED_TOKENS[network];
+  if (!rpc || !token) {
     return { valid: false, receipt: null, error: `Unsupported network: ${network}` };
+  }
+  if (!/^\d+$/.test(expectedAmount)) {
+    return { valid: false, receipt: null, error: "expectedAmount must be an integer amount in USDC base units" };
+  }
+  if (!/^0x[0-9a-fA-F]{40}$/.test(expectedTo)) {
+    return { valid: false, receipt: null, error: "expectedTo must be an EVM address" };
   }
   
   try {
@@ -260,16 +275,31 @@ export async function verifyPayment(
       return { valid: false, receipt: null, error: "Transaction failed" };
     }
     
-    // Decode ERC20 transfer to verify amount and recipient
-    // For a proper implementation, we'd decode the transfer logs
+    const recipientTopic = `0x${expectedTo.slice(2).toLowerCase().padStart(64, "0")}`;
+    const paid = (txReceipt.logs as RpcLog[])
+      .filter(
+        (log) =>
+          log.address.toLowerCase() === token.address.toLowerCase() &&
+          log.topics[0] === ERC20_TRANSFER_TOPIC &&
+          log.topics[2]?.toLowerCase() === recipientTopic
+      )
+      .reduce((sum, log) => sum + BigInt(log.data), 0n);
+    
+    if (paid < BigInt(expectedAmount)) {
+      return {
+        valid: false,
+        receipt: null,
+        error: `Transaction transfers ${paid} ${token.symbol} base units to ${expectedTo}, expected at least ${expectedAmount}`,
+      };
+    }
     
     const receipt: PaymentReceipt = {
       transactionHash,
       network,
       from: tx.from,
       to: expectedTo,
-      amount: expectedAmount,
-      currency: "USDC",
+      amount: paid.toString(),
+      currency: token.symbol,
       timestamp: new Date().toISOString(),
       blockNumber: Number(BigInt(txReceipt.blockNumber)),
       status: "confirmed",

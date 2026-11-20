@@ -8,8 +8,8 @@
 import { eq, sql, and, desc } from "drizzle-orm";
 import { getDb, apiCredits, apiCreditTransactions } from "../../db/index.js";
 import { getRedis } from "../../utils/redis.js";
-import { checkUsdcTransfer, getUsdcBalance } from "./index.js";
-import type { Address } from "viem";
+import { PaymentVerificationUnavailableError, getUsdcDepositFromTx } from "./index.js";
+import { isAddress, type Address, type Hex } from "viem";
 
 // Credit constants
 const CREDIT_CACHE_PREFIX = "credits:";
@@ -23,6 +23,13 @@ const MAX_CREDIT_BALANCE_CENTS = 1000000;
 
 // Credit expiry (90 days in milliseconds)
 const CREDIT_EXPIRY_MS = 90 * 24 * 60 * 60 * 1000;
+
+// Redis key guarding each deposit transaction against double crediting
+const DEPOSIT_TX_PREFIX = "credits:tx:";
+
+const TX_HASH_PATTERN = /^0x[0-9a-fA-F]{64}$/;
+
+const USDC_MICROS_PER_CENT = 10_000n;
 
 // Transaction types
 export type CreditTransactionType =
@@ -66,7 +73,12 @@ export async function getCredits(walletAddress: string): Promise<CreditBalance> 
   const cached = await redis.get(cacheKey);
 
   if (cached) {
-    return JSON.parse(cached) as CreditBalance;
+    const parsed = JSON.parse(cached) as CreditBalance;
+    return {
+      ...parsed,
+      expiresAt: parsed.expiresAt ? new Date(parsed.expiresAt) : null,
+      lastUpdated: new Date(parsed.lastUpdated),
+    };
   }
 
   // Query database
@@ -105,6 +117,10 @@ export async function getCredits(walletAddress: string): Promise<CreditBalance> 
   return balance;
 }
 
+async function invalidateCreditCache(normalizedAddress: string): Promise<void> {
+  await getRedis().del(`${CREDIT_CACHE_PREFIX}${normalizedAddress}`);
+}
+
 /**
  * Check if wallet has sufficient credits
  */
@@ -114,7 +130,10 @@ export async function checkCredits(walletAddress: string): Promise<number> {
 }
 
 /**
- * Deduct credits from wallet
+ * Deduct credits from wallet.
+ *
+ * The balance check and the decrement run as one conditional UPDATE, so
+ * concurrent requests can never spend the same credits twice.
  */
 export async function deductCredits(
   walletAddress: string,
@@ -123,68 +142,135 @@ export async function deductCredits(
 ): Promise<{ success: boolean; newBalance: number; error?: string }> {
   const normalizedAddress = walletAddress.toLowerCase();
 
+  if (!Number.isSafeInteger(amountCents) || amountCents <= 0) {
+    return { success: false, newBalance: 0, error: "Invalid deduction amount" };
+  }
+
   try {
     const db = getDb();
 
-    // Get current balance with lock
-    const result = await db
-      .select()
-      .from(apiCredits)
-      .where(eq(apiCredits.walletAddress, normalizedAddress))
-      .limit(1);
+    const newBalance = await db.transaction(async (tx) => {
+      const updated = await tx
+        .update(apiCredits)
+        .set({
+          balanceCents: sql`(${apiCredits.balanceCents}::bigint - ${amountCents})::text`,
+          updatedAt: new Date(),
+        } as any)
+        .where(
+          and(
+            eq(apiCredits.walletAddress, normalizedAddress),
+            sql`${apiCredits.balanceCents}::bigint >= ${amountCents}`
+          )
+        )
+        .returning({ balanceCents: apiCredits.balanceCents });
 
-    if (result.length === 0) {
-      return { success: false, newBalance: 0, error: "No credit balance found" };
+      if (updated.length === 0) {
+        return null;
+      }
+
+      const balanceAfter = parseInt(updated[0].balanceCents);
+
+      await tx.insert(apiCreditTransactions).values({
+        walletAddress: normalizedAddress,
+        type: "deduction",
+        amountCents: (-amountCents).toString(),
+        balanceAfter: balanceAfter.toString(),
+        endpoint,
+        description: `API request: ${endpoint}`,
+      } as any);
+
+      return balanceAfter;
+    });
+
+    if (newBalance === null) {
+      return { success: false, newBalance: 0, error: "Insufficient credits" };
     }
 
-    const currentBalance = parseInt(result[0].balanceCents || "0");
-
-    if (currentBalance < amountCents) {
-      return {
-        success: false,
-        newBalance: currentBalance,
-        error: "Insufficient credits",
-      };
-    }
-
-    const newBalance = currentBalance - amountCents;
-
-    // Update balance
-    await db
-      .update(apiCredits)
-      .set({
-        balanceCents: newBalance.toString(),
-        updatedAt: new Date(),
-      } as any)
-      .where(eq(apiCredits.walletAddress, normalizedAddress));
-
-    // Record transaction
-    await db.insert(apiCreditTransactions).values({
-      walletAddress: normalizedAddress,
-      type: "deduction",
-      amountCents: (-amountCents).toString(),
-      balanceAfter: newBalance.toString(),
-      endpoint,
-      description: `API request: ${endpoint}`,
-    } as any);
-
-    // Invalidate cache
-    const redis = getRedis();
-    await redis.del(`${CREDIT_CACHE_PREFIX}${normalizedAddress}`);
+    await invalidateCreditCache(normalizedAddress);
 
     return { success: true, newBalance };
   } catch (error) {
     console.error("[Credits] Deduction error:", error);
-    return {
-      success: false,
-      newBalance: 0,
-      error: error instanceof Error ? error.message : "Deduction failed",
-    };
+    return { success: false, newBalance: 0, error: "Deduction failed" };
   }
 }
 
 /**
- * Add credits to wallet (from USDC deposit)
+ * Atomically add cents to a wallet balance and record the ledger entry.
+ * Creates the balance row when missing and refuses to exceed the maximum balance.
+ */
+async function applyCredit(
+  normalizedAddress: string,
+  amountCents: number,
+  type: "deposit" | "refund",
+  txHash: string | undefined,
+  description: string
+): Promise<{ success: boolean; newBalance: number; error?: string }> {
+  const maxBalanceError = `Maximum credit balance is $${(MAX_CREDIT_BALANCE_CENTS / 100).toFixed(2)}`;
+
+  if (amountCents > MAX_CREDIT_BALANCE_CENTS) {
+    return { success: false, newBalance: 0, error: maxBalanceError };
+  }
+
+  try {
+    const db = getDb();
+    const now = new Date();
+    const expiresAt = new Date(now.getTime() + CREDIT_EXPIRY_MS);
+
+    const newBalance = await db.transaction(async (tx) => {
+      const upserted = await tx
+        .insert(apiCredits)
+        .values({
+          walletAddress: normalizedAddress,
+          balanceCents: amountCents.toString(),
+          expiresAt,
+          createdAt: now,
+          updatedAt: now,
+        } as any)
+        .onConflictDoUpdate({
+          target: apiCredits.walletAddress,
+          set: {
+            balanceCents: sql`(${apiCredits.balanceCents}::bigint + ${amountCents})::text`,
+            expiresAt,
+            updatedAt: now,
+          } as any,
+          setWhere: sql`${apiCredits.balanceCents}::bigint + ${amountCents} <= ${MAX_CREDIT_BALANCE_CENTS}`,
+        })
+        .returning({ balanceCents: apiCredits.balanceCents });
+
+      if (upserted.length === 0) {
+        return null;
+      }
+
+      const balanceAfter = parseInt(upserted[0].balanceCents);
+
+      await tx.insert(apiCreditTransactions).values({
+        walletAddress: normalizedAddress,
+        type,
+        amountCents: amountCents.toString(),
+        balanceAfter: balanceAfter.toString(),
+        txHash,
+        description,
+      } as any);
+
+      return balanceAfter;
+    });
+
+    if (newBalance === null) {
+      return { success: false, newBalance: 0, error: maxBalanceError };
+    }
+
+    await invalidateCreditCache(normalizedAddress);
+
+    return { success: true, newBalance };
+  } catch (error) {
+    console.error("[Credits] Add credits error:", error);
+    return { success: false, newBalance: 0, error: "Failed to add credits" };
+  }
+}
+
+/**
+ * Add credits to wallet (from a verified USDC deposit)
  */
 export async function addCredits(
   walletAddress: string,
@@ -192,94 +278,21 @@ export async function addCredits(
   txHash?: string,
   description?: string
 ): Promise<{ success: boolean; newBalance: number; error?: string }> {
-  const normalizedAddress = walletAddress.toLowerCase();
-
-  try {
-    if (amountCents < MIN_DEPOSIT_CENTS) {
-      return {
-        success: false,
-        newBalance: 0,
-        error: `Minimum deposit is $${(MIN_DEPOSIT_CENTS / 100).toFixed(2)}`,
-      };
-    }
-
-    const db = getDb();
-
-    // Get or create credit record
-    const existing = await db
-      .select()
-      .from(apiCredits)
-      .where(eq(apiCredits.walletAddress, normalizedAddress))
-      .limit(1);
-
-    let newBalance: number;
-    const expiresAt = new Date(Date.now() + CREDIT_EXPIRY_MS);
-
-    if (existing.length === 0) {
-      // Create new credit record
-      newBalance = amountCents;
-
-      if (newBalance > MAX_CREDIT_BALANCE_CENTS) {
-        return {
-          success: false,
-          newBalance: 0,
-          error: `Maximum credit balance is $${(MAX_CREDIT_BALANCE_CENTS / 100).toFixed(2)}`,
-        };
-      }
-
-      await db.insert(apiCredits).values({
-        walletAddress: normalizedAddress,
-        balanceCents: newBalance.toString(),
-        expiresAt,
-        createdAt: new Date(),
-        updatedAt: new Date(),
-      } as any);
-    } else {
-      // Update existing record
-      const currentBalance = parseInt(existing[0].balanceCents || "0");
-      newBalance = currentBalance + amountCents;
-
-      if (newBalance > MAX_CREDIT_BALANCE_CENTS) {
-        return {
-          success: false,
-          newBalance: currentBalance,
-          error: `Maximum credit balance is $${(MAX_CREDIT_BALANCE_CENTS / 100).toFixed(2)}`,
-        };
-      }
-
-      await db
-        .update(apiCredits)
-        .set({
-          balanceCents: newBalance.toString(),
-          expiresAt,
-          updatedAt: new Date(),
-        } as any)
-        .where(eq(apiCredits.walletAddress, normalizedAddress));
-    }
-
-    // Record transaction
-    await db.insert(apiCreditTransactions).values({
-      walletAddress: normalizedAddress,
-      type: "deposit",
-      amountCents: amountCents.toString(),
-      balanceAfter: newBalance.toString(),
-      txHash,
-      description: description || "USDC deposit",
-    } as any);
-
-    // Invalidate cache
-    const redis = getRedis();
-    await redis.del(`${CREDIT_CACHE_PREFIX}${normalizedAddress}`);
-
-    return { success: true, newBalance };
-  } catch (error) {
-    console.error("[Credits] Add credits error:", error);
+  if (!Number.isSafeInteger(amountCents) || amountCents < MIN_DEPOSIT_CENTS) {
     return {
       success: false,
       newBalance: 0,
-      error: error instanceof Error ? error.message : "Failed to add credits",
+      error: `Minimum deposit is $${(MIN_DEPOSIT_CENTS / 100).toFixed(2)}`,
     };
   }
+
+  return applyCredit(
+    walletAddress.toLowerCase(),
+    amountCents,
+    "deposit",
+    txHash,
+    description || "USDC deposit"
+  );
 }
 
 /**
@@ -290,7 +303,17 @@ export async function refundCredits(
   amountCents: number,
   reason?: string
 ): Promise<{ success: boolean; newBalance: number; error?: string }> {
-  return addCredits(walletAddress, amountCents, undefined, `Refund: ${reason || "API request failed"}`);
+  if (!Number.isSafeInteger(amountCents) || amountCents <= 0) {
+    return { success: false, newBalance: 0, error: "Invalid refund amount" };
+  }
+
+  return applyCredit(
+    walletAddress.toLowerCase(),
+    amountCents,
+    "refund",
+    undefined,
+    `Refund: ${reason || "API request failed"}`
+  );
 }
 
 /**
@@ -330,65 +353,110 @@ export async function getCreditHistory(
   }
 }
 
+export interface DepositCreditResult {
+  success: boolean;
+  creditsAdded?: number;
+  newBalance?: number;
+  error?: string;
+  /** True when the deposit could not be checked yet and the caller may retry. */
+  retryable?: boolean;
+}
+
 /**
- * Verify USDC deposit and add credits
+ * Verify a USDC deposit on Base and credit the sender.
  *
- * Called by webhook when USDC is deposited to the credits deposit address
+ * The amount is read from the confirmed transaction's Transfer logs
+ * (sender -> credits deposit address), never from the caller. Each
+ * transaction hash is credited at most once.
  */
-export async function processDepositWebhook(
+export async function creditVerifiedDeposit(
   walletAddress: string,
   txHash: string,
-  amount: string
-): Promise<{ success: boolean; creditsAdded?: number; error?: string }> {
+  description = "USDC deposit"
+): Promise<DepositCreditResult> {
+  if (!isAddress(walletAddress)) {
+    return { success: false, error: "Invalid wallet address" };
+  }
+  if (!TX_HASH_PATTERN.test(txHash)) {
+    return { success: false, error: "Invalid transaction hash" };
+  }
+
   const normalizedAddress = walletAddress.toLowerCase();
+  const normalizedTxHash = txHash.toLowerCase() as Hex;
   const redis = getRedis();
+  const processedKey = `${DEPOSIT_TX_PREFIX}${normalizedTxHash}`;
 
+  const reserved = await redis.set(processedKey, normalizedAddress, "NX");
+  if (reserved !== "OK") {
+    return { success: false, error: "Transaction already processed" };
+  }
+
+  let credited = false;
   try {
-    // Check if this transaction was already processed
-    const processedKey = `credits:tx:${txHash}`;
-    const alreadyProcessed = await redis.get(processedKey);
+    const db = getDb();
+    const prior = await db
+      .select({ id: apiCreditTransactions.id })
+      .from(apiCreditTransactions)
+      .where(eq(apiCreditTransactions.txHash, normalizedTxHash))
+      .limit(1);
 
-    if (alreadyProcessed) {
+    if (prior.length > 0) {
+      credited = true;
       return { success: false, error: "Transaction already processed" };
     }
 
-    // Convert USDC amount (6 decimals) to cents
-    // 1 USDC = 100 cents, USDC has 6 decimals
-    const usdcMicros = BigInt(amount);
-    const cents = Number(usdcMicros / BigInt(10000)); // USDC micros to cents
+    let deposit;
+    try {
+      deposit = await getUsdcDepositFromTx(
+        normalizedTxHash,
+        normalizedAddress as Address,
+        getCreditsDepositAddress() as Address
+      );
+    } catch (error) {
+      if (error instanceof PaymentVerificationUnavailableError) {
+        return { success: false, error: "Deposit verification unavailable", retryable: true };
+      }
+      throw error;
+    }
 
-    if (cents < MIN_DEPOSIT_CENTS) {
+    if (!deposit) {
       return {
         success: false,
-        error: `Deposit too small: $${(cents / 100).toFixed(2)}`,
+        error: "No confirmed USDC transfer from this wallet to the deposit address",
       };
     }
 
-    // Add credits
-    const result = await addCredits(
-      normalizedAddress,
-      cents,
-      txHash,
-      `USDC deposit via webhook`
-    );
+    // USDC has 6 decimals: 1 cent = 10,000 micro-USDC
+    const cents = Number(deposit.amount / USDC_MICROS_PER_CENT);
+    const result = await addCredits(normalizedAddress, cents, normalizedTxHash, description);
 
-    if (result.success) {
-      // Mark transaction as processed (never expires)
-      await redis.set(processedKey, "1");
+    if (!result.success) {
+      return { success: false, error: result.error };
     }
 
-    return {
-      success: result.success,
-      creditsAdded: result.success ? cents : undefined,
-      error: result.error,
-    };
+    credited = true;
+    return { success: true, creditsAdded: cents, newBalance: result.newBalance };
   } catch (error) {
-    console.error("[Credits] Webhook processing error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Webhook processing failed",
-    };
+    console.error("[Credits] Deposit processing error:", error);
+    return { success: false, error: "Deposit processing failed", retryable: true };
+  } finally {
+    if (!credited) {
+      await redis.del(processedKey);
+    }
   }
+}
+
+/**
+ * Process a deposit notification.
+ *
+ * The notification only identifies the transaction; the credited amount is
+ * always taken from the chain.
+ */
+export async function processDepositWebhook(
+  walletAddress: string,
+  txHash: string
+): Promise<DepositCreditResult> {
+  return creditVerifiedDeposit(walletAddress, txHash, "USDC deposit via webhook");
 }
 
 /**

@@ -215,9 +215,9 @@ export function validateHttpServerConfig(): {
   // Check payment address
   if (!PAYMENT_ADDRESS || PAYMENT_ADDRESS === '0x40252CFDF8B20Ed757D61ff157719F33Ec332402') {
     if (IS_PRODUCTION) {
-      errors.push('X402_PAYMENT_ADDRESS not set - all payments will fail');
+      errors.push('X402_PAYMENT_ADDRESS not set - payments would go to the built-in default address');
     } else {
-      warnings.push('X402_PAYMENT_ADDRESS not set - using zero address (dev mode)');
+      warnings.push('X402_PAYMENT_ADDRESS not set - using the built-in default address (dev mode)');
     }
   }
 

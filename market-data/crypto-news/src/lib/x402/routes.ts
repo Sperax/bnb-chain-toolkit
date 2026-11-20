@@ -75,15 +75,15 @@ interface X402RouteConfig {
 // =============================================================================
 
 /**
- * Generate payment accepts for a price with multi-chain support
+ * Generate payment accepts for a price
  *
- * In production: Accept both mainnet and testnet for developer testing
- * In development: Accept both testnet and mainnet for production testing
+ * Production accepts only CURRENT_NETWORK: testnet USDC is free, so accepting
+ * Base Sepolia there would let anyone buy mainnet API access at no cost.
+ * Development also accepts Base Mainnet for end-to-end testing against prod.
  */
 function generateAccepts(price: string): PaymentAccepts[] {
   const accepts: PaymentAccepts[] = [];
 
-  // Add current network
   accepts.push({
     scheme: 'exact',
     network: CURRENT_NETWORK,
@@ -92,29 +92,14 @@ function generateAccepts(price: string): PaymentAccepts[] {
     maxTimeoutSeconds: 300, // 5 minutes
   });
 
-  // Add alternate network for flexibility
-  if (IS_PRODUCTION) {
-    // Production: primarily mainnet, also accept testnet for developer testing
-    if (CURRENT_NETWORK !== NETWORKS.BASE_SEPOLIA) {
-      accepts.push({
-        scheme: 'exact',
-        network: NETWORKS.BASE_SEPOLIA,
-        payTo: PAYMENT_ADDRESS,
-        price,
-        maxTimeoutSeconds: 300,
-      });
-    }
-  } else {
-    // Development: primarily testnet, also show mainnet for production testing
-    if (CURRENT_NETWORK !== NETWORKS.BASE_MAINNET) {
-      accepts.push({
-        scheme: 'exact',
-        network: NETWORKS.BASE_MAINNET,
-        payTo: PAYMENT_ADDRESS,
-        price,
-        maxTimeoutSeconds: 300,
-      });
-    }
+  if (!IS_PRODUCTION && CURRENT_NETWORK !== NETWORKS.BASE_MAINNET) {
+    accepts.push({
+      scheme: 'exact',
+      network: NETWORKS.BASE_MAINNET,
+      payTo: PAYMENT_ADDRESS,
+      price,
+      maxTimeoutSeconds: 300,
+    });
   }
 
   return accepts;

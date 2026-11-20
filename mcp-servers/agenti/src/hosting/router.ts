@@ -12,6 +12,7 @@ import { isInitializeRequest } from "@modelcontextprotocol/sdk/types.js"
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 
 import { createHostedServer } from "./runtime.js"
+import { BASE_USDC_ADDRESS } from "./payment.js"
 import type { HostedMCPServer, HostedMCPTool } from "./types.js"
 import { RESERVED_SUBDOMAINS, calculatePayout } from "./types.js"
 import Logger from "@/utils/logger.js"
@@ -272,7 +273,9 @@ export function generate402Response(
         },
         payment: {
           network: "eip155:8453", // Base mainnet
+          asset: BASE_USDC_ADDRESS,
           recipient: server.pricing.payoutAddress,
+          proof: "Hash of a Base transaction, mined within the last hour, transferring the price in USDC to the recipient",
           breakdown: {
             creatorReceives: creatorAmount,
             platformFee: platformAmount,

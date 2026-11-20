@@ -20,15 +20,15 @@ import { createHash } from "crypto"
 import Logger from "@/utils/logger"
 import { TOOL_PRICING, type ToolPricing } from "./pricing"
 import { RateLimiter } from "./rate-limiter"
-import { PaymentVerifier } from "./payment-verifier"
+import { FacilitatorUnavailableError, PaymentVerifier, type PaymentPayload } from "./payment-verifier"
 import { UsageTracker } from "./usage-tracker"
 
 // Environment configuration
 const PORT = parseInt(process.env.PORT || "3402", 10)
-const PAY_TO_ADDRESS = process.env.X402_PAY_TO || "0x40252CFDF8B20Ed757D61ff157719F33Ec332402"
+const PAY_TO_ADDRESS = process.env.X402_PAY_TO || process.env.PAY_TO_ADDRESS || "0x40252CFDF8B20Ed757D61ff157719F33Ec332402"
 const NETWORK = process.env.X402_NETWORK || "eip155:8453" // Base mainnet
 const REDIS_URL = process.env.REDIS_URL || undefined
-const FACILITATOR_URL = process.env.X402_FACILITATOR_URL || "https://x402.org/facilitator"
+const FACILITATOR_URL = process.env.X402_FACILITATOR_URL || process.env.FACILITATOR_URL || "https://x402.org/facilitator"
 
 // Initialize services
 const rateLimiter = new RateLimiter(REDIS_URL)
@@ -100,14 +100,26 @@ async function x402Middleware(req: Request, res: Response, next: NextFunction) {
     })
   }
 
-  // Verify payment
+  let paymentData: PaymentPayload
   try {
-    const paymentData = JSON.parse(Buffer.from(paymentSignature, "base64").toString())
-    const verification = await paymentVerifier.verify(paymentData, {
-      expectedAmount: pricing.priceUSDC,
-      expectedPayTo: PAY_TO_ADDRESS,
-      expectedNetwork: NETWORK,
+    paymentData = JSON.parse(Buffer.from(paymentSignature, "base64").toString())
+    BigInt(paymentData.payload.amount)
+  } catch {
+    return res.status(400).json({
+      error: "Payment Error",
+      message: "Invalid payment signature format",
     })
+  }
+
+  const requirements = {
+    expectedAmount: pricing.priceUSDC,
+    expectedPayTo: PAY_TO_ADDRESS,
+    expectedNetwork: NETWORK,
+  }
+  const payer = paymentData.payload.from
+
+  try {
+    const verification = await paymentVerifier.verify(paymentData, requirements)
 
     if (!verification.valid) {
       return res.status(402).json({
@@ -116,8 +128,8 @@ async function x402Middleware(req: Request, res: Response, next: NextFunction) {
       })
     }
 
-    // Rate limiting check (even with valid payment)
-    const clientId = paymentData.from || req.ip || "anonymous"
+    // Rate limiting check before settlement so a limited caller is never charged
+    const clientId = payer || req.ip || "anonymous"
     const rateLimitResult = await rateLimiter.check(clientId, toolName)
     
     if (!rateLimitResult.allowed) {
@@ -128,29 +140,53 @@ async function x402Middleware(req: Request, res: Response, next: NextFunction) {
       })
     }
 
+    // Collect the payment before serving the tool
+    const settlement = await paymentVerifier.settle(paymentData, requirements)
+    if (!settlement.valid) {
+      return res.status(402).json({
+        error: "Payment Settlement Failed",
+        message: settlement.reason || "Payment settlement failed",
+      })
+    }
+
     // Track usage
     await usageTracker.record({
       tool: toolName,
-      payer: paymentData.from,
+      payer,
       amount: pricing.priceUSDC,
       network: NETWORK,
       timestamp: Date.now(),
-      transactionHash: verification.transactionHash,
+      transactionHash: settlement.transactionHash,
     })
+
+    if (settlement.transactionHash) {
+      res.setHeader(
+        "X-Payment-Response",
+        Buffer.from(JSON.stringify({ success: true, transaction: settlement.transactionHash, network: NETWORK })).toString("base64")
+      )
+    }
 
     // Attach payment info to request for downstream use
     ;(req as any).x402 = {
-      payer: paymentData.from,
+      payer,
       amount: pricing.priceUSDC,
-      transactionHash: verification.transactionHash,
+      transactionHash: settlement.transactionHash,
     }
 
     next()
   } catch (error) {
-    Logger.error("Payment verification error", { error })
-    return res.status(400).json({
+    if (error instanceof FacilitatorUnavailableError) {
+      Logger.error("Payment facilitator unavailable", { error })
+      res.setHeader("Retry-After", "30")
+      return res.status(503).json({
+        error: "Payment Unavailable",
+        message: "Payment facilitator is unavailable; retry later",
+      })
+    }
+    Logger.error("Payment processing error", { error })
+    return res.status(500).json({
       error: "Payment Error",
-      message: "Invalid payment signature format",
+      message: "Payment processing failed",
     })
   }
 }

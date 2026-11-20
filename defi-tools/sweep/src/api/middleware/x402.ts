@@ -1,10 +1,18 @@
+import { randomUUID } from "node:crypto";
 import { type Context, type Next } from "hono";
 import { createMiddleware } from "hono/factory";
 import { HTTPException } from "hono/http-exception";
+import { getConnInfo } from "@hono/node-server/conninfo";
+import { isAddress, type Address } from "viem";
 import { getRedis } from "../../utils/redis.js";
-import { verifyPaymentOnChain, type PaymentVerificationResult } from "../../services/payments/index.js";
+import {
+  PaymentVerificationUnavailableError,
+  verifyPaymentAmount,
+  verifyPaymentOnChain,
+  type PaymentVerificationResult,
+} from "../../services/payments/index.js";
 import { checkCredits, deductCredits } from "../../services/payments/credits.js";
-import { getEndpointPrice } from "../../services/payments/pricing.js";
+import { settlePayment } from "../../services/payments/facilitator.js";
 import { getDb, apiPayments, apiUsage } from "../../db/index.js";
 
 /**
@@ -16,10 +24,11 @@ import { getDb, apiPayments, apiUsage } from "../../db/index.js";
  *
  * Features:
  * - Full x402 protocol compliance
- * - On-chain payment verification (Base USDC)
- * - Prepaid credit system support
+ * - On-chain payment verification (Base USDC, EIP-3009)
+ * - Synchronous settlement before the request is served
+ * - Atomic nonce reservation (replay protection)
+ * - Prepaid credits for authenticated wallets
  * - Payment receipt issuance
- * - Redis caching for payment proofs
  * - Free tier rate limiting
  *
  * @see https://x402.org
@@ -113,14 +122,19 @@ const DEFAULT_CONFIG: Partial<X402Config> = {
   freeTierLimit: 10, // 10 free requests per day
 };
 
+// x402 v1 network alias accepted for Base mainnet
+const NETWORK_ALIASES: Record<string, string[]> = {
+  "eip155:8453": ["eip155:8453", "base"],
+};
+
 // Header names
 const PAYMENT_HEADER = "x-payment";
 const PAYMENT_RESPONSE_HEADER = "x-payment-response";
 const PAYMENT_RECEIPT_HEADER = "x-payment-receipt";
+const CREDITS_REQUEST_HEADER = "x-credits";
 const CREDITS_HEADER = "x-credits-used";
 
 // Cache keys
-const PAYMENT_CACHE_PREFIX = "x402:payment:";
 const RECEIPT_CACHE_PREFIX = "x402:receipt:";
 const FREE_TIER_PREFIX = "x402:free:";
 const NONCE_PREFIX = "x402:nonce:";
@@ -133,6 +147,19 @@ const RECEIPT_TTL_SECONDS = 86400;
 
 // Free tier window (24 hours)
 const FREE_TIER_WINDOW_SECONDS = 86400;
+
+// Payment window advertised to clients
+const MAX_TIMEOUT_SECONDS = 300;
+
+// Nonce reservations outlive the authorization by this margin
+const NONCE_TTL_BUFFER_SECONDS = 3600;
+
+// Seconds clients should wait before retrying a 503
+const RETRY_AFTER_SECONDS = "30";
+
+const UINT_PATTERN = /^\d{1,78}$/;
+const BYTES32_PATTERN = /^0x[0-9a-fA-F]{64}$/;
+const SIGNATURE_PATTERN = /^0x[0-9a-fA-F]+$/;
 
 /**
  * Convert cents to USDC amount string
@@ -152,59 +179,111 @@ function usdcAmountToCents(amount: string): number {
 }
 
 /**
- * Generate a unique receipt ID
+ * Generate a unique, unguessable receipt ID
  */
 function generateReceiptId(): string {
-  const timestamp = Date.now().toString(36);
-  const random = Math.random().toString(36).substring(2, 10);
-  return `rcpt_${timestamp}_${random}`;
+  return `rcpt_${randomUUID()}`;
 }
 
 /**
- * Check if a cached payment proof exists and is valid
+ * Number of reverse proxies in front of the API that append to X-Forwarded-For.
+ * With zero hops the header is client-controlled and is ignored.
  */
-async function getCachedPaymentProof(
-  paymentHash: string
-): Promise<PaymentReceipt | null> {
-  const redis = getRedis();
-  const cached = await redis.get(`${PAYMENT_CACHE_PREFIX}${paymentHash}`);
-  if (cached) {
-    const receipt = JSON.parse(cached) as PaymentReceipt;
-    if (receipt.expiresAt > Date.now()) {
-      return receipt;
-    }
-  }
-  return null;
+function getTrustedProxyHops(): number {
+  const hops = Number.parseInt(process.env.X402_TRUSTED_PROXY_HOPS ?? "0", 10);
+  return Number.isSafeInteger(hops) && hops > 0 ? hops : 0;
 }
 
 /**
- * Cache a payment proof
+ * Resolve the client IP without trusting spoofable headers.
  */
-async function cachePaymentProof(
-  paymentHash: string,
-  receipt: PaymentReceipt
-): Promise<void> {
-  const redis = getRedis();
-  const ttl = Math.floor((receipt.expiresAt - Date.now()) / 1000);
-  if (ttl > 0) {
-    await redis.setex(
-      `${PAYMENT_CACHE_PREFIX}${paymentHash}`,
-      ttl,
-      JSON.stringify(receipt)
-    );
+function getClientIp(c: Context): string | null {
+  const hops = getTrustedProxyHops();
+  if (hops > 0) {
+    const forwarded = (c.req.header("x-forwarded-for") ?? "")
+      .split(",")
+      .map((entry) => entry.trim())
+      .filter(Boolean);
+    const index = forwarded.length - hops;
+    return index >= 0 ? forwarded[index] : null;
   }
+
+  try {
+    return getConnInfo(c).remote.address ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Parse and strictly validate an X-PAYMENT header.
+ * Returns null when the header is not a well-formed x402 v1 "exact" payload.
+ */
+function parsePaymentHeader(header: string): PaymentPayload | null {
+  let decoded: unknown;
+  try {
+    decoded = JSON.parse(Buffer.from(header, "base64").toString("utf-8"));
+  } catch {
+    return null;
+  }
+
+  if (!decoded || typeof decoded !== "object") return null;
+  const candidate = decoded as Partial<PaymentPayload>;
+  const authorization = candidate.payload?.authorization;
+
+  if (
+    candidate.x402Version !== X402_VERSION ||
+    candidate.scheme !== "exact" ||
+    typeof candidate.network !== "string" ||
+    typeof candidate.payload?.signature !== "string" ||
+    !SIGNATURE_PATTERN.test(candidate.payload.signature) ||
+    !authorization ||
+    typeof authorization.from !== "string" ||
+    typeof authorization.to !== "string" ||
+    !isAddress(authorization.from) ||
+    !isAddress(authorization.to) ||
+    typeof authorization.value !== "string" ||
+    typeof authorization.validAfter !== "string" ||
+    typeof authorization.validBefore !== "string" ||
+    !UINT_PATTERN.test(authorization.value) ||
+    !UINT_PATTERN.test(authorization.validAfter) ||
+    !UINT_PATTERN.test(authorization.validBefore) ||
+    typeof authorization.nonce !== "string" ||
+    !BYTES32_PATTERN.test(authorization.nonce)
+  ) {
+    return null;
+  }
+
+  return {
+    x402Version: X402_VERSION,
+    scheme: "exact",
+    network: candidate.network,
+    payload: {
+      signature: candidate.payload.signature,
+      authorization: {
+        from: authorization.from,
+        to: authorization.to,
+        value: authorization.value,
+        validAfter: authorization.validAfter,
+        validBefore: authorization.validBefore,
+        nonce: authorization.nonce,
+      },
+    },
+  };
 }
 
 /**
  * Issue a payment receipt
  */
 async function issueReceipt(
+  receiptId: string,
   payment: PaymentPayload,
   resource: string,
   txHash?: string
 ): Promise<PaymentReceipt> {
+  const now = Date.now();
   const receipt: PaymentReceipt = {
-    receiptId: generateReceiptId(),
+    receiptId,
     x402Version: X402_VERSION,
     network: payment.network,
     txHash,
@@ -212,11 +291,10 @@ async function issueReceipt(
     payee: payment.payload.authorization.to,
     amount: payment.payload.authorization.value,
     resource,
-    timestamp: Date.now(),
-    expiresAt: Date.now() + RECEIPT_TTL_SECONDS * 1000,
+    timestamp: now,
+    expiresAt: now + RECEIPT_TTL_SECONDS * 1000,
   };
 
-  // Cache the receipt
   const redis = getRedis();
   await redis.setex(
     `${RECEIPT_CACHE_PREFIX}${receipt.receiptId}`,
@@ -228,166 +306,89 @@ async function issueReceipt(
 }
 
 /**
- * Check free tier usage
+ * Consume one free-tier request. The counter is incremented atomically
+ * so concurrent requests cannot exceed the limit.
  */
-async function checkFreeTier(
-  identifier: string,
-  limit: number
-): Promise<{ allowed: boolean; used: number; remaining: number }> {
+async function consumeFreeTier(identifier: string, limit: number): Promise<boolean> {
   const redis = getRedis();
   const key = `${FREE_TIER_PREFIX}${identifier}`;
-  const used = parseInt((await redis.get(key)) || "0", 10);
+  const used = await redis.incr(key);
 
-  if (used >= limit) {
-    return { allowed: false, used, remaining: 0 };
+  if (used === 1) {
+    await redis.expire(key, FREE_TIER_WINDOW_SECONDS);
   }
 
-  return { allowed: true, used, remaining: limit - used };
+  return used <= limit;
 }
 
 /**
- * Increment free tier usage
+ * Check whether a payment network matches the configured network.
  */
-async function incrementFreeTierUsage(identifier: string): Promise<void> {
-  const redis = getRedis();
-  const key = `${FREE_TIER_PREFIX}${identifier}`;
-  const exists = await redis.exists(key);
-  
-  if (exists) {
-    await redis.incr(key);
-  } else {
-    await redis.setex(key, FREE_TIER_WINDOW_SECONDS, "1");
-  }
+function isAcceptedNetwork(paymentNetwork: string, configNetwork: string): boolean {
+  const accepted = NETWORK_ALIASES[configNetwork] ?? [configNetwork];
+  return accepted.includes(paymentNetwork);
 }
 
 /**
- * Generate a hash for payment deduplication
+ * Validate a payment against the endpoint's requirements before touching the chain.
  */
-function generatePaymentHash(payment: PaymentPayload): string {
-  const { from, to, value, nonce } = payment.payload.authorization;
-  return `${from}:${to}:${value}:${nonce}`;
-}
-
-/**
- * Verify payment signature and authorization
- * Uses on-chain verification for production
- */
-async function verifyPayment(
+function checkPaymentRequirements(
   payment: PaymentPayload,
   config: X402Config
-): Promise<PaymentVerificationResult> {
-  try {
-    const { authorization } = payment.payload;
+): string | null {
+  const { authorization } = payment.payload;
 
-    // Verify basic fields
-    if (authorization.to.toLowerCase() !== config.receiverAddress.toLowerCase()) {
-      return { valid: false, error: "Invalid receiver address" };
-    }
-
-    const requiredAmount = BigInt(centsToUsdcAmount(config.amountCents));
-    const providedAmount = BigInt(authorization.value);
-
-    if (providedAmount < requiredAmount) {
-      return { valid: false, error: "Insufficient payment amount" };
-    }
-
-    // Check validity window
-    const now = Math.floor(Date.now() / 1000);
-    const validAfter = parseInt(authorization.validAfter);
-    const validBefore = parseInt(authorization.validBefore);
-
-    if (now < validAfter) {
-      return { valid: false, error: "Payment not yet valid" };
-    }
-
-    if (now > validBefore) {
-      return { valid: false, error: "Payment expired" };
-    }
-
-    // Check if nonce was already used (replay protection)
-    const redis = getRedis();
-    const nonceKey = `${NONCE_PREFIX}${authorization.from}:${authorization.nonce}`;
-    const used = await redis.get(nonceKey);
-
-    if (used) {
-      return { valid: false, error: "Nonce already used" };
-    }
-
-    // Check for cached payment proof (already verified)
-    const paymentHash = generatePaymentHash(payment);
-    const cachedReceipt = await getCachedPaymentProof(paymentHash);
-    if (cachedReceipt) {
-      return { valid: true, txHash: cachedReceipt.txHash };
-    }
-
-    // Perform on-chain verification
-    const onChainResult = await verifyPaymentOnChain({
-      payer: authorization.from as `0x${string}`,
-      payee: authorization.to as `0x${string}`,
-      amount: authorization.value,
-      signature: payment.payload.signature,
-      nonce: authorization.nonce,
-      validAfter: authorization.validAfter,
-      validBefore: authorization.validBefore,
-    });
-
-    if (!onChainResult.valid) {
-      return { valid: false, error: onChainResult.error || "On-chain verification failed" };
-    }
-
-    // Mark nonce as used (expires after validBefore + buffer)
-    const ttl = validBefore - now + 3600; // 1 hour buffer
-    await redis.setex(nonceKey, ttl, "1");
-
-    return { valid: true, txHash: onChainResult.txHash };
-  } catch (error) {
-    console.error("[x402] Payment verification error:", error);
-    return { valid: false, error: "Payment verification failed" };
+  if (!isAcceptedNetwork(payment.network, config.network!)) {
+    return "Unsupported payment network";
   }
+
+  if (authorization.to.toLowerCase() !== config.receiverAddress.toLowerCase()) {
+    return "Invalid receiver address";
+  }
+
+  const amountCheck = verifyPaymentAmount(authorization.value, config.amountCents);
+  if (!amountCheck.valid) {
+    return "Insufficient payment amount";
+  }
+
+  const now = BigInt(Math.floor(Date.now() / 1000));
+  if (now < BigInt(authorization.validAfter)) {
+    return "Payment not yet valid";
+  }
+  if (now >= BigInt(authorization.validBefore)) {
+    return "Payment expired";
+  }
+
+  return null;
 }
 
 /**
- * Settle the payment with the x402 facilitator
+ * Reserve an authorization nonce. Returns the reservation key, or null when it was already presented.
  */
-async function settlePayment(
-  payment: PaymentPayload,
-  receipt: PaymentReceipt
-): Promise<{
-  success: boolean;
-  txHash?: string;
-  error?: string;
-}> {
+async function reserveNonce(payment: PaymentPayload): Promise<string | null> {
+  const { from, nonce, validBefore } = payment.payload.authorization;
+  const key = `${NONCE_PREFIX}${from.toLowerCase()}:${nonce.toLowerCase()}`;
+  const now = Math.floor(Date.now() / 1000);
+  const ttl = Math.max(Number(BigInt(validBefore) - BigInt(now)), 0) + NONCE_TTL_BUFFER_SECONDS;
+  const reserved = await getRedis().set(key, "1", "EX", ttl, "NX");
+  return reserved === "OK" ? key : null;
+}
+
+async function releaseNonce(key: string): Promise<void> {
   try {
-    // Use the x402 facilitator's /settle endpoint
-    const facilitatorUrl = process.env.X402_FACILITATOR_URL || "https://x402.org";
-    
-    const settleResponse = await fetch(`${facilitatorUrl}/settle`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        x402Version: X402_VERSION,
-        payment,
-        receipt,
-      }),
-    });
-
-    if (!settleResponse.ok) {
-      const errorData = await settleResponse.json().catch(() => ({}));
-      console.error("[x402] Settlement API error:", errorData);
-      // Settlement failure is non-blocking - payment was verified
-      return { success: true, txHash: receipt.txHash };
-    }
-
-    const result = await settleResponse.json() as { txHash?: string };
-    return {
-      success: true,
-      txHash: result.txHash || receipt.txHash,
-    };
+    await getRedis().del(key);
   } catch (error) {
-    console.error("[x402] Payment settlement error:", error);
-    // Settlement failure is non-blocking - we don't fail the request
-    return { success: true, txHash: receipt.txHash };
+    console.error("[x402] Failed to release nonce reservation:", error);
   }
+}
+
+function serviceUnavailable(
+  c: Context,
+  message: string,
+  extra: Record<string, unknown> = {}
+): Response {
+  c.header("Retry-After", RETRY_AFTER_SECONDS);
+  return c.json({ error: message, code: "PAYMENT_UNAVAILABLE", ...extra }, 503);
 }
 
 /**
@@ -397,7 +398,7 @@ async function recordPayment(
   receipt: PaymentReceipt,
   endpoint: string,
   method: string,
-  paymentType: "x402" | "credits" | "free_tier"
+  status: "pending" | "completed"
 ): Promise<void> {
   try {
     const db = getDb();
@@ -410,13 +411,12 @@ async function recordPayment(
       txHash: receipt.txHash,
       endpoint,
       method,
-      paymentType,
-      status: "completed",
+      paymentType: "x402",
+      status,
       createdAt: new Date(receipt.timestamp),
     } as any);
   } catch (error) {
     console.error("[x402] Failed to record payment:", error);
-    // Non-blocking - don't fail the request
   }
 }
 
@@ -442,23 +442,21 @@ async function recordUsage(
     } as any);
   } catch (error) {
     console.error("[x402] Failed to record usage:", error);
-    // Non-blocking
   }
 }
 
 /**
  * Create x402 payment middleware
- * 
+ *
  * Supports:
- * - x402 on-chain payments
- * - Prepaid credits
+ * - x402 on-chain payments, settled before the handler runs
+ * - Prepaid credits for wallets authenticated by authMiddleware
  * - Free tier with rate limiting
  */
 export function x402Middleware(config: X402Config) {
   const finalConfig = { ...DEFAULT_CONFIG, ...config };
 
-  return createMiddleware(async (c: Context, next: Next) => {
-    // Skip if payments disabled
+  return createMiddleware(async (c: Context, next: Next): Promise<Response | void> => {
     if (!finalConfig.enabled) {
       await next();
       return;
@@ -466,60 +464,46 @@ export function x402Middleware(config: X402Config) {
 
     const endpoint = finalConfig.endpoint || c.req.path;
     const method = c.req.method;
+    const authenticatedWallet = c.get("walletAddress") as string | undefined;
 
-    // Get user identifier (IP or wallet address from auth)
-    const userIdentifier = 
-      c.get("walletAddress") || 
-      c.req.header("x-forwarded-for")?.split(",")[0] || 
-      "anonymous";
+    // Prepaid credits: only the authenticated wallet can spend its own balance
+    if (c.req.header(CREDITS_REQUEST_HEADER) !== undefined && finalConfig.allowCredits) {
+      if (!authenticatedWallet) {
+        throw new HTTPException(401, { message: "Credits require authentication" });
+      }
 
-    // Check for x-credits header (prepaid credits)
-    const creditsHeader = c.req.header("x-credits");
-    if (creditsHeader && finalConfig.allowCredits) {
-      try {
-        const walletAddress = creditsHeader;
-        const creditBalance = await checkCredits(walletAddress);
-        
-        if (creditBalance >= finalConfig.amountCents) {
-          // Deduct credits and proceed
-          await deductCredits(walletAddress, finalConfig.amountCents, endpoint);
-          
+      const creditBalance = await checkCredits(authenticatedWallet);
+      if (creditBalance >= finalConfig.amountCents) {
+        const deduction = await deductCredits(
+          authenticatedWallet,
+          finalConfig.amountCents,
+          endpoint
+        );
+
+        if (deduction.success) {
           c.header(CREDITS_HEADER, finalConfig.amountCents.toString());
           c.set("x402PaymentType" as never, "credits");
-          
-          // Record usage
-          await recordUsage(walletAddress, endpoint, method, finalConfig.amountCents, "credits");
-          
+          await recordUsage(authenticatedWallet, endpoint, method, finalConfig.amountCents, "credits");
           await next();
           return;
         }
-      } catch (error) {
-        console.error("[x402] Credits check error:", error);
-        // Fall through to x402 payment
       }
     }
 
-    // Check for payment header
     const paymentHeader = c.req.header(PAYMENT_HEADER);
 
     if (!paymentHeader) {
-      // No payment provided - check free tier
       if (finalConfig.freeTierLimit && finalConfig.freeTierLimit > 0) {
-        const freeTierCheck = await checkFreeTier(userIdentifier, finalConfig.freeTierLimit);
-        
-        if (freeTierCheck.allowed) {
-          await incrementFreeTierUsage(userIdentifier);
+        const userIdentifier = authenticatedWallet?.toLowerCase() || getClientIp(c) || "anonymous";
+
+        if (await consumeFreeTier(userIdentifier, finalConfig.freeTierLimit)) {
           c.set("x402PaymentType" as never, "free_tier");
-          
-          // Record usage
           await recordUsage(userIdentifier, endpoint, method, 0, "free_tier");
-          
           await next();
           return;
         }
       }
 
-      // Return 402 with payment requirements
       const requirement: PaymentRequirement = {
         scheme: "exact",
         network: finalConfig.network!,
@@ -530,8 +514,9 @@ export function x402Middleware(config: X402Config) {
           `Payment required: $${(finalConfig.amountCents / 100).toFixed(2)}`,
         mimeType: "application/json",
         payTo: finalConfig.receiverAddress,
-        maxTimeoutSeconds: 300, // 5 minutes
+        maxTimeoutSeconds: MAX_TIMEOUT_SECONDS,
         asset: finalConfig.asset!,
+        extra: { name: "USD Coin", version: "2" },
       };
 
       c.status(402);
@@ -539,7 +524,7 @@ export function x402Middleware(config: X402Config) {
       c.header(
         "X-Payment-Required",
         JSON.stringify({
-          x402Version: 1,
+          x402Version: X402_VERSION,
           accepts: [requirement],
           error: "Payment required to access this resource",
         })
@@ -552,77 +537,115 @@ export function x402Middleware(config: X402Config) {
       });
     }
 
-    // Payment provided - verify it
-    let payment: PaymentPayload;
-    try {
-      payment = JSON.parse(
-        Buffer.from(paymentHeader, "base64").toString("utf-8")
-      );
-    } catch {
-      throw new HTTPException(400, {
-        message: "Invalid payment header format",
-      });
+    const payment = parsePaymentHeader(paymentHeader);
+    if (!payment) {
+      throw new HTTPException(400, { message: "Invalid payment header format" });
     }
 
-    // Verify the payment
-    const verification = await verifyPayment(payment, finalConfig);
+    const requirementError = checkPaymentRequirements(payment, finalConfig);
+    if (requirementError) {
+      throw new HTTPException(402, { message: requirementError });
+    }
+
+    const nonceKey = await reserveNonce(payment);
+    if (!nonceKey) {
+      throw new HTTPException(402, { message: "Nonce already used" });
+    }
+
+    const { authorization, signature } = payment.payload;
+    let verification: PaymentVerificationResult;
+    try {
+      verification = await verifyPaymentOnChain({
+        payer: authorization.from as Address,
+        payee: authorization.to as Address,
+        amount: authorization.value,
+        signature,
+        nonce: authorization.nonce,
+        validAfter: authorization.validAfter,
+        validBefore: authorization.validBefore,
+      });
+    } catch (error) {
+      await releaseNonce(nonceKey);
+      if (error instanceof PaymentVerificationUnavailableError) {
+        return serviceUnavailable(c, "Payment verification temporarily unavailable");
+      }
+      throw error;
+    }
 
     if (!verification.valid) {
+      await releaseNonce(nonceKey);
       throw new HTTPException(402, {
         message: verification.error || "Payment verification failed",
       });
     }
 
-    // Issue receipt
-    const receipt = await issueReceipt(payment, endpoint, verification.txHash);
-    
-    // Cache the payment proof
-    const paymentHash = generatePaymentHash(payment);
-    await cachePaymentProof(paymentHash, receipt);
-
-    // Record payment in database
-    await recordPayment(receipt, endpoint, method, "x402");
-    await recordUsage(
-      payment.payload.authorization.from,
-      endpoint,
-      method,
-      finalConfig.amountCents,
-      "x402"
+    const receiptId = generateReceiptId();
+    const settlement = await settlePayment(
+      {
+        from: authorization.from as Address,
+        to: authorization.to as Address,
+        value: authorization.value,
+        validAfter: authorization.validAfter,
+        validBefore: authorization.validBefore,
+        nonce: authorization.nonce,
+        signature,
+      },
+      receiptId,
+      {
+        resource: c.req.url,
+        description: finalConfig.description,
+        maxAmountRequired: centsToUsdcAmount(finalConfig.amountCents),
+        maxTimeoutSeconds: MAX_TIMEOUT_SECONDS,
+      }
     );
 
-    // Settle the payment (in background, don't block request)
-    settlePayment(payment, receipt).then((result) => {
-      if (!result.success) {
-        console.error("[x402] Settlement failed:", result.error);
-      } else {
-        console.log("[x402] Payment settled:", result.txHash);
-      }
-    });
+    if (settlement.status === "pending") {
+      // The transfer may land on-chain: keep the nonce reserved and record it for reconciliation.
+      const pendingReceipt = await issueReceipt(receiptId, payment, endpoint, settlement.txHash);
+      await recordPayment(pendingReceipt, endpoint, method, "pending");
+      return serviceUnavailable(c, "Payment settlement pending", {
+        receiptId,
+        txHash: settlement.txHash,
+      });
+    }
 
-    // Add payment response header
+    if (!settlement.success) {
+      await releaseNonce(nonceKey);
+      if (settlement.retryable) {
+        return serviceUnavailable(c, "Payment settlement temporarily unavailable");
+      }
+      throw new HTTPException(402, {
+        message: settlement.error || "Payment settlement failed",
+      });
+    }
+
+    const receipt = await issueReceipt(receiptId, payment, endpoint, settlement.txHash);
+    await recordPayment(receipt, endpoint, method, "completed");
+    await recordUsage(authorization.from, endpoint, method, finalConfig.amountCents, "x402");
+
     c.header(
       PAYMENT_RESPONSE_HEADER,
       JSON.stringify({
         success: true,
         network: payment.network,
-        payer: payment.payload.authorization.from,
-        amount: payment.payload.authorization.value,
+        payer: authorization.from,
+        amount: authorization.value,
+        transaction: settlement.txHash,
         receiptId: receipt.receiptId,
       })
     );
 
-    // Add receipt header
     c.header(
       PAYMENT_RECEIPT_HEADER,
       Buffer.from(JSON.stringify(receipt)).toString("base64")
     );
 
-    // Store payment info in context for logging
     c.set("x402Payment" as never, {
-      payer: payment.payload.authorization.from,
-      amount: payment.payload.authorization.value,
+      payer: authorization.from,
+      amount: authorization.value,
       network: payment.network,
       receiptId: receipt.receiptId,
+      txHash: settlement.txHash,
     });
     c.set("x402PaymentType" as never, "x402");
 

@@ -8,19 +8,39 @@
  * 3. Handles payment disputes
  */
 
-import { createPublicClient, createWalletClient, http, parseAbi, type Address, type Hash } from "viem";
+import { randomUUID } from "node:crypto";
+import {
+  createPublicClient,
+  createWalletClient,
+  http,
+  parseAbi,
+  TransactionReceiptNotFoundError,
+  type Address,
+  type Hash,
+} from "viem";
 import { base } from "viem/chains";
 import { privateKeyToAccount } from "viem/accounts";
 import { getRedis } from "../../utils/redis.js";
 import { getDb, apiPayments } from "../../db/index.js";
 import { eq } from "drizzle-orm";
-
-// USDC contract on Base
-const BASE_USDC_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" as Address;
+import {
+  BASE_USDC_ADDRESS,
+  PaymentVerificationUnavailableError,
+  verifyPaymentOnChain,
+} from "./index.js";
 
 // Settlement cache prefix
 const SETTLEMENT_CACHE_PREFIX = "x402:settlement:";
 const DISPUTE_CACHE_PREFIX = "x402:dispute:";
+const DISPUTE_LOCK_PREFIX = "x402:dispute:lock:";
+
+const SETTLED_TTL_SECONDS = 86400;
+const PENDING_TTL_SECONDS = 3600;
+const DISPUTE_TTL_SECONDS = 604800;
+const DISPUTE_LOCK_TTL_SECONDS = 300;
+const FACILITATOR_TIMEOUT_MS = 30000;
+// x402 v1 network name for Base mainnet
+const FACILITATOR_NETWORK = "base";
 
 // Settlement status
 export type SettlementStatus =
@@ -49,6 +69,16 @@ export interface SettlementResult {
   txHash?: string;
   error?: string;
   settledAt?: number;
+  /** True when nothing reached the chain and the same authorization may be retried. */
+  retryable?: boolean;
+}
+
+// Resource details forwarded to an external facilitator as x402 paymentRequirements
+export interface SettlementRequirements {
+  resource: string;
+  description?: string;
+  maxAmountRequired?: string;
+  maxTimeoutSeconds?: number;
 }
 
 // Dispute request
@@ -64,16 +94,23 @@ export interface DisputeResolution {
   disputeId: string;
   receiptId: string;
   status: "pending" | "approved" | "rejected";
+  requestedRefund?: boolean;
   resolution?: string;
   refundTxHash?: string;
   resolvedAt?: number;
 }
 
+// Response body of an x402 v1 facilitator /settle call
+interface FacilitatorSettleResponse {
+  success?: boolean;
+  errorReason?: string;
+  transaction?: string;
+  txHash?: string;
+}
+
 // USDC ABI for transfers
 const USDC_ABI = parseAbi([
   "function transferWithAuthorization(address from, address to, uint256 value, uint256 validAfter, uint256 validBefore, bytes32 nonce, bytes signature) external",
-  "function authorizationState(address authorizer, bytes32 nonce) view returns (bool)",
-  "function balanceOf(address account) view returns (uint256)",
   "function transfer(address to, uint256 amount) returns (bool)",
 ]);
 
@@ -109,198 +146,205 @@ function getBaseWalletClient() {
 }
 
 /**
- * Verify a payment authorization
+ * Settlement records are keyed by payer and nonce: EIP-3009 nonces are only
+ * unique per authorizer, so two payers may legitimately use the same nonce.
+ */
+function settlementKey(from: string, nonce: string): string {
+  return `${SETTLEMENT_CACHE_PREFIX}${from.toLowerCase()}:${nonce.toLowerCase()}`;
+}
+
+/**
+ * Verify a payment authorization: shape, validity window, EIP-712 signature,
+ * unused nonce and payer balance.
+ *
+ * Throws PaymentVerificationUnavailableError when on-chain state cannot be read.
  */
 export async function verifyAuthorization(
   auth: PaymentAuthorization
 ): Promise<{ valid: boolean; error?: string }> {
-  try {
-    const client = getBaseClient();
+  const result = await verifyPaymentOnChain({
+    payer: auth.from,
+    payee: auth.to,
+    amount: auth.value,
+    signature: auth.signature,
+    nonce: auth.nonce,
+    validAfter: auth.validAfter,
+    validBefore: auth.validBefore,
+  });
 
-    // Check if nonce is already used
-    // Note: Using 'as any' to bypass viem type incompatibilities
-    const nonceUsed = await (client as any).readContract({
-      address: BASE_USDC_ADDRESS,
-      abi: USDC_ABI,
-      functionName: "authorizationState",
-      args: [auth.from, auth.nonce as `0x${string}`],
-    });
-
-    if (nonceUsed) {
-      return { valid: false, error: "Authorization nonce already used" };
-    }
-
-    // Check payer balance
-    const balance = await (client as any).readContract({
-      address: BASE_USDC_ADDRESS,
-      abi: USDC_ABI,
-      functionName: "balanceOf",
-      args: [auth.from],
-    }) as bigint;
-
-    const requiredAmount = BigInt(auth.value);
-
-    if (balance < requiredAmount) {
-      return { valid: false, error: "Insufficient payer balance" };
-    }
-
-    // Check timing
-    const now = Math.floor(Date.now() / 1000);
-    const validAfter = parseInt(auth.validAfter);
-    const validBefore = parseInt(auth.validBefore);
-
-    if (now < validAfter) {
-      return { valid: false, error: "Authorization not yet valid" };
-    }
-
-    if (now > validBefore) {
-      return { valid: false, error: "Authorization expired" };
-    }
-
-    return { valid: true };
-  } catch (error) {
-    console.error("[Facilitator] Verification error:", error);
-    return {
-      valid: false,
-      error: error instanceof Error ? error.message : "Verification failed",
-    };
-  }
+  return result.valid ? { valid: true } : { valid: false, error: result.error };
 }
 
 /**
- * Settle a payment using TransferWithAuthorization
+ * Settle a payment using TransferWithAuthorization.
+ *
+ * Status semantics:
+ * - "settled": the transfer is confirmed on-chain.
+ * - "failed": the transfer did not happen. `retryable` marks transient failures.
+ * - "pending": the transfer may have been broadcast but its outcome is unknown.
+ *   Callers must not treat it as paid or as safely failed.
  */
 export async function settlePayment(
   auth: PaymentAuthorization,
-  receiptId: string
+  receiptId: string,
+  requirements?: SettlementRequirements
 ): Promise<SettlementResult> {
   const redis = getRedis();
-  const cacheKey = `${SETTLEMENT_CACHE_PREFIX}${auth.nonce}`;
+  const cacheKey = settlementKey(auth.from, auth.nonce);
 
+  const cached = await redis.get(cacheKey);
+  if (cached) {
+    const previous = JSON.parse(cached) as SettlementResult;
+    if (previous.status !== "pending" || !previous.txHash) {
+      return previous;
+    }
+    const resolved = await resolvePendingSettlement(previous.txHash as Hash, receiptId);
+    if (resolved) {
+      if (resolved.success) {
+        await redis.setex(cacheKey, SETTLED_TTL_SECONDS, JSON.stringify(resolved));
+      } else {
+        await redis.del(cacheKey);
+      }
+      return resolved;
+    }
+    return previous;
+  }
+
+  let verification: { valid: boolean; error?: string };
   try {
-    // Check if already settled
-    const cached = await redis.get(cacheKey);
-    if (cached) {
-      return JSON.parse(cached) as SettlementResult;
-    }
-
-    // Verify authorization first
-    const verification = await verifyAuthorization(auth);
-    if (!verification.valid) {
-      const result: SettlementResult = {
-        success: false,
-        status: "failed",
-        error: verification.error,
-      };
-      await redis.setex(cacheKey, 3600, JSON.stringify(result));
-      return result;
-    }
-
-    // Use external facilitator if configured
-    const facilitatorUrl = process.env.X402_FACILITATOR_URL;
-    if (facilitatorUrl) {
-      return settleWithExternalFacilitator(auth, receiptId, facilitatorUrl);
-    }
-
-    // Self-settlement (requires FACILITATOR_PRIVATE_KEY)
-    return settleDirectly(auth, receiptId);
+    verification = await verifyAuthorization(auth);
   } catch (error) {
-    console.error("[Facilitator] Settlement error:", error);
-    return {
-      success: false,
-      status: "failed",
-      error: error instanceof Error ? error.message : "Settlement failed",
-    };
+    if (error instanceof PaymentVerificationUnavailableError) {
+      return { success: false, status: "failed", error: "Verification unavailable", retryable: true };
+    }
+    throw error;
+  }
+
+  if (!verification.valid) {
+    return { success: false, status: "failed", error: verification.error };
+  }
+
+  const facilitatorUrl = process.env.X402_FACILITATOR_URL;
+  const result = facilitatorUrl
+    ? await settleWithExternalFacilitator(auth, facilitatorUrl, requirements)
+    : await settleDirectly(auth);
+
+  if (result.success) {
+    await redis.setex(cacheKey, SETTLED_TTL_SECONDS, JSON.stringify(result));
+    await updatePaymentStatus(receiptId, "completed", result.txHash);
+  } else if (result.status === "pending") {
+    await redis.setex(cacheKey, PENDING_TTL_SECONDS, JSON.stringify(result));
+    await updatePaymentStatus(receiptId, "pending", result.txHash);
+  }
+
+  return result;
+}
+
+/**
+ * Re-check a settlement whose transaction was broadcast but not confirmed.
+ * Returns null while the outcome is still unknown.
+ */
+async function resolvePendingSettlement(
+  txHash: Hash,
+  receiptId: string
+): Promise<SettlementResult | null> {
+  try {
+    const receipt = await getBaseClient().getTransactionReceipt({ hash: txHash });
+    if (receipt.status === "success") {
+      await updatePaymentStatus(receiptId, "completed", txHash);
+      return { success: true, status: "settled", txHash, settledAt: Date.now() };
+    }
+    await updatePaymentStatus(receiptId, "failed", txHash);
+    return { success: false, status: "failed", txHash, error: "Transaction reverted" };
+  } catch (error) {
+    if (!(error instanceof TransactionReceiptNotFoundError)) {
+      console.error("[Facilitator] Pending settlement lookup error:", error);
+    }
+    return null;
   }
 }
 
 /**
- * Settle payment using external x402 facilitator
+ * Settle payment using an external x402 v1 facilitator.
  */
 async function settleWithExternalFacilitator(
   auth: PaymentAuthorization,
-  receiptId: string,
-  facilitatorUrl: string
+  facilitatorUrl: string,
+  requirements?: SettlementRequirements
 ): Promise<SettlementResult> {
-  const redis = getRedis();
-  const cacheKey = `${SETTLEMENT_CACHE_PREFIX}${auth.nonce}`;
-
-  try {
-    const response = await fetch(`${facilitatorUrl}/settle`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        x402Version: 1,
-        scheme: "exact",
-        network: "eip155:8453",
-        payload: {
-          signature: auth.signature,
-          authorization: {
-            from: auth.from,
-            to: auth.to,
-            value: auth.value,
-            validAfter: auth.validAfter,
-            validBefore: auth.validBefore,
-            nonce: auth.nonce,
-          },
+  const network = FACILITATOR_NETWORK;
+  const body = {
+    x402Version: 1,
+    paymentPayload: {
+      x402Version: 1,
+      scheme: "exact",
+      network,
+      payload: {
+        signature: auth.signature,
+        authorization: {
+          from: auth.from,
+          to: auth.to,
+          value: auth.value,
+          validAfter: auth.validAfter,
+          validBefore: auth.validBefore,
+          nonce: auth.nonce,
         },
-      }),
+      },
+    },
+    paymentRequirements: {
+      scheme: "exact",
+      network,
+      maxAmountRequired: requirements?.maxAmountRequired ?? auth.value,
+      resource: requirements?.resource ?? "",
+      description: requirements?.description ?? "",
+      mimeType: "application/json",
+      payTo: auth.to,
+      maxTimeoutSeconds: requirements?.maxTimeoutSeconds ?? 300,
+      asset: BASE_USDC_ADDRESS,
+      extra: { name: "USD Coin", version: "2" },
+    },
+  };
+
+  let response: Response;
+  try {
+    response = await fetch(`${facilitatorUrl.replace(/\/+$/, "")}/settle`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(FACILITATOR_TIMEOUT_MS),
     });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({})) as { error?: string };
-      const result: SettlementResult = {
-        success: false,
-        status: "failed",
-        error: errorData.error || `HTTP ${response.status}`,
-      };
-      return result;
-    }
-
-    const data = await response.json() as { txHash?: string };
-
-    const result: SettlementResult = {
-      success: true,
-      status: "settled",
-      txHash: data.txHash,
-      settledAt: Date.now(),
-    };
-
-    // Cache successful settlement
-    await redis.setex(cacheKey, 86400, JSON.stringify(result)); // 24 hour cache
-
-    // Update database
-    await updatePaymentStatus(receiptId, "completed", data.txHash);
-
-    return result;
   } catch (error) {
-    console.error("[Facilitator] External settlement error:", error);
-    return {
-      success: false,
-      status: "failed",
-      error: error instanceof Error ? error.message : "External settlement failed",
-    };
+    // The request may have reached the facilitator before the connection dropped.
+    console.error("[Facilitator] External settlement request error:", error);
+    return { success: false, status: "pending", error: "Settlement outcome unknown" };
   }
+
+  if (response.status >= 500) {
+    console.error(`[Facilitator] External settlement returned HTTP ${response.status}`);
+    return { success: false, status: "pending", error: "Settlement outcome unknown" };
+  }
+
+  const data = (await response.json().catch(() => null)) as FacilitatorSettleResponse | null;
+  const txHash = data?.transaction || data?.txHash || undefined;
+
+  if (!response.ok || !data || data.success !== true || !txHash) {
+    if (data?.errorReason) {
+      console.error("[Facilitator] External settlement rejected:", data.errorReason);
+    }
+    return { success: false, status: "failed", txHash, error: "Settlement rejected" };
+  }
+
+  return { success: true, status: "settled", txHash, settledAt: Date.now() };
 }
 
 /**
- * Settle payment directly on-chain
+ * Settle payment directly on-chain with the facilitator wallet.
  */
-async function settleDirectly(
-  auth: PaymentAuthorization,
-  receiptId: string
-): Promise<SettlementResult> {
-  const redis = getRedis();
-  const cacheKey = `${SETTLEMENT_CACHE_PREFIX}${auth.nonce}`;
-
+async function settleDirectly(auth: PaymentAuthorization): Promise<SettlementResult> {
+  let hash: Hash;
   try {
     const walletClient = getBaseWalletClient();
-    const publicClient = getBaseClient();
-
-    // Execute TransferWithAuthorization
-    const hash = await (walletClient as any).writeContract({
+    hash = await (walletClient as any).writeContract({
       address: BASE_USDC_ADDRESS,
       abi: USDC_ABI,
       functionName: "transferWithAuthorization",
@@ -314,45 +358,25 @@ async function settleDirectly(
         auth.signature as `0x${string}`,
       ],
     });
+  } catch (error) {
+    console.error("[Facilitator] Direct settlement submission error:", error);
+    return { success: false, status: "failed", error: "Settlement failed", retryable: true };
+  }
 
-    // Wait for confirmation
-    const receipt = await publicClient.waitForTransactionReceipt({
+  try {
+    const receipt = await getBaseClient().waitForTransactionReceipt({
       hash,
       confirmations: 1,
     });
 
     if (receipt.status !== "success") {
-      const result: SettlementResult = {
-        success: false,
-        status: "failed",
-        txHash: hash,
-        error: "Transaction reverted",
-      };
-      await redis.setex(cacheKey, 3600, JSON.stringify(result));
-      return result;
+      return { success: false, status: "failed", txHash: hash, error: "Transaction reverted" };
     }
 
-    const result: SettlementResult = {
-      success: true,
-      status: "settled",
-      txHash: hash,
-      settledAt: Date.now(),
-    };
-
-    // Cache successful settlement
-    await redis.setex(cacheKey, 86400, JSON.stringify(result));
-
-    // Update database
-    await updatePaymentStatus(receiptId, "completed", hash);
-
-    return result;
+    return { success: true, status: "settled", txHash: hash, settledAt: Date.now() };
   } catch (error) {
-    console.error("[Facilitator] Direct settlement error:", error);
-    return {
-      success: false,
-      status: "failed",
-      error: error instanceof Error ? error.message : "Direct settlement failed",
-    };
+    console.error("[Facilitator] Settlement confirmation error:", error);
+    return { success: false, status: "pending", txHash: hash, error: "Settlement outcome unknown" };
   }
 }
 
@@ -386,26 +410,17 @@ export async function fileDispute(
   request: DisputeRequest
 ): Promise<{ disputeId: string; status: string }> {
   const redis = getRedis();
-  const disputeId = `dispute_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 8)}`;
+  const disputeId = `dispute_${randomUUID()}`;
   const cacheKey = `${DISPUTE_CACHE_PREFIX}${disputeId}`;
 
   const dispute: DisputeResolution = {
     disputeId,
     receiptId: request.receiptId,
     status: "pending",
-    resolution: undefined,
-    refundTxHash: undefined,
-    resolvedAt: undefined,
+    requestedRefund: request.requestedRefund,
   };
 
-  // Store dispute
-  await redis.setex(cacheKey, 604800, JSON.stringify(dispute)); // 7 day TTL
-
-  console.log("[Facilitator] Dispute filed:", {
-    disputeId,
-    receiptId: request.receiptId,
-    reason: request.reason,
-  });
+  await redis.setex(cacheKey, DISPUTE_TTL_SECONDS, JSON.stringify(dispute));
 
   return {
     disputeId,
@@ -431,7 +446,11 @@ export async function getDisputeStatus(
 }
 
 /**
- * Resolve a dispute (admin function)
+ * Resolve a dispute (admin function).
+ *
+ * Approving a dispute that requested a refund returns the settled USDC amount
+ * to the payer from the facilitator wallet. If the refund does not confirm,
+ * the dispute stays pending so the resolution can be retried.
  */
 export async function resolveDispute(
   disputeId: string,
@@ -440,51 +459,60 @@ export async function resolveDispute(
 ): Promise<DisputeResolution> {
   const redis = getRedis();
   const cacheKey = `${DISPUTE_CACHE_PREFIX}${disputeId}`;
-  const cached = await redis.get(cacheKey);
+  const lockKey = `${DISPUTE_LOCK_PREFIX}${disputeId}`;
 
-  if (!cached) {
-    throw new Error("Dispute not found");
+  const locked = await redis.set(lockKey, "1", "EX", DISPUTE_LOCK_TTL_SECONDS, "NX");
+  if (locked !== "OK") {
+    throw new Error("Dispute resolution already in progress");
   }
 
-  const dispute = JSON.parse(cached) as DisputeResolution;
+  try {
+    const cached = await redis.get(cacheKey);
+    if (!cached) {
+      throw new Error("Dispute not found");
+    }
 
-  dispute.status = approved ? "approved" : "rejected";
-  dispute.resolution = resolution;
-  dispute.resolvedAt = Date.now();
+    const dispute = JSON.parse(cached) as DisputeResolution;
+    if (dispute.status !== "pending") {
+      throw new Error("Dispute already resolved");
+    }
 
-  // If approved and refund requested, process refund
-  if (approved) {
-    console.log("[Facilitator] Processing refund for dispute:", disputeId);
+    if (approved && dispute.requestedRefund !== false) {
+      const db = getDb();
+      const [payment] = await db
+        .select()
+        .from(apiPayments)
+        .where(eq(apiPayments.receiptId, dispute.receiptId))
+        .limit(1);
 
-    // Look up the original payment to get payer address and amount
-    const db = getDb();
-    const payment = await db.query.apiPayments.findFirst({
-      where: eq(apiPayments.receiptId, dispute.receiptId),
-    });
+      if (!payment || payment.paymentType !== "x402" || payment.status !== "completed") {
+        throw new Error("No settled x402 payment to refund");
+      }
 
-    if (payment) {
-      const refundResult = await processRefund(
+      const refund = await processRefund(
         payment.payerAddress as Address,
-        String(payment.amount),
-        `Dispute ${disputeId} approved: ${resolution}`
+        payment.amountUsdc,
+        resolution
       );
 
-      if (refundResult.success) {
-        dispute.refundTxHash = refundResult.txHash;
-        // Update payment status to refunded
-        await updatePaymentStatus(dispute.receiptId, "refunded", refundResult.txHash);
-      } else {
-        console.error("[Facilitator] Refund failed:", refundResult.error);
-        dispute.resolution = `${resolution} (refund failed: ${refundResult.error})`;
+      if (!refund.success) {
+        throw new Error("Refund failed");
       }
-    } else {
-      console.warn("[Facilitator] Payment not found for receiptId:", dispute.receiptId);
+
+      dispute.refundTxHash = refund.txHash;
+      await updatePaymentStatus(dispute.receiptId, "refunded");
     }
+
+    dispute.status = approved ? "approved" : "rejected";
+    dispute.resolution = resolution;
+    dispute.resolvedAt = Date.now();
+
+    await redis.setex(cacheKey, DISPUTE_TTL_SECONDS, JSON.stringify(dispute));
+
+    return dispute;
+  } finally {
+    await redis.del(lockKey);
   }
-
-  await redis.setex(cacheKey, 604800, JSON.stringify(dispute));
-
-  return dispute;
 }
 
 /**
@@ -495,61 +523,46 @@ export async function processRefund(
   amount: string,
   reason: string
 ): Promise<{ success: boolean; txHash?: string; error?: string }> {
+  let hash: Hash;
   try {
     const walletClient = getBaseWalletClient();
-    const publicClient = getBaseClient();
-
-    // Transfer USDC from facilitator to recipient
-    const hash = await (walletClient as any).writeContract({
+    hash = await (walletClient as any).writeContract({
       address: BASE_USDC_ADDRESS,
       abi: USDC_ABI,
       functionName: "transfer",
       args: [to, BigInt(amount)],
     });
+  } catch (error) {
+    console.error("[Facilitator] Refund submission error:", { to, amount, reason, error });
+    return { success: false, error: "Refund failed" };
+  }
 
-    // Wait for confirmation
-    const receipt = await publicClient.waitForTransactionReceipt({
+  try {
+    const receipt = await getBaseClient().waitForTransactionReceipt({
       hash,
       confirmations: 1,
     });
 
     if (receipt.status !== "success") {
-      return {
-        success: false,
-        txHash: hash,
-        error: "Refund transaction reverted",
-      };
+      return { success: false, txHash: hash, error: "Refund transaction reverted" };
     }
 
-    console.log("[Facilitator] Refund processed:", {
-      to,
-      amount,
-      reason,
-      txHash: hash,
-    });
-
-    return {
-      success: true,
-      txHash: hash,
-    };
+    return { success: true, txHash: hash };
   } catch (error) {
-    console.error("[Facilitator] Refund error:", error);
-    return {
-      success: false,
-      error: error instanceof Error ? error.message : "Refund failed",
-    };
+    console.error("[Facilitator] Refund confirmation error:", { to, amount, reason, txHash: hash, error });
+    return { success: false, txHash: hash, error: "Refund outcome unknown" };
   }
 }
 
 /**
- * Get settlement status
+ * Get settlement status for a payer's authorization nonce
  */
 export async function getSettlementStatus(
+  from: string,
   nonce: string
 ): Promise<SettlementResult | null> {
   const redis = getRedis();
-  const cacheKey = `${SETTLEMENT_CACHE_PREFIX}${nonce}`;
-  const cached = await redis.get(cacheKey);
+  const cached = await redis.get(settlementKey(from, nonce));
 
   if (cached) {
     return JSON.parse(cached) as SettlementResult;

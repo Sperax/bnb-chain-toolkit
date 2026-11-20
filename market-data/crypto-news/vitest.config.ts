@@ -24,6 +24,12 @@ export default defineConfig({
       ],
     },
     testTimeout: 10000,
+    server: {
+      deps: {
+        // @x402/next imports 'next/server' without an extension, which Node ESM cannot resolve.
+        inline: ['@x402/next'],
+      },
+    },
   },
   resolve: {
     alias: {

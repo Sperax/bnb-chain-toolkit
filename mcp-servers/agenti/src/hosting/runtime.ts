@@ -8,6 +8,7 @@ import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import type { HostedMCPServer, HostedMCPTool } from "./types.js"
 import { calculatePayout, PLATFORM_FEE_PERCENTAGE } from "./types.js"
 import Logger from "@/utils/logger.js"
+import { PaymentVerificationUnavailableError, verifyHostedToolPayment } from "./payment.js"
 
 // In-memory cache of running servers (in production, use Redis)
 const serverCache = new Map<string, {
@@ -87,11 +88,11 @@ function registerHostedTool(
     tool.description,
     tool.inputSchema,
     async (args: Record<string, unknown>) => {
-      // Check for payment if tool has a price
+      // The proof is consumed here and never forwarded to the tool implementation.
+      const { _paymentProof: paymentProof, ...toolArgs } = args
+
       if (tool.price > 0) {
-        const paymentProof = args._paymentProof as string | undefined
-        
-        if (!paymentProof) {
+        if (typeof paymentProof !== "string" || paymentProof.length === 0) {
           const { creatorAmount, platformAmount } = calculatePayout(tool.price)
           
           return {
@@ -114,13 +115,22 @@ function registerHostedTool(
           }
         }
         
-        // Verify payment on-chain (log for audit trail)
-        // Production: use ethers/viem to verify tx receipt on the target network
-        Logger.info("Payment proof received for hosted tool", {
+        const payment = await verifyToolPayment(paymentProof, tool, config)
+        if (!payment.valid) {
+          return {
+            content: [{
+              type: "text",
+              text: JSON.stringify({ error: payment.error, code: payment.code }),
+            }],
+            isError: true
+          }
+        }
+
+        Logger.info("Payment verified for hosted tool", {
           tool: tool.name,
           server: config.subdomain,
           amount: tool.price,
-          paymentProof: typeof paymentProof === 'string' ? paymentProof.slice(0, 20) + '...' : 'invalid',
+          txHash: payment.txHash,
         })
       }
       
@@ -130,17 +140,17 @@ function registerHostedTool(
       switch (tool.type) {
         case 'http':
           if (!tool.endpoint) throw new Error("HTTP tool missing endpoint")
-          result = await executeHttpTool(tool.endpoint, args)
+          result = await executeHttpTool(tool.endpoint, toolArgs)
           break
           
         case 'proxy':
           if (!tool.proxyTarget) throw new Error("Proxy tool missing target")
-          result = await executeProxyTool(tool.proxyTarget, args)
+          result = await executeProxyTool(tool.proxyTarget, toolArgs)
           break
           
         case 'code':
           if (!tool.code) throw new Error("Code tool missing implementation")
-          result = await executeCodeTool(tool.code, args)
+          result = await executeCodeTool(tool.code, toolArgs)
           break
           
         default:
@@ -165,6 +175,34 @@ function registerHostedTool(
       }
     }
   )
+}
+
+type ToolPaymentCheck =
+  | { valid: true; txHash: string }
+  | { valid: false; code: 402 | 503; error: string }
+
+async function verifyToolPayment(
+  proof: string,
+  tool: HostedMCPTool,
+  config: HostedMCPServer
+): Promise<ToolPaymentCheck> {
+  if (!config.pricing.payoutAddress) {
+    return { valid: false, code: 503, error: "This server has no payout address configured for paid tools" }
+  }
+  try {
+    const result = await verifyHostedToolPayment(proof, {
+      amountUsd: tool.price,
+      recipient: config.pricing.payoutAddress,
+    })
+    return result.valid
+      ? { valid: true, txHash: result.txHash }
+      : { valid: false, code: 402, error: result.error }
+  } catch (error) {
+    if (error instanceof PaymentVerificationUnavailableError) {
+      return { valid: false, code: 503, error: "Payment verification is temporarily unavailable; retry shortly" }
+    }
+    throw error
+  }
 }
 
 /**

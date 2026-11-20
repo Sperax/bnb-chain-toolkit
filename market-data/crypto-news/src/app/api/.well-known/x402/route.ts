@@ -12,7 +12,7 @@
 import { NextResponse } from 'next/server';
 import {
   PAYMENT_ADDRESS,
-  NETWORKS,
+  API_PRICING,
   CURRENT_NETWORK,
   FACILITATOR_URL,
   IS_PRODUCTION,
@@ -23,57 +23,60 @@ import {
 export const dynamic = 'force-dynamic'; // Dynamic to reflect current config
 export const revalidate = 60; // Revalidate every minute
 
-// Simplified route definitions for discovery
-const DISCOVERABLE_ENDPOINTS = [
-  { method: 'GET', path: '/api/v1/news', price: '$0.001', description: 'Latest crypto news' },
-  { method: 'GET', path: '/api/v1/coins', price: '$0.002', description: 'All cryptocurrency data' },
-  { method: 'GET', path: '/api/v1/coin/:id', price: '$0.001', description: 'Single coin details' },
-  { method: 'GET', path: '/api/v1/market-data', price: '$0.002', description: 'Market overview' },
-  { method: 'GET', path: '/api/v1/trending', price: '$0.001', description: 'Trending coins' },
-  { method: 'GET', path: '/api/v1/defi', price: '$0.003', description: 'DeFi protocols data' },
-  { method: 'GET', path: '/api/v1/analysis', price: '$0.005', description: 'AI market analysis' },
-  { method: 'GET', path: '/api/v1/sentiment', price: '$0.005', description: 'Market sentiment' },
-  { method: 'GET', path: '/api/v1/alerts', price: '$0.002', description: 'Price alerts' },
-  { method: 'GET', path: '/api/v1/export', price: '$0.01', description: 'Bulk data export' },
-];
+type PricedEndpoint = keyof typeof API_PRICING;
 
-// Only advertise networks we're currently accepting
-const ACTIVE_NETWORKS = IS_TESTNET ? [NETWORKS.BASE_SEPOLIA] : [NETWORKS.BASE_MAINNET];
+// Discovery is derived from API_PRICING so advertised prices always match what hybridAuthMiddleware charges.
+const ENDPOINT_DOCS: Record<PricedEndpoint, { path: string; description: string; category: string }> = {
+  '/api/v1/coins': { path: '/api/v1/coins', description: 'All cryptocurrency data', category: 'Market Data' },
+  '/api/v1/coin': { path: '/api/v1/coin/:coinId', description: 'Single coin details', category: 'Market Data' },
+  '/api/v1/market-data': { path: '/api/v1/market-data', description: 'Market overview', category: 'Market Data' },
+  '/api/v1/trending': { path: '/api/v1/trending', description: 'Trending coins', category: 'Market Data' },
+  '/api/v1/gas': { path: '/api/v1/gas', description: 'Gas prices', category: 'Market Data' },
+  '/api/v1/exchanges': { path: '/api/v1/exchanges', description: 'Exchange data', category: 'Market Data' },
+  '/api/v1/search': { path: '/api/v1/search', description: 'Coin search', category: 'Market Data' },
+  '/api/v1/defi': { path: '/api/v1/defi', description: 'DeFi protocols data', category: 'DeFi' },
+  '/api/v1/export': { path: '/api/v1/export', description: 'Bulk data export', category: 'Export' },
+  '/api/v1/historical': {
+    path: '/api/v1/historical/:coinId',
+    description: 'Historical price data',
+    category: 'Export',
+  },
+  '/api/v1/alerts': { path: '/api/v1/alerts', description: 'Price alerts', category: 'Alerts' },
+};
 
-// Include both if explicitly configured for multi-network
-const ALL_SUPPORTED_NETWORKS = [NETWORKS.BASE_MAINNET, NETWORKS.BASE_SEPOLIA];
+const CATEGORY_ICONS: Record<string, string> = {
+  'Market Data': '📊',
+  DeFi: '🔗',
+  Export: '📦',
+  Alerts: '🔔',
+};
+
+const PRICED_ENDPOINTS = Object.keys(API_PRICING) as PricedEndpoint[];
 
 export async function GET() {
   // Check if payment is properly configured
   const isConfigured =
     PAYMENT_ADDRESS && PAYMENT_ADDRESS !== '0x40252CFDF8B20Ed757D61ff157719F33Ec332402';
 
-  const resources = DISCOVERABLE_ENDPOINTS.map((ep) => ({
-    ...ep,
+  const resources = PRICED_ENDPOINTS.map((endpoint) => ({
+    method: 'GET',
+    path: ENDPOINT_DOCS[endpoint].path,
+    price: API_PRICING[endpoint],
+    description: ENDPOINT_DOCS[endpoint].description,
+    category: ENDPOINT_DOCS[endpoint].category,
     network: CURRENT_NETWORK,
     payTo: PAYMENT_ADDRESS,
     mimeType: 'application/json',
   }));
 
+  const prices = PRICED_ENDPOINTS.map((endpoint) => Number(API_PRICING[endpoint].slice(1)));
+
   // Categorize endpoints for AI agent discoverability
-  const categories = [
-    { name: 'News', icon: '📰', endpoints: resources.filter((r) => r.path.includes('news')) },
-    {
-      name: 'Market Data',
-      icon: '📊',
-      endpoints: resources.filter((r) => r.path.includes('coin') || r.path.includes('market')),
-    },
-    { name: 'DeFi', icon: '🔗', endpoints: resources.filter((r) => r.path.includes('defi')) },
-    {
-      name: 'AI Analysis',
-      icon: '🤖',
-      endpoints: resources.filter(
-        (r) => r.path.includes('analysis') || r.path.includes('sentiment')
-      ),
-    },
-    { name: 'Alerts', icon: '🔔', endpoints: resources.filter((r) => r.path.includes('alert')) },
-    { name: 'Export', icon: '📦', endpoints: resources.filter((r) => r.path.includes('export')) },
-  ].filter((c) => c.endpoints.length > 0);
+  const categories = Object.entries(CATEGORY_ICONS).map(([name, icon]) => ({
+    name,
+    icon,
+    endpoints: resources.filter((r) => r.category === name),
+  }));
 
   return NextResponse.json(
     {
@@ -92,10 +95,10 @@ export async function GET() {
       payment: {
         payTo: PAYMENT_ADDRESS,
         configured: isConfigured,
-        networks: ALL_SUPPORTED_NETWORKS,
+        networks: [CURRENT_NETWORK],
         activeNetwork: CURRENT_NETWORK,
         activeNetworkName: getNetworkDisplayName(CURRENT_NETWORK),
-        preferredNetwork: IS_TESTNET ? NETWORKS.BASE_SEPOLIA : NETWORKS.BASE_MAINNET,
+        preferredNetwork: CURRENT_NETWORK,
         asset: 'USDC',
         facilitator: FACILITATOR_URL,
       },
@@ -111,8 +114,8 @@ export async function GET() {
       pricing: {
         currency: 'USD',
         priceRange: {
-          min: '$0.001',
-          max: '$0.05',
+          min: `$${Math.min(...prices)}`,
+          max: `$${Math.max(...prices)}`,
         },
         totalEndpoints: resources.length,
         payPerRequest: true,
@@ -128,18 +131,22 @@ export async function GET() {
 
       // Usage examples for AI agents
       examples: {
-        curl: `curl -H "X-Payment: <payment_signature>" https://cryptocurrency.cv/api/v1/news`,
-        javascript: `import { payFetch } from '@x402/fetch';
-const response = await payFetch('https://cryptocurrency.cv/api/v1/news', { wallet });`,
-        python: `import x402
-response = x402.get('https://cryptocurrency.cv/api/v1/news', wallet=wallet)`,
+        curl: `curl -i https://cryptocurrency.cv/api/v1/coins # 402 with PAYMENT-REQUIRED requirements`,
+        javascript: `import { wrapFetchWithPayment } from '@x402/fetch';
+import { x402Client } from '@x402/core/client';
+import { registerExactEvmScheme } from '@x402/evm/exact/client';
+import { privateKeyToAccount } from 'viem/accounts';
+
+const client = registerExactEvmScheme(new x402Client(), { signer: privateKeyToAccount(PRIVATE_KEY) });
+const fetchWithPayment = wrapFetchWithPayment(fetch, client);
+const response = await fetchWithPayment('https://cryptocurrency.cv/api/v1/coins');`,
       },
 
       // SDK links
       sdks: {
         npm: '@x402/fetch',
-        go: 'github.com/coinbase/x402-go',
-        python: 'pip install x402-client',
+        go: 'github.com/coinbase/x402/go',
+        python: 'pip install x402',
       },
 
       // Metadata

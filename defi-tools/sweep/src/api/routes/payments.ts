@@ -18,7 +18,7 @@ import {
 } from "../../services/payments/pricing.js";
 import {
   getCredits,
-  addCredits,
+  creditVerifiedDeposit,
   getCreditHistory,
   processDepositWebhook,
   getCreditsDepositAddress,
@@ -28,10 +28,17 @@ import {
   getReceipt,
   validateReceipt,
 } from "../middleware/x402.js";
+import { authMiddleware } from "../middleware/auth.js";
+import { getRedis } from "../../utils/redis.js";
 import { getDb, apiPayments, apiUsage, apiCredits } from "../../db/index.js";
 import { eq, desc, and, gte, sql } from "drizzle-orm";
 
 const paymentsRoutes = new Hono();
+
+// One refund per receipt; receipts live for 24h, keep the guard twice as long
+const REFUND_GUARD_PREFIX = "x402:refund:";
+const REFUND_GUARD_TTL_SECONDS = 172800;
+const RETRY_AFTER_SECONDS = "30";
 
 // ============================================================
 // Schemas
@@ -43,7 +50,7 @@ const walletAddressSchema = z.object({
 
 const depositBodySchema = z.object({
   walletAddress: z.string().regex(/^0x[a-fA-F0-9]{40}$/, "Invalid wallet address"),
-  amountUsdc: z.string().min(1, "Amount required"),
+  amountUsdc: z.string().regex(/^\d{1,30}$/, "Amount must be an integer number of micro-USDC"),
   txHash: z.string().optional(),
 });
 
@@ -199,26 +206,30 @@ paymentsRoutes.post(
         );
       }
 
-      // If txHash provided, process immediately
+      // If txHash provided, verify the transfer on-chain and credit the sender
       if (txHash) {
-        const result = await addCredits(walletAddress, cents, txHash, "USDC deposit");
+        const result = await creditVerifiedDeposit(walletAddress, txHash, "USDC deposit");
 
         if (!result.success) {
+          if (result.retryable) {
+            c.header("Retry-After", RETRY_AFTER_SECONDS);
+          }
           return c.json(
             {
               success: false,
               error: result.error,
             },
-            400
+            result.retryable ? 503 : 400
           );
         }
 
+        const newBalance = result.newBalance ?? 0;
         return c.json({
           success: true,
           data: {
-            creditsAdded: cents,
-            newBalance: result.newBalance,
-            newBalanceUsd: (result.newBalance / 100).toFixed(2),
+            creditsAdded: result.creditsAdded,
+            newBalance,
+            newBalanceUsd: (newBalance / 100).toFixed(2),
           },
         });
       }
@@ -362,28 +373,44 @@ paymentsRoutes.post(
   async (c) => {
     const { type, walletAddress, txHash, amount, signature } = c.req.valid("json");
 
-    // Verify webhook signature if configured
     const webhookSecret = process.env.PAYMENTS_WEBHOOK_SECRET;
-    if (webhookSecret && signature) {
-      const expectedSignature = crypto
-        .createHmac("sha256", webhookSecret)
-        .update(`${type}:${walletAddress}:${txHash}:${amount}`)
-        .digest("hex");
+    if (!webhookSecret) {
+      return c.json(
+        {
+          success: false,
+          error: "Webhook not configured",
+        },
+        503
+      );
+    }
 
-      if (signature !== expectedSignature) {
-        return c.json(
-          {
-            success: false,
-            error: "Invalid webhook signature",
-          },
-          401
-        );
-      }
+    const expectedSignature = crypto
+      .createHmac("sha256", webhookSecret)
+      .update(`${type}:${walletAddress}:${txHash}:${amount}`)
+      .digest();
+    const providedSignature = Buffer.from(signature ?? "", "hex");
+
+    if (
+      providedSignature.length !== expectedSignature.length ||
+      !crypto.timingSafeEqual(providedSignature, expectedSignature)
+    ) {
+      return c.json(
+        {
+          success: false,
+          error: "Invalid webhook signature",
+        },
+        401
+      );
     }
 
     try {
       if (type === "deposit") {
-        const result = await processDepositWebhook(walletAddress, txHash, amount);
+        const result = await processDepositWebhook(walletAddress, txHash);
+
+        if (!result.success && result.retryable) {
+          c.header("Retry-After", RETRY_AFTER_SECONDS);
+          return c.json({ success: false, error: result.error }, 503);
+        }
 
         return c.json({
           success: result.success,
@@ -446,13 +473,20 @@ paymentsRoutes.get("/receipt/:receiptId", async (c) => {
 
 /**
  * POST /payments/refund
- * Request a refund for a failed request
+ * Request a refund for a failed request.
+ * Only the payer of the receipt may request it, and only once per receipt.
  */
 paymentsRoutes.post(
   "/refund",
+  authMiddleware,
   zValidator("json", refundBodySchema),
   async (c) => {
     const { receiptId, reason } = c.req.valid("json");
+    const walletAddress = c.get("walletAddress") as string | undefined;
+
+    if (!walletAddress) {
+      throw new HTTPException(401, { message: "Authentication required" });
+    }
 
     try {
       // Get the original payment
@@ -468,14 +502,50 @@ paymentsRoutes.post(
         );
       }
 
+      if (receipt.payer.toLowerCase() !== walletAddress.toLowerCase()) {
+        return c.json(
+          {
+            success: false,
+            error: "Only the payer can request a refund for this receipt",
+          },
+          403
+        );
+      }
+
+      const redis = getRedis();
+      const guardKey = `${REFUND_GUARD_PREFIX}${receiptId}`;
+      const reserved = await redis.set(
+        guardKey,
+        walletAddress.toLowerCase(),
+        "EX",
+        REFUND_GUARD_TTL_SECONDS,
+        "NX"
+      );
+
+      if (reserved !== "OK") {
+        return c.json(
+          {
+            success: false,
+            error: "Refund already issued for this receipt",
+          },
+          409
+        );
+      }
+
       // Convert USDC to cents
       const usdcMicros = BigInt(receipt.amount);
       const cents = Number(usdcMicros / BigInt(10000));
 
       // Issue refund as credits
-      const result = await refundCredits(receipt.payer, cents, reason);
+      const result = await refundCredits(receipt.payer, cents, reason).catch(
+        async (error: unknown) => {
+          await redis.del(guardKey);
+          throw error;
+        }
+      );
 
       if (!result.success) {
+        await redis.del(guardKey);
         return c.json(
           {
             success: false,

@@ -5,12 +5,18 @@
  * Verifies USDC transfers on Base network.
  */
 
-import { type Address, type PublicClient } from "viem";
+import {
+  type Address,
+  type Hex,
+  type PublicClient,
+  TransactionReceiptNotFoundError,
+  isAddress,
+  verifyTypedData,
+} from "viem";
 import { getViemClient } from "../../utils/viem.js";
-import { getRedis } from "../../utils/redis.js";
 
 // USDC contract on Base
-const BASE_USDC_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" as Address;
+export const BASE_USDC_ADDRESS = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" as Address;
 
 // Base chain ID
 const BASE_CHAIN_ID = 8453;
@@ -18,9 +24,29 @@ const BASE_CHAIN_ID = 8453;
 // Verification timeout (2 seconds as per requirements)
 const VERIFICATION_TIMEOUT_MS = 2000;
 
-// EIP-3009 TransferWithAuthorization signature
-const TRANSFER_WITH_AUTHORIZATION_TYPEHASH =
-  "TransferWithAuthorization(address from,address to,uint256 value,uint256 validAfter,uint256 validBefore,bytes32 nonce)";
+// EIP-712 domain of the Base USDC contract (FiatTokenV2_2)
+const USDC_EIP712_DOMAIN = {
+  name: "USD Coin",
+  version: "2",
+  chainId: BASE_CHAIN_ID,
+  verifyingContract: BASE_USDC_ADDRESS,
+} as const;
+
+// EIP-3009 TransferWithAuthorization typed data
+const TRANSFER_WITH_AUTHORIZATION_TYPES = {
+  TransferWithAuthorization: [
+    { name: "from", type: "address" },
+    { name: "to", type: "address" },
+    { name: "value", type: "uint256" },
+    { name: "validAfter", type: "uint256" },
+    { name: "validBefore", type: "uint256" },
+    { name: "nonce", type: "bytes32" },
+  ],
+} as const;
+
+const UINT_PATTERN = /^\d{1,78}$/;
+const BYTES32_PATTERN = /^0x[0-9a-fA-F]{64}$/;
+const SIGNATURE_PATTERN = /^0x[0-9a-fA-F]+$/;
 
 // Inline ABIs for readContract
 const BALANCE_OF_ABI = [
@@ -46,16 +72,6 @@ const AUTHORIZATION_STATE_ABI = [
   },
 ] as const;
 
-const DOMAIN_SEPARATOR_ABI = [
-  {
-    name: "DOMAIN_SEPARATOR",
-    type: "function",
-    stateMutability: "view",
-    inputs: [],
-    outputs: [{ name: "", type: "bytes32" }],
-  },
-] as const;
-
 // Payment verification parameters
 export interface PaymentVerificationParams {
   payer: Address;
@@ -75,173 +91,145 @@ export interface PaymentVerificationResult {
   blockNumber?: bigint;
 }
 
+/**
+ * Thrown when on-chain state cannot be read (RPC outage, timeout).
+ * Callers must fail closed and ask the client to retry instead of
+ * treating the payment as valid or invalid.
+ */
+export class PaymentVerificationUnavailableError extends Error {
+  constructor(cause?: unknown) {
+    super("On-chain payment verification is temporarily unavailable");
+    this.name = "PaymentVerificationUnavailableError";
+    this.cause = cause;
+  }
+}
+
 // Get Base client using existing utility
 function getBaseClient(): PublicClient {
   return getViemClient("base");
 }
 
 /**
+ * Check that every field of an authorization is well formed.
+ */
+export function isWellFormedAuthorization(params: PaymentVerificationParams): boolean {
+  return (
+    isAddress(params.payer) &&
+    isAddress(params.payee) &&
+    UINT_PATTERN.test(params.amount) &&
+    UINT_PATTERN.test(params.validAfter) &&
+    UINT_PATTERN.test(params.validBefore) &&
+    BYTES32_PATTERN.test(params.nonce) &&
+    SIGNATURE_PATTERN.test(params.signature)
+  );
+}
+
+/**
+ * Verify the EIP-712 TransferWithAuthorization signature was produced by the payer.
+ * Signature checks are local and need no RPC access.
+ */
+export async function verifyTransferAuthorizationSignature(
+  params: PaymentVerificationParams
+): Promise<boolean> {
+  if (!isWellFormedAuthorization(params)) {
+    return false;
+  }
+
+  try {
+    return await verifyTypedData({
+      address: params.payer,
+      domain: USDC_EIP712_DOMAIN,
+      types: TRANSFER_WITH_AUTHORIZATION_TYPES,
+      primaryType: "TransferWithAuthorization",
+      message: {
+        from: params.payer,
+        to: params.payee,
+        value: BigInt(params.amount),
+        validAfter: BigInt(params.validAfter),
+        validBefore: BigInt(params.validBefore),
+        nonce: params.nonce as Hex,
+      },
+      signature: params.signature as Hex,
+    });
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Verify payment on-chain
  *
  * Checks:
- * 1. Payer has sufficient USDC balance
- * 2. Authorization nonce hasn't been used
- * 3. Signature is valid for EIP-3009 TransferWithAuthorization
+ * 1. Authorization fields are well formed and inside their validity window
+ * 2. Signature is a valid EIP-3009 TransferWithAuthorization by the payer
+ * 3. Payer has sufficient USDC balance
+ * 4. Authorization nonce hasn't been used
+ *
+ * Throws PaymentVerificationUnavailableError when on-chain state cannot be read.
  */
 export async function verifyPaymentOnChain(
   params: PaymentVerificationParams
 ): Promise<PaymentVerificationResult> {
+  if (!isWellFormedAuthorization(params)) {
+    return { valid: false, error: "Malformed payment authorization" };
+  }
+
+  const now = BigInt(Math.floor(Date.now() / 1000));
+
+  if (now < BigInt(params.validAfter)) {
+    return { valid: false, error: "Payment authorization not yet valid" };
+  }
+
+  if (now >= BigInt(params.validBefore)) {
+    return { valid: false, error: "Payment authorization expired" };
+  }
+
+  if (!(await verifyTransferAuthorizationSignature(params))) {
+    return { valid: false, error: "Invalid payment signature" };
+  }
+
   const startTime = Date.now();
+  let balance: bigint;
+  let nonceUsed: boolean;
 
   try {
     const client = getBaseClient();
-    const redis = getRedis();
-
-    // Check cache first for fast response
-    const cacheKey = `payment:verify:${params.payer}:${params.nonce}`;
-    const cached = await redis.get(cacheKey);
-    if (cached) {
-      return JSON.parse(cached) as PaymentVerificationResult;
-    }
-
-    // Run verifications in parallel for speed
     // Note: Using 'as any' to bypass viem type incompatibilities with authorizationList
-    const [balanceResult, nonceResult] = await Promise.all([
-      // Check payer balance
+    [balance, nonceUsed] = await Promise.all([
       (client as any).readContract({
         address: BASE_USDC_ADDRESS,
         abi: BALANCE_OF_ABI,
         functionName: "balanceOf",
         args: [params.payer],
-      }),
-      // Check if nonce is already used
+      }) as Promise<bigint>,
       (client as any).readContract({
         address: BASE_USDC_ADDRESS,
         abi: AUTHORIZATION_STATE_ABI,
         functionName: "authorizationState",
-        args: [params.payer, params.nonce as `0x${string}`],
-      }),
+        args: [params.payer, params.nonce as Hex],
+      }) as Promise<boolean>,
     ]);
-
-    // Verify balance is sufficient
-    const balance = balanceResult as bigint;
-    const requiredAmount = BigInt(params.amount);
-
-    if (balance < requiredAmount) {
-      return {
-        valid: false,
-        error: `Insufficient USDC balance: ${balance.toString()} < ${requiredAmount.toString()}`,
-      };
-    }
-
-    // Verify nonce hasn't been used
-    const nonceUsed = nonceResult as boolean;
-    if (nonceUsed) {
-      return {
-        valid: false,
-        error: "Authorization nonce already used",
-      };
-    }
-
-    // Verify signature (EIP-712 typed data)
-    const isValidSignature = await verifyEIP3009Signature(client, params);
-    if (!isValidSignature.valid) {
-      return {
-        valid: false,
-        error: isValidSignature.error || "Invalid signature",
-      };
-    }
-
-    // Verify timing constraints
-    const now = Math.floor(Date.now() / 1000);
-    const validAfter = parseInt(params.validAfter);
-    const validBefore = parseInt(params.validBefore);
-
-    if (now < validAfter) {
-      return {
-        valid: false,
-        error: "Payment authorization not yet valid",
-      };
-    }
-
-    if (now > validBefore) {
-      return {
-        valid: false,
-        error: "Payment authorization expired",
-      };
-    }
-
-    // Check total verification time
-    const elapsed = Date.now() - startTime;
-    if (elapsed > VERIFICATION_TIMEOUT_MS) {
-      console.warn(
-        `[Payment] Verification took ${elapsed}ms, exceeding ${VERIFICATION_TIMEOUT_MS}ms target`
-      );
-    }
-
-    const result: PaymentVerificationResult = {
-      valid: true,
-    };
-
-    // Cache successful verification
-    await redis.setex(cacheKey, 300, JSON.stringify(result)); // 5 minute cache
-
-    return result;
   } catch (error) {
     console.error("[Payment] On-chain verification error:", error);
-
-    // Return valid=true with warning if we can't verify
-    // This allows fallback to facilitator verification
-    if (process.env.X402_STRICT_VERIFICATION !== "true") {
-      console.warn("[Payment] Falling back to permissive mode");
-      return {
-        valid: true,
-        error: "On-chain verification unavailable, proceeding with caution",
-      };
-    }
-
-    return {
-      valid: false,
-      error: error instanceof Error ? error.message : "Verification failed",
-    };
+    throw new PaymentVerificationUnavailableError(error);
   }
-}
 
-/**
- * Verify EIP-3009 TransferWithAuthorization signature
- */
-async function verifyEIP3009Signature(
-  client: PublicClient,
-  params: PaymentVerificationParams
-): Promise<{ valid: boolean; error?: string }> {
-  try {
-    // Get domain separator from USDC contract
-    const domainSeparator = await (client as any).readContract({
-      address: BASE_USDC_ADDRESS,
-      abi: DOMAIN_SEPARATOR_ABI,
-      functionName: "DOMAIN_SEPARATOR",
-    });
-
-    // For production, we would verify the signature against the typed data
-    // The x402 facilitator does this for us, so we trust the signature
-    // if it passes balance and nonce checks
-
-    // In a full implementation, we would:
-    // 1. Reconstruct the EIP-712 typed data hash
-    // 2. Recover the signer from the signature
-    // 3. Verify the signer matches the payer
-
-    // For now, we rely on the facilitator for signature verification
-    // and only verify on-chain state (balance, nonce)
-
-    return { valid: true };
-  } catch (error) {
-    console.error("[Payment] Signature verification error:", error);
-    return {
-      valid: false,
-      error: "Signature verification failed",
-    };
+  const elapsed = Date.now() - startTime;
+  if (elapsed > VERIFICATION_TIMEOUT_MS) {
+    console.warn(
+      `[Payment] Verification took ${elapsed}ms, exceeding ${VERIFICATION_TIMEOUT_MS}ms target`
+    );
   }
+
+  if (nonceUsed) {
+    return { valid: false, error: "Authorization nonce already used" };
+  }
+
+  if (balance < BigInt(params.amount)) {
+    return { valid: false, error: "Insufficient USDC balance" };
+  }
+
+  return { valid: true };
 }
 
 /**
@@ -305,6 +293,69 @@ export async function checkUsdcTransfer(
   }
 }
 
+const TRANSFER_EVENT_TOPIC =
+  "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+
+// Receipt logs always carry topics; the installed viem typings omit them.
+interface ReceiptLog {
+  address: Address;
+  data: Hex;
+  topics: readonly Hex[];
+}
+
+export interface UsdcDeposit {
+  from: Address;
+  amount: bigint;
+  blockNumber: bigint;
+}
+
+/**
+ * Read a confirmed transaction and sum the Base USDC transferred from `from` to `to`.
+ * Returns null when the transaction is unknown, reverted or moved no matching USDC.
+ * Throws PaymentVerificationUnavailableError when the RPC cannot be reached.
+ */
+export async function getUsdcDepositFromTx(
+  txHash: Hex,
+  from: Address,
+  to: Address
+): Promise<UsdcDeposit | null> {
+  let receipt: Awaited<ReturnType<PublicClient["getTransactionReceipt"]>>;
+  try {
+    receipt = await getBaseClient().getTransactionReceipt({ hash: txHash });
+  } catch (error) {
+    if (error instanceof TransactionReceiptNotFoundError) {
+      return null;
+    }
+    console.error("[Payment] Receipt lookup error:", error);
+    throw new PaymentVerificationUnavailableError(error);
+  }
+
+  if (receipt.status !== "success") {
+    return null;
+  }
+
+  const fromTopic = `0x${from.slice(2).toLowerCase().padStart(64, "0")}`;
+  const toTopic = `0x${to.slice(2).toLowerCase().padStart(64, "0")}`;
+  let amount = 0n;
+
+  for (const log of receipt.logs as unknown as ReceiptLog[]) {
+    if (
+      log.address.toLowerCase() === BASE_USDC_ADDRESS.toLowerCase() &&
+      log.topics[0]?.toLowerCase() === TRANSFER_EVENT_TOPIC &&
+      log.topics[1]?.toLowerCase() === fromTopic &&
+      log.topics[2]?.toLowerCase() === toTopic
+    ) {
+      amount += BigInt(log.data);
+    }
+  }
+
+  if (amount === 0n) {
+    return null;
+  }
+
+  return { from, amount, blockNumber: receipt.blockNumber };
+}
+
 /**
  * Get USDC balance on Base
  */
@@ -331,6 +382,10 @@ export function verifyPaymentAmount(
   providedAmount: string,
   requiredCents: number
 ): { valid: boolean; error?: string } {
+  if (!UINT_PATTERN.test(providedAmount)) {
+    return { valid: false, error: "Invalid payment amount" };
+  }
+
   const provided = BigInt(providedAmount);
   // Convert cents to USDC (6 decimals): $0.10 = 100000 units
   const required = BigInt(requiredCents) * BigInt(10000); // cents to USDC micros

@@ -116,6 +116,50 @@ Authorization: Bearer <token>
 X-Payment: <x402_payment_header>
 ```
 
+`X-Payment` is a base64-encoded x402 v1 payload for the `exact` scheme: an EIP-3009
+`transferWithAuthorization` of Base USDC, signed against the domain
+`{ name: "USD Coin", version: "2", chainId: 8453 }`.
+
+A request without payment returns `402` with the requirements in the body and in the
+`X-Payment-Required` header:
+
+```json
+{
+  "error": "Payment required",
+  "code": "PAYMENT_REQUIRED",
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "base",
+      "maxAmountRequired": "100000",
+      "resource": "https://api.example.com/api/sweep",
+      "description": "Payment required: $0.10",
+      "mimeType": "application/json",
+      "payTo": "0x...",
+      "maxTimeoutSeconds": 300,
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "extra": { "name": "USD Coin", "version": "2" }
+    }
+  ]
+}
+```
+
+The authorization is verified and settled on-chain before the handler runs. On success the
+response carries `X-Payment-Response` and `X-Payment-Receipt`.
+
+| Status | Meaning |
+|--------|---------|
+| `400` | `X-Payment` is not a valid x402 payload |
+| `401` | `X-Credits: true` sent without authentication |
+| `402` | Payment missing, rejected, replayed, expired, or for the wrong receiver, amount or network |
+| `503` | Verification or settlement unavailable, or settlement still pending (`code: PAYMENT_UNAVAILABLE`, `Retry-After: 30`). A pending response includes `txHash` and `receiptId` |
+
+Authenticated clients with prepaid credits can send `X-Credits: true` instead of
+`X-Payment`; the response then carries `X-Credits-Used`.
+
+`POST /api/payments/refund` requires authentication. Only the payer of a receipt may
+request a refund, once per receipt; a repeat returns `409`. Refunds are issued as credits.
+
 ---
 
 ## Rate Limits

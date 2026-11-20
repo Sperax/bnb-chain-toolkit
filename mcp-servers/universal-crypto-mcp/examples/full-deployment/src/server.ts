@@ -449,7 +449,7 @@ const x402Tools: Tool[] = [
         },
         expectedAmount: {
           type: "string",
-          description: "Expected amount",
+          description: "Minimum USDC amount in base units (6 decimals, e.g. \"1000000\" = 1 USDC)",
         },
       },
       required: ["transactionHash", "network", "expectedTo", "expectedAmount"],
