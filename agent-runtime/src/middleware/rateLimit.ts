@@ -20,6 +20,9 @@ export interface RateLimitConfig {
   chain: string;
 }
 
+/** Hard cap on tracked client identities (memory bound). */
+const MAX_TRACKED_CLIENTS = 10_000;
+
 interface RateLimitEntry {
   count: number;
   resetAt: number;
@@ -35,7 +38,7 @@ export function createRateLimitMiddleware(config: RateLimitConfig) {
   const reputationCache = new Map<string, { score: number; expiry: number }>();
 
   // Periodic cleanup
-  setInterval(() => {
+  const sweeper = setInterval(() => {
     const now = Date.now();
     for (const [key, entry] of entries) {
       if (entry.resetAt < now) entries.delete(key);
@@ -44,6 +47,7 @@ export function createRateLimitMiddleware(config: RateLimitConfig) {
       if (cache.expiry < now) reputationCache.delete(key);
     }
   }, windowMs);
+  sweeper.unref();
 
   return async (c: Context, next: Next) => {
     // Get client identifier (agent address or IP)
@@ -53,6 +57,7 @@ export function createRateLimitMiddleware(config: RateLimitConfig) {
     // Get or create rate limit entry
     let entry = entries.get(clientId);
     if (!entry || entry.resetAt < now) {
+      if (!entry && entries.size >= MAX_TRACKED_CLIENTS) evictOldest(entries);
       const limit = await calculateLimit(clientId, c, config, reputationCache);
       entry = { count: 0, resetAt: now + windowMs, limit };
       entries.set(clientId, entry);
@@ -132,18 +137,34 @@ async function calculateLimit(
  * Extract client identifier from request.
  */
 function getClientId(c: Context): string {
-  // Prefer authenticated agent address
   const auth = c.get('authenticatedAgent') as { address?: string } | undefined;
   if (auth?.address) return auth.address;
 
-  // Fall back to X-PAYMENT payer
   const payment = c.get('x402Payment') as { payer?: string } | undefined;
   if (payment?.payer) return payment.payer;
 
-  // Fall back to IP
-  return (
-    c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ??
-    c.req.header('x-real-ip') ??
-    'unknown'
-  );
+  // X-Forwarded-For and X-Real-IP are client-controlled. Honour them only when
+  // the operator declares a trusted reverse proxy, otherwise any caller could
+  // pick a fresh identity per request and never hit the limit.
+  if (process.env.TRUST_PROXY) {
+    const forwarded =
+      c.req.header('x-forwarded-for')?.split(',')[0]?.trim() || c.req.header('x-real-ip');
+    if (forwarded) return forwarded;
+  }
+
+  const incoming = (c.env as { incoming?: { socket?: { remoteAddress?: string } } } | undefined)?.incoming;
+  return incoming?.socket?.remoteAddress ?? 'unknown';
+}
+
+/** Drops the entry closest to expiry so the table cannot grow without bound. */
+function evictOldest(entries: Map<string, RateLimitEntry>): void {
+  let oldestKey: string | undefined;
+  let oldestReset = Infinity;
+  for (const [key, entry] of entries) {
+    if (entry.resetAt < oldestReset) {
+      oldestReset = entry.resetAt;
+      oldestKey = key;
+    }
+  }
+  if (oldestKey !== undefined) entries.delete(oldestKey);
 }

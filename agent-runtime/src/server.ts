@@ -6,6 +6,7 @@
 
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
+import { bodyLimit } from 'hono/body-limit';
 import { serve } from '@hono/node-server';
 import type { AgentCard } from './protocols/a2a/types.js';
 import type { A2ARequest, TaskSendParams } from './protocols/a2a/types.js';
@@ -26,6 +27,9 @@ import {
 } from './discovery/wellKnown.js';
 import { generatePricingInfo } from './protocols/a2a/agentCard.js';
 import type { AgentIdentity } from './protocols/erc8004/types.js';
+
+/** Largest accepted A2A request body. */
+export const MAX_A2A_BODY_BYTES = 1024 * 1024;
 
 export interface AgentServerConfig {
   agentCard: AgentCard;
@@ -75,6 +79,16 @@ export function createAgentServer(config: AgentServerConfig) {
   }));
 
   // x402 payment middleware (only on A2A endpoint)
+  // JSON-RPC payloads are small; refuse oversized bodies before they are buffered
+  // by the payment resolver or the A2A handler.
+  app.use('/a2a', bodyLimit({
+    maxSize: MAX_A2A_BODY_BYTES,
+    onError: (c) => c.json(
+      { jsonrpc: '2.0', id: null, error: { code: -32600, message: 'Request body too large' } },
+      413
+    ),
+  }));
+
   const pricedRoutes = config.pricingManager.getAllRoutes();
   if (pricedRoutes.length > 0) {
     app.use('/a2a', createX402Middleware({
