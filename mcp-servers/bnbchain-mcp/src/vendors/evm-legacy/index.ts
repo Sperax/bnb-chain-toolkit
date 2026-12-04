@@ -1,7 +1,7 @@
 /**
  * @author Nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";

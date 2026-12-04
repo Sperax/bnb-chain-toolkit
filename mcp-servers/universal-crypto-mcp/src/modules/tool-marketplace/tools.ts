@@ -1,7 +1,7 @@
 /**
  * Tool Marketplace MCP Tools
  * @description MCP tools for the decentralized AI tool marketplace
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

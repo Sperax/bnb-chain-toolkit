@@ -1,7 +1,7 @@
 /**
  * Tests for gas module tools
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect, vi, beforeEach } from "vitest"

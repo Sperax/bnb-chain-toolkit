@@ -40,7 +40,7 @@ Together these five documents cover: **Problem → Solution → Architecture →
 | Agent Browser | https://bnb-chain-toolkit.vercel.app/ | Browse 78 AI agent definitions |
 | ERC-8004 Agent Creator | https://erc8004.agency/ | Register AI agents as on-chain NFTs |
 | UCAI Web Builder | `mcp.ucai.tech` _(temporarily unavailable)_ | Convert any ABI to an MCP server |
-| GitHub Repo | https://github.com/nirholas/bnb-chain-toolkit | Full source code |
+| GitHub Repo | https://github.com/Sperax/bnb-chain-toolkit | Full source code |
 
 ## Onchain Proof Links
 
@@ -78,7 +78,7 @@ Together these five documents cover: **Problem → Solution → Architecture →
 
 | Type | Link | Description |
 |------|------|-------------|
-| GitHub | [github.com/nirholas/bnb-chain-toolkit](https://github.com/nirholas/bnb-chain-toolkit) | Source code — star to show support |
+| GitHub | [github.com/Sperax/bnb-chain-toolkit](https://github.com/Sperax/bnb-chain-toolkit) | Source code — star to show support |
 | npm | @nirholas/bnbchain-mcp _(coming soon)_ | MCP server package |
 | X/Twitter | [@nichxbt](https://x.com/nichxbt) | Builder updates and announcements |
 | BscScan | [0x8004A169…a432](https://bscscan.com/address/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432) | Verified ERC-8004 contract |

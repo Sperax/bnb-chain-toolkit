@@ -4,7 +4,7 @@
  * Provides server lifecycle management and utilities for end-to-end testing.
  * 
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { spawn, type ChildProcess } from "child_process"

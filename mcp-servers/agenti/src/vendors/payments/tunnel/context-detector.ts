@@ -1,7 +1,7 @@
 /**
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 // Context Detector - Auto-detect execution environment for optimal tunnel strategy

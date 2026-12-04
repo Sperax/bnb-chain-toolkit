@@ -2,7 +2,7 @@
  * Security Module Tests
  * Tests for token security analysis, rug pull detection, honeypot checks
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"

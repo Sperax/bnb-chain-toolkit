@@ -15,8 +15,8 @@ const AUTHOR = {
   name: 'nirholas',
   displayName: 'nich',
   twitter: 'x.com/nichxbt',
-  github: 'github.com/nirholas',
-  githubUrl: 'https://github.com/nirholas',
+  github: 'github.com/Sperax',
+  githubUrl: 'https://github.com/Sperax',
   email: 'nich@nichxbt.com'
 }
 

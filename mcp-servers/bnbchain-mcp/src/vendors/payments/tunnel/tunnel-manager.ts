@@ -1,7 +1,7 @@
 /**
  * @author Nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 // Tunnel Manager - Manages external tunnel providers for webhook access

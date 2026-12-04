@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * ⌨️ Skip Links - Essential for keyboard navigation
  * 💫 Allow users to skip repetitive navigation and jump to content
  */

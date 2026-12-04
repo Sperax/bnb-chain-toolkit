@@ -1,7 +1,7 @@
 /**
  * Access Control Module Exports
  * @description Barrel exports for API key management, rate limiting, and access control
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

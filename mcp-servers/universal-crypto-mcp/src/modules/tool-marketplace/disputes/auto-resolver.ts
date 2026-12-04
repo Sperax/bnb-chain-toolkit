@@ -1,7 +1,7 @@
 /**
  * Auto Resolver Service
  * @description Automatically resolves disputes based on predefined rules
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

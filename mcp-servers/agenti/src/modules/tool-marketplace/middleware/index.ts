@@ -1,7 +1,7 @@
 /**
  * Middleware Module Exports
  * @description Barrel exports for marketplace middleware
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

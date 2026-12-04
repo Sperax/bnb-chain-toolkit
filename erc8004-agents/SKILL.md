@@ -6,7 +6,7 @@
 
 - **Name**: ERC-8004 Agent Creator
 - **URL**: https://erc8004.agency
-- **Repository**: https://github.com/nirholas/erc8004-agent-creator
+- **Repository**: https://github.com/Sperax/erc8004-agents
 - **MCP Server**: `@nirholas/erc8004-mcp`
 - **Standard**: ERC-8004 (Ethereum Improvement Proposal for Trustless AI Agent Identity)
 
@@ -90,7 +90,7 @@ BSC Testnet (97), BSC Mainnet (56), Ethereum Mainnet (1), Ethereum Sepolia (1115
 ## Key URLs
 
 - **Web UI**: https://erc8004.agency
-- **GitHub**: https://github.com/nirholas/erc8004-agent-creator
+- **GitHub**: https://github.com/Sperax/erc8004-agents
 - **MCP Server**: `npx @nirholas/erc8004-mcp`
 - **Docs**: https://erc8004.agency/docs
 - **EIP Spec**: https://eips.ethereum.org/EIPS/eip-8004

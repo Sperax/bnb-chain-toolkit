@@ -3,7 +3,7 @@
  * @description Premium crypto news features with automatic micropayment handling
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  *
  * Premium Tiers:

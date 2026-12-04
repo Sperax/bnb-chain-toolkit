@@ -4,7 +4,7 @@
  * Updates all package.json files with consistent branding
  * 
  * Author: nich
- * GitHub: https://github.com/nirholas
+ * GitHub: https://github.com/Sperax
  * Twitter: https://x.com/nichxbt
  */
 
@@ -13,7 +13,7 @@ import { join } from 'path';
 
 const AUTHOR_INFO = {
   name: "nich",
-  url: "https://github.com/nirholas",
+  url: "https://github.com/Sperax",
   twitter: "https://x.com/nichxbt"
 };
 

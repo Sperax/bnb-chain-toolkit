@@ -11,7 +11,7 @@ crypto-market-data-ts is an open-source project by nirholas. Comprehensive crypt
 - URL: https://github.com/nirholas/crypto-market-data-ts
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

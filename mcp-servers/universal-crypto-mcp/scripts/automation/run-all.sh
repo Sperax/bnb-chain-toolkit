@@ -6,7 +6,7 @@
 # Usage:
 #   ./scripts/automation/run-all.sh [--dry-run]
 #
-# Author: nirholas
+# Author: Sperax
 # Version: 1.0.0
 
 set -euo pipefail

@@ -3,7 +3,7 @@
  * @description Implements /.well-known/x402 for automatic resource discovery
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  *
  * @see https://x402scan.com - x402 resource explorer

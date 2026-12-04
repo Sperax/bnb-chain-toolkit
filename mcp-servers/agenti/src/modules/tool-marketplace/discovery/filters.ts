@@ -1,7 +1,7 @@
 /**
  * Filter Engine
  * @description Advanced filtering with combined AND/OR logic
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

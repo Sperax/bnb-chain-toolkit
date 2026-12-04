@@ -1,7 +1,7 @@
 /**
  * Dashboard Module Index
  * @description Exports all dashboard components for the tool marketplace
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

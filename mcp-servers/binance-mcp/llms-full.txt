@@ -11,7 +11,7 @@ Binance-MCP is an open-source project by nirholas. A Model Context Protocol (MCP
 - URL: https://github.com/nirholas/Binance-MCP
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

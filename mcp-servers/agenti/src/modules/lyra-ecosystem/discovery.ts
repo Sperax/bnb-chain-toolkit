@@ -1,7 +1,7 @@
 /**
  * Lyra Tool Discovery Service
  * @description Automatic MCP tool discovery with x402 payments
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * Lyra Tool Discovery provides:

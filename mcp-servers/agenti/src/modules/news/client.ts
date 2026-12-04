@@ -3,7 +3,7 @@
  * @description Unified client for free and premium crypto news features
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  *
  * @example

@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Every expert was once a beginner 📚
  */
 
@@ -202,7 +202,7 @@ export default function ChangelogPage() {
             Want to contribute to the next release?
           </p>
           <a
-            href="https://github.com/nirholas/bnb-chain-toolkit"
+            href="https://github.com/Sperax/bnb-chain-toolkit"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center space-x-2 text-purple-600 dark:text-purple-400 font-medium hover:underline"

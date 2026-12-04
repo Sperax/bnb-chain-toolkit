@@ -294,7 +294,7 @@ echo "  - Test with: npm run dev"
   /**
    * @author nich
    * @website x.com/nichxbt
-   * @github github.com/nirholas
+   * @github github.com/Sperax
    * @license Apache-2.0
    */
   ```

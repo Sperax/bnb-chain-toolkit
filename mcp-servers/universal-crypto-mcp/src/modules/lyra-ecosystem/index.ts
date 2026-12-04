@@ -1,7 +1,7 @@
 /**
  * Lyra Ecosystem Payment Layer
  * @description Unified x402 payment integration for lyra-intel, lyra-registry, lyra-tool-discovery
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * @example Quick Start

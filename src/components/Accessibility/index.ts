@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Accessibility exports ♿
  * 
  * Comprehensive accessibility toolkit for blind and deaf users

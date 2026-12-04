@@ -45,7 +45,7 @@ Thank you for your interest in contributing to Sweep! This guide will help you g
 
 ### Finding Issues
 
-- Check [GitHub Issues](https://github.com/nirholas/sweep/issues)
+- Check [GitHub Issues](https://github.com/Sperax/sweep/issues)
 - Look for `good first issue` labels for beginner-friendly tasks
 - Check `help wanted` for issues needing contributors
 - Review `priority` labels for important work
@@ -73,7 +73,7 @@ Thank you for your interest in contributing to Sweep! This guide will help you g
 # Fork the repository on GitHub, then:
 git clone https://github.com/YOUR_USERNAME/sweep.git
 cd sweep
-git remote add upstream https://github.com/nirholas/sweep.git
+git remote add upstream https://github.com/Sperax/sweep.git
 ```
 
 ### 2. Create Branch
@@ -486,8 +486,8 @@ Instead:
 
 ## Getting Help
 
-- **Questions**: Open a [Discussion](https://github.com/nirholas/sweep/discussions)
-- **Bugs**: Open an [Issue](https://github.com/nirholas/sweep/issues)
+- **Questions**: Open a [Discussion](https://github.com/Sperax/sweep/discussions)
+- **Bugs**: Open an [Issue](https://github.com/Sperax/sweep/issues)
 - **Security**: Email security@sweep.bank
 - **Chat**: Join our Discord (link in README)
 

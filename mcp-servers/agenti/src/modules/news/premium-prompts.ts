@@ -3,7 +3,7 @@
  * @description AI prompts for premium crypto news features with x402 payments
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

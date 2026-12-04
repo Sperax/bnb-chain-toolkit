@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 The journey of a thousand apps begins with a single line 🛤️
  *
  * Solidity Static Analyzer — deterministic code analysis for all Innovation components

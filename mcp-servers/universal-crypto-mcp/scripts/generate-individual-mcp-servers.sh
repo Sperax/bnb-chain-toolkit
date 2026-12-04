@@ -73,7 +73,7 @@ EOF
 Part of Universal Crypto MCP by nich (@nirholas)
 
 - Twitter: x.com/nichxbt
-- GitHub: github.com/nirholas
+- GitHub: github.com/Sperax
 - Repository: https://github.com/nirholas/universal-crypto-mcp
 EOF
 

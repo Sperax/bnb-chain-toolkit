@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Code is poetry written for machines 📝
  */
 
@@ -229,7 +229,7 @@ We encourage you to review these terms periodically.`
             Questions about these terms? Open an issue on GitHub.
           </p>
           <a 
-            href="https://github.com/nirholas/bnb-chain-toolkit/issues"
+            href="https://github.com/Sperax/bnb-chain-toolkit/issues"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors"

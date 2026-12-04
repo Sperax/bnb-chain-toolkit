@@ -1,7 +1,7 @@
 /**
  * MCP Hosting Platform - Wildcard Server
  * @description Standalone Express server for handling *.agenti.cash subdomain requests
- * @author nirholas
+ * @author Sperax
  * 
  * This server runs on port 3001 and handles all wildcard subdomain traffic.
  * It routes requests to the appropriate hosted MCP server based on the subdomain.

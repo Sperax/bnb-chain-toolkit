@@ -1,7 +1,7 @@
 /**
  * MCP Hosting Platform - Server Runtime
  * @description Dynamic MCP server creation and routing for hosted servers
- * @author nirholas
+ * @author Sperax
  */
 
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"

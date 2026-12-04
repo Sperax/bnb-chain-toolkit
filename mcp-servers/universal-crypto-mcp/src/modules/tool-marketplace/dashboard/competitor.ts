@@ -1,7 +1,7 @@
 /**
  * Competitor Analysis
  * @description Compare tools to similar offerings and benchmark performance
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

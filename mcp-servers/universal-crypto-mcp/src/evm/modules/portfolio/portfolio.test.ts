@@ -2,7 +2,7 @@
  * Portfolio Module Tests
  * Tests for EVM portfolio tracking tools
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"

@@ -65,7 +65,7 @@
     "aggregator",
     "pwa"
   ],
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "@heroicons/react": "^2.2.0",

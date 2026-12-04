@@ -4,7 +4,7 @@
 # Deploy to Railway, Fly.io, or Docker
 #
 # @author nich
-# @github github.com/nirholas
+# @github github.com/Sperax
 
 set -e
 

@@ -1,7 +1,7 @@
 /**
  * @author Nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 // Currency service for catalog management and filtering

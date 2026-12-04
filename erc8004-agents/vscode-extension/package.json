@@ -3,11 +3,11 @@
   "displayName": "ERC-8004 Agent Manager",
   "description": "Create, manage, and discover ERC-8004 AI agents directly from VSCode. Register on-chain identities, view reputation, and interact with the agent registry on BSC and Ethereum.",
   "version": "1.0.0",
-  "publisher": "nirholas",
+  "publisher": "Sperax",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nirholas/erc8004-agent-creator"
+    "url": "https://github.com/Sperax/erc8004-agents"
   },
   "engines": {
     "vscode": "^1.85.0"

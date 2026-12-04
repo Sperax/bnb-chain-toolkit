@@ -1,7 +1,7 @@
 /**
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 // src/tools/binance-margin/margin-order-api/marginGetAllOco.ts

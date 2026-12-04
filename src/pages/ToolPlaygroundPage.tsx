@@ -743,7 +743,7 @@ npx @nirholas/bnb-chain-mcp@latest --http
 
         <div className="flex items-center justify-center gap-4 mt-6">
           <a
-            href="https://github.com/nirholas/bnb-chain-toolkit"
+            href="https://github.com/Sperax/bnb-chain-toolkit"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1.5 text-sm text-neutral-500 hover:text-[#F0B90B] transition-colors"

@@ -1,7 +1,7 @@
 /**
  * Predictive Analytics
  * @description Revenue forecasting, churn prediction, and demand prediction
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

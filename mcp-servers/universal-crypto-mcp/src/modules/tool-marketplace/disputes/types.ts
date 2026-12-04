@@ -1,7 +1,7 @@
 /**
  * Dispute System Types
  * @description Type definitions for the dispute resolution system
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

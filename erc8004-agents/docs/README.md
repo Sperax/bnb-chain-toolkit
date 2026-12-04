@@ -39,7 +39,7 @@
 ## Quick Links
 
 - [▶ Launch App](https://erc8004.agency/) — Start creating agents now
-- [GitHub Repository](https://github.com/nirholas/erc8004-agent-creator) — Source code
+- [GitHub Repository](https://github.com/Sperax/erc8004-agents) — Source code
 - [BNB Chain AI Toolkit](https://bnb-chain-toolkit.vercel.app) — Full toolkit
 - [ERC-8004 Contracts](https://github.com/erc-8004/erc-8004-contracts) — Smart contracts
 - [ERC-8004 Spec](https://www.8004.org) — The standard

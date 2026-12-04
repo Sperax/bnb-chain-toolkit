@@ -1,7 +1,7 @@
 /**
  * Lyra Ecosystem Types
  * @description Type definitions for the Lyra unified payment layer
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

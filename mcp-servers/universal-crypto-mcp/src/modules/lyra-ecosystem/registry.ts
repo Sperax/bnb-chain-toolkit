@@ -1,7 +1,7 @@
 /**
  * Lyra Registry Service
  * @description MCP tool catalog with x402 payments
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * Lyra Registry provides:

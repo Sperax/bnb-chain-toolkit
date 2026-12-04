@@ -3,7 +3,7 @@
  * BNB CHAIN AI TOOLKIT - Tool Reference
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit | 🌐 https://bnb-chain-toolkit.vercel.app
+ * 📦 github.com/Sperax/bnb-chain-toolkit | 🌐 https://bnb-chain-toolkit.vercel.app
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -726,7 +726,7 @@ export default function ToolReferencePage() {
       toolCatalog.map(t => ({
         title: t.name,
         description: t.description,
-        link: `https://github.com/nirholas/bnb-chain-toolkit/tree/main/${t.repoPath}`,
+        link: `https://github.com/Sperax/bnb-chain-toolkit/tree/main/${t.repoPath}`,
       })),
     []
   );

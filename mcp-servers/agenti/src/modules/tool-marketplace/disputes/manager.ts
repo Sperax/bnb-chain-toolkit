@@ -1,7 +1,7 @@
 /**
  * Dispute Manager Service
  * @description Manages payment disputes between users and tool owners
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

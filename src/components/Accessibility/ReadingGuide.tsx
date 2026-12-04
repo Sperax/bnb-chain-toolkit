@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 📖 Reading Guide - Visual line tracker for easier reading
  * 💫 Helps users with dyslexia, ADHD, or visual tracking difficulties
  */

@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Every bug fixed is a lesson learned 🎓
  */
 
@@ -556,7 +556,7 @@ export default function ExplorePage() {
                     </div>
                   </div>
                   <a
-                    href={`https://github.com/nirholas/bnb-chain-toolkit/tree/main/mcp-servers/${server.name}`}
+                    href={`https://github.com/Sperax/bnb-chain-toolkit/tree/main/mcp-servers/${server.name}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-gray-400 hover:text-[#F0B90B] inline-flex items-center gap-1 transition-colors"
@@ -625,7 +625,7 @@ export default function ExplorePage() {
           </p>
           <div className="flex items-center justify-center gap-4">
             <a
-              href="https://github.com/nirholas/bnb-chain-toolkit"
+              href="https://github.com/Sperax/bnb-chain-toolkit"
               target="_blank"
               rel="noopener noreferrer"
               className={cn(

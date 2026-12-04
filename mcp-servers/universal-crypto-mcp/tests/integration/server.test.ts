@@ -3,7 +3,7 @@
  * Tests server initialization, module registration, and basic functionality
  * 
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect, beforeEach, vi, afterEach } from "vitest"

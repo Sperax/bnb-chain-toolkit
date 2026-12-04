@@ -12,7 +12,7 @@ Nicholas (nirholas)
 
 ## See
 
- - https://github.com/nirholas
+ - https://github.com/Sperax
  - https://x.com/nichxbt
 
 ## Example

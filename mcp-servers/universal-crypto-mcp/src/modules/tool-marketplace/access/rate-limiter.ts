@@ -1,7 +1,7 @@
 /**
  * Rate Limiter
  * @description Sliding window rate limiting for API keys, users, and tools
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

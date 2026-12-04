@@ -1,7 +1,7 @@
 /**
  * AI Prediction MCP Prompts
  * @description Prompt templates for AI prediction workflows
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

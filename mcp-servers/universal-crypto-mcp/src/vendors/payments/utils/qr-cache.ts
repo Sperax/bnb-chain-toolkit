@@ -1,7 +1,7 @@
 /**
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 // High-performance QR code cache with LRU eviction policy

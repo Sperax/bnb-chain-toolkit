@@ -1,7 +1,7 @@
 /**
  * Allowlist & Blocklist Management
  * @description Manage access control lists for tools
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

@@ -7,21 +7,21 @@
   "authors": [
     {
       "name": "nich",
-      "url": "https://github.com/nirholas"
+      "url": "https://github.com/Sperax"
     }
   ],
   "repository": {
-    "url": "https://github.com/nirholas/sweep",
+    "url": "https://github.com/Sperax/sweep",
     "source": "github"
   },
   "version": "0.1.0",
   "links": {
-    "homepage": "https://github.com/nirholas/sweep",
-    "bugs": "https://github.com/nirholas/sweep/issues"
+    "homepage": "https://github.com/Sperax/sweep",
+    "bugs": "https://github.com/Sperax/sweep/issues"
   },
   "icons": [
     {
-      "url": "https://raw.githubusercontent.com/nirholas/sweep/main/assets/milady.svg",
+      "url": "https://raw.githubusercontent.com/Sperax/sweep/main/assets/milady.svg",
       "type": "svg"
     }
   ],

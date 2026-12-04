@@ -5,5 +5,5 @@
 ## Links
 
 - Repository: https://github.com/nirholas/erc-8004-demo-agent
-- Author: https://github.com/nirholas
+- Author: https://github.com/Sperax
 - Full documentation: https://raw.githubusercontent.com/nirholas/erc-8004-demo-agent/main/llms-full.txt

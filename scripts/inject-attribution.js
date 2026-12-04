@@ -17,8 +17,8 @@ const path = require('path');
 
 const AUTHOR = 'nich';
 const TWITTER = 'x.com/nichxbt';
-const GITHUB = 'github.com/nirholas';
-const REPO = 'github.com/nirholas/bnb-chain-toolkit';
+const GITHUB = 'github.com/Sperax';
+const REPO = 'github.com/Sperax/bnb-chain-toolkit';
 const WEBSITE = 'https://bnb-chain-toolkit.vercel.app';
 const YEAR = new Date().getFullYear();
 

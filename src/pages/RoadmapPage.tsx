@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Building bridges to a better tomorrow 🌉
  */
 
@@ -360,7 +360,7 @@ export default function RoadmapPage() {
               duration={3}
               containerClassName="h-12"
               className="bg-[#F0B90B] text-black font-semibold"
-              {...{ href: "https://github.com/nirholas/bnb-chain-toolkit/discussions", target: "_blank", rel: "noopener noreferrer" } as Record<string, string>}
+              {...{ href: "https://github.com/Sperax/bnb-chain-toolkit/discussions", target: "_blank", rel: "noopener noreferrer" } as Record<string, string>}
             >
               Start a Discussion
             </MovingBorder>

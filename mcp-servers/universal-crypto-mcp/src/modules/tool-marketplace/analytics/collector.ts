@@ -1,7 +1,7 @@
 /**
  * Metrics Collector
  * @description Collects and aggregates metrics from tool marketplace activities
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

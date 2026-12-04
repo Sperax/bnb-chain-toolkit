@@ -1,7 +1,7 @@
 /**
  * Revenue Splitter Service
  * @description Handles revenue distribution to tool creators and platform
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

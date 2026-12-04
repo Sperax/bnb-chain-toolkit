@@ -71,7 +71,7 @@ The contracts use deterministic CREATE2 addresses and can be deployed to **any E
 Yes. The tool:
 - **Never touches your private keys** — all transactions are signed in your wallet
 - **Has no backend** — it's a static HTML file
-- **Is open-source** — [verify the code yourself](https://github.com/nirholas/erc8004-agent-creator)
+- **Is open-source** — [verify the code yourself](https://github.com/Sperax/erc8004-agents)
 - **Uses audited contracts** — built on OpenZeppelin's ERC-721 implementation
 
 The only blockchain interaction is calling `register()` on the ERC-8004 IdentityRegistry contract.
@@ -215,7 +215,7 @@ The dashboard scans recent blocks (last ~5000) for Transfer events. If your agen
 <details>
 <summary><strong>How can I contribute?</strong></summary>
 
-1. Fork the [repository](https://github.com/nirholas/erc8004-agent-creator)
+1. Fork the [repository](https://github.com/Sperax/erc8004-agents)
 2. Make your changes
 3. Submit a pull request
 

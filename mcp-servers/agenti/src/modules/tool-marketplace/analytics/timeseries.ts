@@ -1,7 +1,7 @@
 /**
  * Time Series Database
  * @description In-memory time series database with rollup and retention policies
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

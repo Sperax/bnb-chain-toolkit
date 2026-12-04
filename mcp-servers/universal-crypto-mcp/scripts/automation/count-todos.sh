@@ -6,7 +6,7 @@
 # Usage:
 #   ./scripts/automation/count-todos.sh
 #
-# Author: nirholas
+# Author: Sperax
 
 set -euo pipefail
 

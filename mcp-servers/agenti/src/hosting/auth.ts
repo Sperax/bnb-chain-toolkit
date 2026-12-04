@@ -1,7 +1,7 @@
 /**
  * Authentication for MCP Hosting Platform
  * @description Simple JWT-based auth with bcrypt password hashing
- * @author nirholas
+ * @author Sperax
  */
 
 import bcrypt from 'bcryptjs';

@@ -4,7 +4,7 @@
 
 ## Overview
 
-**Repository:** [nirholas/sperax-crypto-mcp](https://github.com/nirholas/sperax-crypto-mcp)  
+**Repository:** [Sperax/sperax-crypto-mcp](https://github.com/Sperax/sperax-crypto-mcp)  
 **MCP Registry:** `io.github.nirholas/sperax-crypto-mcp`  
 **x402 Use Case:** Native USDs yield integration, premium analytics, governance tools
 

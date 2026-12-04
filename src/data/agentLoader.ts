@@ -328,7 +328,7 @@ export function getRelatedAgents(id: string): AgentData[] {
  * Get the GitHub URL for an agent's JSON source file.
  */
 export function getAgentGitHubUrl(agent: AgentData): string {
-  const base = "https://github.com/nirholas/bnb-chain-toolkit/blob/main";
+  const base = "https://github.com/Sperax/bnb-chain-toolkit/blob/main";
   if (agent.group === "bnb-chain") {
     return `${base}/agents/bnb-chain-agents/${agent.identifier}.json`;
   }

@@ -1,7 +1,7 @@
 /**
  * X402 Marketplace Client
  * @description Client for calling paid tools with automatic x402 payment handling
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

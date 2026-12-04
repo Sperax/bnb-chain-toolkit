@@ -3,7 +3,7 @@
  * Provides tools for interacting with the Near blockchain
  *
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { type McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"

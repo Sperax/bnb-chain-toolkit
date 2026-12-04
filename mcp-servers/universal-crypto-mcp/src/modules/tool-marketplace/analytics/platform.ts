@@ -1,7 +1,7 @@
 /**
  * Platform Analytics
  * @description Marketplace-wide analytics for platform operators
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

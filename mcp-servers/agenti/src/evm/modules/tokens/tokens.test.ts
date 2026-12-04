@@ -3,7 +3,7 @@
  * Tests for EVM token-related tools and services (ERC20, native tokens)
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"

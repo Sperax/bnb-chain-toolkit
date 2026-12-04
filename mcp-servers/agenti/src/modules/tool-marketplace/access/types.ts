@@ -1,7 +1,7 @@
 /**
  * Access Control & API Key Management Types
  * @description Type definitions for access control, API keys, rate limiting, and subscriptions
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

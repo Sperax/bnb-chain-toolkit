@@ -5,7 +5,7 @@
  * These tests verify the complete flow from tool invocation to response parsing.
  * 
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect, beforeAll, afterAll, vi, beforeEach } from "vitest"

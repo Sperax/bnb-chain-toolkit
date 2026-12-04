@@ -1,7 +1,7 @@
 /**
  * Lyra Intel Service
  * @description Code analysis and security scanning with x402 payments
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * Lyra Intel provides:

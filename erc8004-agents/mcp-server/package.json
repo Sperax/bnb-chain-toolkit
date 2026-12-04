@@ -26,7 +26,7 @@
     "vibecoder",
     "vibe-coding"
   ],
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
@@ -60,11 +60,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/nirholas/erc8004-agent-creator",
+    "url": "https://github.com/Sperax/erc8004-agents",
     "directory": "mcp-server"
   },
   "homepage": "https://erc8004.agency",
   "bugs": {
-    "url": "https://github.com/nirholas/erc8004-agent-creator/issues"
+    "url": "https://github.com/Sperax/erc8004-agents/issues"
   }
 }

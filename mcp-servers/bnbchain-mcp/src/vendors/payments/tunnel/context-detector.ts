@@ -1,7 +1,7 @@
 /**
  * @author Nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 // Context Detector - Auto-detect execution environment for optimal tunnel strategy

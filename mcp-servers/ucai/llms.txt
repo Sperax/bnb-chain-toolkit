@@ -98,5 +98,5 @@ Built for vibecoders 🎸 by vibecoders
 ## Links
 
 - Repository: https://github.com/nirholas/UCAI
-- Author: https://github.com/nirholas
+- Author: https://github.com/Sperax
 - Full documentation: https://raw.githubusercontent.com/nirholas/UCAI/main/llms-full.txt

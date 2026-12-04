@@ -6,7 +6,7 @@
 # Usage:
 #   ./scripts/automation/patch-todo-files.sh
 #
-# Author: nirholas
+# Author: Sperax
 # Version: 1.0.0
 
 set -euo pipefail

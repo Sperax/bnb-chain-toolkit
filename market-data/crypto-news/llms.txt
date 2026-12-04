@@ -5,5 +5,5 @@
 ## Links
 
 - Repository: https://github.com/nirholas/free-crypto-news
-- Author: https://github.com/nirholas
+- Author: https://github.com/Sperax
 - Full documentation: https://raw.githubusercontent.com/nirholas/free-crypto-news/main/llms-full.txt

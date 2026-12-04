@@ -1,7 +1,7 @@
 /**
  * @author Nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 // Structured logging with sensitive data masking for constitutional privacy compliance

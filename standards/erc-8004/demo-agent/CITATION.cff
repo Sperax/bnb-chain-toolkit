@@ -4,8 +4,8 @@ type: software
 title: "erc-8004-demo-agent"
 abstract: "A demo agent to showcase 8004 registration best practices"
 authors:
-  - alias: nirholas
-    name: nirholas
+  - alias: Sperax
+    name: Sperax
 repository-code: "https://github.com/nirholas/erc-8004-demo-agent"
 url: "https://github.com/nirholas/erc-8004-demo-agent"
 license: MIT
@@ -13,4 +13,4 @@ version: "1.0.0"
 date-released: "2026-02-11"
 keywords:
   - open-source
-  - nirholas
+  - sperax

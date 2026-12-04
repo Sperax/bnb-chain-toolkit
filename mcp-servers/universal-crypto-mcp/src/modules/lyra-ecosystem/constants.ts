@@ -1,7 +1,7 @@
 /**
  * Lyra Ecosystem Constants
  * @description Configuration constants and defaults for Lyra services
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

@@ -2,8 +2,8 @@
     "name": "bnb-chain-toolkit",
     "description": "78 AI agents, 6 MCP servers, 1,100+ tools for BNB Chain, BSC, opBNB, and  networks.",
     "version": "1.0.0",
-    "publisher": "nirholas",
-    "repository": "https://github.com/nirholas/bnb-chain-toolkit",
+    "publisher": "Sperax",
+    "repository": "https://github.com/Sperax/bnb-chain-toolkit",
     "language": "TypeScript",
     "topics": [
         "bnb-chain",

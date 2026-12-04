@@ -1,6 +1,6 @@
 # BNB Chain AI Toolkit
 
-> https://github.com/nirholas/bnb-chain-toolkit
+> https://github.com/Sperax/bnb-chain-toolkit
 
 The most comprehensive open-source AI toolkit for BNB Chain, BSC, opBNB, and the Binance ecosystem.
 
@@ -28,7 +28,7 @@ A monorepo with 78 AI agents, 6 MCP servers (1,100+ tools), market data, DeFi to
 
 ## More Info
 
-- Documentation: https://github.com/nirholas/bnb-chain-toolkit/tree/main/docs
-- Full context: https://github.com/nirholas/bnb-chain-toolkit/blob/main/llms-full.txt
+- Documentation: https://github.com/Sperax/bnb-chain-toolkit/tree/main/docs
+- Full context: https://github.com/Sperax/bnb-chain-toolkit/blob/main/llms-full.txt
 - License: MIT
 

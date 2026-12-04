@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Your potential is limitless 🌌
  */
 
@@ -41,7 +41,7 @@ const contributeWays = [
     title: "Star the Repository",
     description:
       "Show your support and help others discover the project. A star on GitHub goes a long way.",
-    link: "https://github.com/nirholas/bnb-chain-toolkit",
+    link: "https://github.com/Sperax/bnb-chain-toolkit",
     linkLabel: "Star on GitHub",
     external: true,
   },
@@ -50,7 +50,7 @@ const contributeWays = [
     title: "Submit a Pull Request",
     description:
       "Found a bug or have an improvement? Fork the repo, make your changes, and open a PR. All contributions are welcome.",
-    link: "https://github.com/nirholas/bnb-chain-toolkit/pulls",
+    link: "https://github.com/Sperax/bnb-chain-toolkit/pulls",
     linkLabel: "Open a PR",
     external: true,
   },
@@ -59,7 +59,7 @@ const contributeWays = [
     title: "Report Issues",
     description:
       "Encountered a problem? Open a GitHub issue with clear reproduction steps and we will look into it.",
-    link: "https://github.com/nirholas/bnb-chain-toolkit/issues",
+    link: "https://github.com/Sperax/bnb-chain-toolkit/issues",
     linkLabel: "Report a Bug",
     external: true,
   },
@@ -68,7 +68,7 @@ const contributeWays = [
     title: "Suggest Features",
     description:
       "Have an idea for a new agent, tool, or integration? Start a discussion and let the community weigh in.",
-    link: "https://github.com/nirholas/bnb-chain-toolkit/discussions",
+    link: "https://github.com/Sperax/bnb-chain-toolkit/discussions",
     linkLabel: "Start a Discussion",
     external: true,
   },
@@ -273,7 +273,7 @@ export default function CommunityPage() {
             items={helpNeeded.map((item) => ({
               title: `${item.title}`,
               description: `${item.difficulty} • ${item.label}`,
-              link: "https://github.com/nirholas/bnb-chain-toolkit/issues",
+              link: "https://github.com/Sperax/bnb-chain-toolkit/issues",
             }))}
           />
           <div className="mt-10 text-center">
@@ -282,7 +282,7 @@ export default function CommunityPage() {
               duration={3}
               containerClassName="h-12"
               className="bg-[#F0B90B] text-black font-semibold"
-              {...{ href: "https://github.com/nirholas/bnb-chain-toolkit/blob/main/CONTRIBUTING.md", target: "_blank", rel: "noopener noreferrer" } as Record<string, string>}
+              {...{ href: "https://github.com/Sperax/bnb-chain-toolkit/blob/main/CONTRIBUTING.md", target: "_blank", rel: "noopener noreferrer" } as Record<string, string>}
             >
               <BookOpen className="w-5 h-5 mr-2" />
               Read Contributing Guide

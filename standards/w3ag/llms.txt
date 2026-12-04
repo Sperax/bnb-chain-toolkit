@@ -5,5 +5,5 @@
 ## Links
 
 - Repository: https://github.com/nirholas/w3ag
-- Author: https://github.com/nirholas
+- Author: https://github.com/Sperax
 - Full documentation: https://raw.githubusercontent.com/nirholas/w3ag/main/llms-full.txt

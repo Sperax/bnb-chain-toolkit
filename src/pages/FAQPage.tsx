@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Excellence is a habit, not an act 🌟
  */
 
@@ -137,7 +137,7 @@ const faqs: FAQItem[] = [
   {
     question: "Is this project open source?",
     answer:
-      "Yes, fully open source under the MIT License. You can use, modify, and distribute any part — agent definitions, MCP servers, market data tools, DeFi utilities, wallet tools, and standards — freely and without restriction. The source is at github.com/nirholas/bnb-chain-toolkit. Agent definitions are translated into 30+ languages in the locales/ directory.",
+      "Yes, fully open source under the MIT License. You can use, modify, and distribute any part — agent definitions, MCP servers, market data tools, DeFi utilities, wallet tools, and standards — freely and without restriction. The source is at github.com/Sperax/bnb-chain-toolkit. Agent definitions are translated into 30+ languages in the locales/ directory.",
     category: "general",
   },
   {
@@ -149,7 +149,7 @@ const faqs: FAQItem[] = [
   {
     question: "How do I report bugs?",
     answer:
-      "Open an issue at github.com/nirholas/bnb-chain-toolkit/issues. Include: clear description, reproduction steps, expected vs actual behavior, environment details (OS, Node.js/Bun version, AI client). Screenshots or logs are helpful. Every issue receives a response. For security vulnerabilities, follow the SECURITY.md responsible disclosure process instead.",
+      "Open an issue at github.com/Sperax/bnb-chain-toolkit/issues. Include: clear description, reproduction steps, expected vs actual behavior, environment details (OS, Node.js/Bun version, AI client). Screenshots or logs are helpful. Every issue receives a response. For security vulnerabilities, follow the SECURITY.md responsible disclosure process instead.",
     category: "contributing",
   },
 ];
@@ -352,7 +352,7 @@ export default function FAQPage() {
               duration={3}
               containerClassName="h-12"
               className="bg-[#F0B90B] text-black font-semibold"
-              {...{ href: "https://github.com/nirholas/bnb-chain-toolkit/discussions", target: "_blank", rel: "noopener noreferrer" } as Record<string, string>}
+              {...{ href: "https://github.com/Sperax/bnb-chain-toolkit/discussions", target: "_blank", rel: "noopener noreferrer" } as Record<string, string>}
             >
               Start a Discussion
             </MovingBorder>

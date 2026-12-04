@@ -1,7 +1,7 @@
 /**
  * Tool Discovery & Recommendations Types
  * @description Type definitions for the discovery and recommendation engine
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

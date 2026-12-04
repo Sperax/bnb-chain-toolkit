@@ -1,7 +1,7 @@
 /**
  * Reputation System Types
  * @description Type definitions for the tool reputation system
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

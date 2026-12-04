@@ -3,7 +3,7 @@
  * Reduces blockchain verification latency to <50ms for cached payments
  * 
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

@@ -181,7 +181,7 @@ export default function Footer() {
             <span>•</span>
             <span>Made with 💛 by{' '}
               <a 
-                href="https://github.com/nirholas" 
+                href="https://github.com/Sperax" 
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-gray-400 hover:text-white transition-colors focus-ring rounded font-medium"

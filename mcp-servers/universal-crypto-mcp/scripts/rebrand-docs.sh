@@ -3,7 +3,7 @@
 # Updates copyright notices, author info, and adds branding footers
 #
 # Author: nich
-# GitHub: https://github.com/nirholas
+# GitHub: https://github.com/Sperax
 # Twitter: https://x.com/nichxbt
 
 PACKAGES_DIR="/workspaces/universal-crypto-mcp/packages"

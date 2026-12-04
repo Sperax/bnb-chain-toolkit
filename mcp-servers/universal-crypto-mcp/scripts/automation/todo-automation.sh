@@ -4,7 +4,7 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 # @file todo-automation.sh
 # @description Master script for automating TODO implementations across codebase
-# @author nirholas
+# @author Sperax
 # @version 1.0.0
 # ═══════════════════════════════════════════════════════════════════════════════
 

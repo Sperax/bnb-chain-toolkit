@@ -5,7 +5,7 @@
 ## Identity
 Name: ERC-8004 Agent Creator
 URL: https://erc8004.agency
-Repository: https://github.com/nirholas/erc8004-agent-creator
+Repository: https://github.com/Sperax/erc8004-agents
 MCP: npx @nirholas/erc8004-mcp
 Standard: ERC-8004 (Ethereum Improvement Proposal)
 
@@ -42,7 +42,7 @@ On-chain identity for AI agents. Register autonomous agents as ERC-721 NFTs on B
 - Web UI: https://erc8004.agency
 - Docs: https://erc8004.agency/docs
 - MCP: https://www.npmjs.com/package/@nirholas/erc8004-mcp
-- GitHub: https://github.com/nirholas/erc8004-agent-creator
+- GitHub: https://github.com/Sperax/erc8004-agents
 - EIP: https://eips.ethereum.org/EIPS/eip-8004
 - Contracts: https://github.com/erc-8004/erc-8004-contracts
 

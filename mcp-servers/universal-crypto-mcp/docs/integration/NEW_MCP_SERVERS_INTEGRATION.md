@@ -2,7 +2,7 @@
 
 **Author:** nirholas (Nich)  
 **Website:** x.com/nichxbt  
-**GitHub:** github.com/nirholas  
+**GitHub:** github.com/Sperax  
 **License:** MIT
 
 ## Existing Servers in Workspace
@@ -209,7 +209,7 @@ All servers will include:
 /**
  * @author nirholas (Nich)
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 ```

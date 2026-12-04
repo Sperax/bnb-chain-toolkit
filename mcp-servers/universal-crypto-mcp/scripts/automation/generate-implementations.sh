@@ -6,7 +6,7 @@
 # Usage:
 #   ./scripts/automation/generate-implementations.sh
 #
-# Author: nirholas
+# Author: Sperax
 # Version: 1.0.0
 
 set -euo pipefail
@@ -39,7 +39,7 @@ cat > "$ROOT_DIR/packages/trading/solana/jupiter.ts" << 'EOF'
 /**
  * @file jupiter.ts
  * @description Jupiter DEX aggregator integration for Solana swaps
- * @author nirholas
+ * @author Sperax
  */
 
 import { Connection, PublicKey, VersionedTransaction, Keypair } from '@solana/web3.js';
@@ -197,7 +197,7 @@ cat > "$ROOT_DIR/packages/shared/database/schema.ts" << 'EOF'
 /**
  * @file schema.ts
  * @description Drizzle ORM schema for DeFi operations
- * @author nirholas
+ * @author Sperax
  */
 
 import { pgTable, uuid, varchar, decimal, timestamp, jsonb, bigint, boolean, index } from 'drizzle-orm/pg-core';
@@ -288,7 +288,7 @@ cat > "$ROOT_DIR/packages/shared/database/index.ts" << 'EOF'
 /**
  * @file index.ts
  * @description Database connection and initialization
- * @author nirholas
+ * @author Sperax
  */
 
 import { drizzle, PostgresJsDatabase } from 'drizzle-orm/postgres-js';
@@ -376,7 +376,7 @@ else
 /**
  * @file synapse.ts
  * @description Synapse Protocol cross-chain bridge integration
- * @author nirholas
+ * @author Sperax
  */
 
 import type { SupportedChain } from '../../config/chains';
@@ -509,7 +509,7 @@ cat > "$ROOT_DIR/scripts/deploy/helpers/deploy-erc20.ts" << 'EOF'
 /**
  * @file deploy-erc20.ts
  * @description ERC20 token deployment helper using viem
- * @author nirholas
+ * @author Sperax
  */
 
 import {
@@ -616,7 +616,7 @@ cat > "$ROOT_DIR/packages/shared/notifications/index.ts" << 'EOF'
 /**
  * @file index.ts
  * @description Unified notification service (email, push, webhook)
- * @author nirholas
+ * @author Sperax
  */
 
 export interface NotificationPayload {

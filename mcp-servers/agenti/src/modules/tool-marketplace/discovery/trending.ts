@@ -1,7 +1,7 @@
 /**
  * Trending & Featured Tools Engine
  * @description Track and surface trending, hot, new, featured, and rising star tools
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

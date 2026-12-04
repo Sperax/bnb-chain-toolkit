@@ -1,7 +1,7 @@
 /**
  * Arbitration DAO Service
  * @description Decentralized arbitration for escalated disputes using staked arbitrators
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

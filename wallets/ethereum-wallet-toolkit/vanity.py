@@ -32,7 +32,7 @@ Uses ONLY official Ethereum Foundation libraries (eth-account).
 Author: nich
 License: MIT
 X (Formerly Twitter): x.com/nichxbt
-Github: github.com/nirholas
+Github: github.com/Sperax
 
 References:
 - James. "Fixing Other People's Code." Oregon State Blogs, Feb 2023

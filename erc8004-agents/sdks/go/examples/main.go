@@ -6,7 +6,7 @@ import (
 	"log"
 	"os"
 
-	erc8004 "github.com/nirholas/erc8004-agent-creator/sdks/go"
+	erc8004 "github.com/Sperax/erc8004-agents/sdks/go"
 )
 
 func main() {

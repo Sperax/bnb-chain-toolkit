@@ -3,7 +3,7 @@
  * Common types and interfaces for SDK generation
  *
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

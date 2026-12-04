@@ -1,7 +1,7 @@
 /**
  * Lyra Unified Client
  * @description Unified payment layer for the entire Lyra ecosystem
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * One client for all Lyra services:

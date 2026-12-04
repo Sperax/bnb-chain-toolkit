@@ -1,7 +1,7 @@
 /**
  * Custom error classes for better error handling
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

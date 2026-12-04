@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 📢 Announcer - Live region for screen reader announcements
  * 💫 Provides real-time updates without interrupting focus
  */

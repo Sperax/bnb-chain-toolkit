@@ -10,7 +10,7 @@ ERC-8004 defines a standard for registering AI agents as ERC-721 NFTs on EVM-com
 2. **ReputationRegistry** — On-chain scored feedback (-128 to +127) with comments
 3. **ValidationRegistry** — Third-party attestation and verification
 
-Live at https://erc8004.agency. Source at https://github.com/nirholas/erc8004-agent-creator.
+Live at https://erc8004.agency. Source at https://github.com/Sperax/erc8004-agents.
 
 ---
 
@@ -282,9 +282,9 @@ erc-8004, erc8004, trustless agents, ai agents, on-chain identity, agent nft, er
 ## Links
 
 - Web UI: https://erc8004.agency
-- GitHub: https://github.com/nirholas/erc8004-agent-creator
+- GitHub: https://github.com/Sperax/erc8004-agents
 - MCP Server: https://www.npmjs.com/package/@nirholas/erc8004-mcp
 - EIP Spec: https://eips.ethereum.org/EIPS/eip-8004
 - Contracts Source: https://github.com/erc-8004/erc-8004-contracts
-- BNB Chain AI Toolkit: https://github.com/nirholas/bnb-chain-toolkit
+- BNB Chain AI Toolkit: https://github.com/Sperax/bnb-chain-toolkit
 - Documentation: https://erc8004.agency/docs

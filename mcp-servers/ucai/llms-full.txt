@@ -11,7 +11,7 @@ UCAI is an open-source project by nirholas. Universal Contract AI Interface (UCA
 - URL: https://github.com/nirholas/UCAI
 - Language: Python
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

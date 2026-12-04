@@ -2,7 +2,7 @@
 
 **Author:** nirholas (Nich)  
 **Website:** x.com/nichxbt  
-**GitHub:** github.com/nirholas  
+**GitHub:** github.com/Sperax  
 **Date:** January 29, 2026
 
 ## ✅ Completed Work
@@ -75,7 +75,7 @@ All created files include:
 /**
  * @author nirholas (Nich)
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 ```
@@ -220,7 +220,7 @@ packages/
 ### Branding
 - ✅ Author attribution in all files
 - ✅ Social links (x.com/nichxbt)
-- ✅ GitHub links (github.com/nirholas)
+- ✅ GitHub links (github.com/Sperax)
 - ✅ MIT license
 - ✅ @nirholas npm scope
 

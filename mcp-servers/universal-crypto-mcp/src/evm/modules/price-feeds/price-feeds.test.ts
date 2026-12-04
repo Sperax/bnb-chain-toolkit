@@ -2,7 +2,7 @@
  * Price Feeds Module Tests
  * Tests for Chainlink price feeds and TWAP oracle
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"

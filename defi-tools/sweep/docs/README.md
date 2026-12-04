@@ -178,7 +178,7 @@ See [DEVELOPMENT.md](./DEVELOPMENT.md) for complete local setup instructions.
 
 ```bash
 # Quick start
-git clone https://github.com/nirholas/sweep.git
+git clone https://github.com/Sperax/sweep.git
 cd sweep
 npm install
 npm run docker:up      # Start Postgres, Redis

@@ -2,7 +2,7 @@
   "name": "w3ag-audit",
   "version": "0.1.0",
   "description": "CLI tool to audit React/TypeScript files for Web3 Accessibility Guidelines (W3AG) violations",
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "MIT",
   "repository": {
     "type": "git",

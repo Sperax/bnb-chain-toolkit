@@ -35,7 +35,7 @@
     "micropayments",
     "agent-to-agent"
   ],
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "MIT",
   "dependencies": {
     "@hono/node-server": "^1.13.0",

@@ -34,7 +34,7 @@ async function main() {
     ],
     services: [
       { type: 'a2a', url: 'http://localhost:3000' },
-      { type: 'mcp', url: 'https://github.com/nirholas/bnb-chain-toolkit' },
+      { type: 'mcp', url: 'https://github.com/Sperax/bnb-chain-toolkit' },
     ],
   });
 

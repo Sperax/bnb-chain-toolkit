@@ -1,7 +1,7 @@
 /**
  * LSTM Prediction Model
  * @description LSTM-based cryptocurrency price prediction model
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * This module provides a TypeScript interface to LSTM prediction models.

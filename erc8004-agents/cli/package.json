@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "CLI tool for ERC-8004 AI agent management — register, view, update, and discover agents on BSC and Ethereum.",
   "license": "MIT",
-  "author": "nirholas",
+  "author": "Sperax",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nirholas/erc8004-agent-creator"
+    "url": "https://github.com/Sperax/erc8004-agents"
   },
   "bin": {
     "erc8004": "./dist/index.js"

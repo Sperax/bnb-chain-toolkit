@@ -1,7 +1,7 @@
 /**
  * Security Scanner Service
  * @description Scans tool endpoints for security vulnerabilities and threats
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

@@ -1,7 +1,7 @@
 /**
  * Disputes Module Index
  * @description Exports for the dispute resolution system
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

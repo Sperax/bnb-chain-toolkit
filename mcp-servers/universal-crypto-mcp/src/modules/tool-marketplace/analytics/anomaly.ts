@@ -1,7 +1,7 @@
 /**
  * Anomaly Detector
  * @description Detects unusual patterns, spikes, and potential abuse in marketplace activity
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

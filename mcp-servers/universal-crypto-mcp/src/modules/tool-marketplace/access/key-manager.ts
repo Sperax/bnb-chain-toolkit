@@ -1,7 +1,7 @@
 /**
  * API Key Manager
  * @description Manages API key creation, validation, rotation, and revocation
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

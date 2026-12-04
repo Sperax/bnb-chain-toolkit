@@ -41,7 +41,7 @@ import {
 import type { ToolEntry } from '@/data/mcpServers';
 import { useSEO } from '@/hooks/useSEO';
 
-const GITHUB_BASE = 'https://github.com/nirholas/bnb-chain-toolkit/tree/main/';
+const GITHUB_BASE = 'https://github.com/Sperax/bnb-chain-toolkit/tree/main/';
 
 /** Map lucide icon name strings to actual components */
 const iconMap: Record<string, LucideIcon> = {

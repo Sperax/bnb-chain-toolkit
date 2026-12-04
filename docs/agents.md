@@ -183,7 +183,7 @@ Every agent follows this schema:
 ```json
 {
   "identifier": "unique-agent-id",
-  "author": "nirholas",
+  "author": "Sperax",
   "createdAt": "2025-12-21",
   "meta": {
     "title": "Agent Display Name",

@@ -1,7 +1,7 @@
 /**
  * Full-Text Search Engine
  * @description In-memory full-text search with fuzzy matching, stemming, and synonyms
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

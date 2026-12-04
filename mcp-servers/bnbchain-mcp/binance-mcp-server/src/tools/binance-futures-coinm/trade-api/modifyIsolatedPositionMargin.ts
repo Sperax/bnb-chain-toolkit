@@ -1,7 +1,7 @@
 /**
  * @author Nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 // src/tools/binance-futures-coinm/trade-api/modifyIsolatedPositionMargin.ts

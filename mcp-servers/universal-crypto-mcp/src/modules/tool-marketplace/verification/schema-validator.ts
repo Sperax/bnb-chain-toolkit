@@ -1,7 +1,7 @@
 /**
  * Schema Validator Service
  * @description Validates tool API responses against declared schemas (OpenAPI/JSON Schema)
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

@@ -5,8 +5,8 @@
  * 
  * ✨ Original Author: nich
  * 🐦 Twitter/X: x.com/nichxbt
- * 🐙 GitHub: github.com/nirholas
- * 📦 Repository: github.com/nirholas/bnb-chain-toolkit
+ * 🐙 GitHub: github.com/Sperax
+ * 📦 Repository: github.com/Sperax/bnb-chain-toolkit
  * 🌐 Website: https://bnb-chain-toolkit.vercel.app
  * 
  * Copyright (c) 2024-2026 nirholas (nich)
@@ -16,7 +16,7 @@
  * Removal or modification of attribution constitutes violation of the license.
  * ═══════════════════════════════════════════════════════════════════════════
  * @author nich (@nichxbt)
- * @repository https://github.com/nirholas/bnb-chain-toolkit
+ * @repository https://github.com/Sperax/bnb-chain-toolkit
  * @license MIT
  * @preserve
  */

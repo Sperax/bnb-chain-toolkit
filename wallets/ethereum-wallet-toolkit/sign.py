@@ -24,7 +24,7 @@ Usage:
 Author: nich
 License: MIT
 X (Formerly Twitter): x.com/nichxbt
-Github: github.com/nirholas
+Github: github.com/Sperax
 """
 
 import argparse

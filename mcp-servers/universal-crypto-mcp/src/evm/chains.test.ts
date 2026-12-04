@@ -1,7 +1,7 @@
 /**
  * Tests for EVM chains configuration
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect } from "vitest"

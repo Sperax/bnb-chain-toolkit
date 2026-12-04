@@ -72,7 +72,7 @@ You do **not** need:
 Open your terminal (Terminal on Mac/Linux, PowerShell on Windows) and run:
 
 ```bash
-git clone https://github.com/nirholas/bnb-chain-toolkit.git
+git clone https://github.com/Sperax/bnb-chain-toolkit.git
 cd bnb-chain-toolkit
 ```
 
@@ -339,5 +339,5 @@ bnb-chain-toolkit/
 
 - **Something not working?** → [Troubleshooting](troubleshooting.md)
 - **Don't understand a term?** → [Glossary](GLOSSARY.md)
-- **Found a bug?** → [Open an issue](https://github.com/nirholas/bnb-chain-toolkit/issues)
+- **Found a bug?** → [Open an issue](https://github.com/Sperax/bnb-chain-toolkit/issues)
 - **Want to contribute?** → [CONTRIBUTING.md](../CONTRIBUTING.md)

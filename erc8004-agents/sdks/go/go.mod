@@ -1,4 +1,4 @@
-module github.com/nirholas/erc8004-agent-creator/sdks/go
+module github.com/Sperax/erc8004-agents/sdks/go
 
 go 1.24.0
 

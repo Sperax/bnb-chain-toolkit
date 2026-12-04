@@ -50,7 +50,7 @@ foundryup
 ### 1. Clone Repository
 
 ```bash
-git clone https://github.com/nirholas/sweep.git
+git clone https://github.com/Sperax/sweep.git
 cd sweep
 ```
 
@@ -454,7 +454,7 @@ npm run typecheck
 
 ### Getting Help
 
-1. Check existing issues: https://github.com/nirholas/sweep/issues
+1. Check existing issues: https://github.com/Sperax/sweep/issues
 2. Review documentation in `/docs`
 3. Ask in team Slack/Discord
 

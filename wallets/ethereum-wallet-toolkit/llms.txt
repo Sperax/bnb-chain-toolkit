@@ -78,5 +78,5 @@ This codebase is well-documented and suitable for:
 ## Links
 
 - Repository: https://github.com/nirholas/ethereum-wallet-toolkit
-- Author: https://github.com/nirholas
+- Author: https://github.com/Sperax
 - Full documentation: https://raw.githubusercontent.com/nirholas/ethereum-wallet-toolkit/main/llms-full.txt

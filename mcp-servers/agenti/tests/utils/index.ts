@@ -4,7 +4,7 @@
  * Re-exports all test utilities for convenient importing.
  * 
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

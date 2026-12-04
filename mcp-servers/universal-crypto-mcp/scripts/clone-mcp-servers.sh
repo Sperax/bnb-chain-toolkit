@@ -87,7 +87,7 @@ Original Repository: https://github.com/$REPO
 Integrated into Universal Crypto MCP by:
 - **Author**: nich (nirholas)
 - **Twitter/X**: x.com/nichxbt
-- **GitHub**: github.com/nirholas
+- **GitHub**: github.com/Sperax
 - **Repository**: https://github.com/nirholas/universal-crypto-mcp
 
 ## Modifications

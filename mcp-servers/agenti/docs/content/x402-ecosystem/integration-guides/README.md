@@ -86,4 +86,4 @@ npm install @nirholas/x402-ecosystem @nirholas/universal-crypto-mcp
 
 - [x402-ecosystem package](../../packages/x402-ecosystem/)
 - [x402 MCP tools](../../src/x402/)
-- [x402-stablecoin repository](https://github.com/nirholas/x402-stablecoin)
+- [x402-stablecoin repository](https://github.com/Sperax/x402-stablecoin)

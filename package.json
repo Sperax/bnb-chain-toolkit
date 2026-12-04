@@ -5,7 +5,7 @@
   "description": "BNB Chain AI Toolkit - 78 AI agents, 6 MCP servers, 1,100+ tools for BNB Chain. Built by nich.",
   "author": {
     "name": "nich (nirholas)",
-    "url": "https://github.com/nirholas"
+    "url": "https://github.com/Sperax"
   },
   "contributors": [
     {
@@ -15,16 +15,16 @@
   ],
   "maintainers": [
     {
-      "name": "nirholas",
-      "url": "https://github.com/nirholas"
+      "name": "Sperax",
+      "url": "https://github.com/Sperax"
     }
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/nirholas/bnb-chain-toolkit.git"
+    "url": "https://github.com/Sperax/bnb-chain-toolkit.git"
   },
   "bugs": {
-    "url": "https://github.com/nirholas/bnb-chain-toolkit/issues"
+    "url": "https://github.com/Sperax/bnb-chain-toolkit/issues"
   },
   "homepage": "https://bnb-chain-toolkit.vercel.app/",
   "funding": {

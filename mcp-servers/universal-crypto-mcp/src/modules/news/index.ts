@@ -3,7 +3,7 @@
  * @description Free and premium crypto news features with x402 payment support
  * @author nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  *
  * Free Features:

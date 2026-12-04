@@ -6,7 +6,7 @@ A curated list of tools, libraries, and resources for AI-powered BNB Chain devel
 
 ## This Toolkit
 
-- **[BNB Chain AI Toolkit](https://github.com/nirholas/bnb-chain-toolkit)** — This repo. 78 agents, 6 MCP servers, 1,100+ tools.
+- **[BNB Chain AI Toolkit](https://github.com/Sperax/bnb-chain-toolkit)** — This repo. 78 agents, 6 MCP servers, 1,100+ tools.
 
 ---
 
@@ -91,4 +91,4 @@ A curated list of tools, libraries, and resources for AI-powered BNB Chain devel
 
 ---
 
-*Know of a resource that should be here? [Open a PR](https://github.com/nirholas/bnb-chain-toolkit/pulls) to add it!*
+*Know of a resource that should be here? [Open a PR](https://github.com/Sperax/bnb-chain-toolkit/pulls) to add it!*

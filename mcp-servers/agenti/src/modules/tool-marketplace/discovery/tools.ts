@@ -1,7 +1,7 @@
 /**
  * Tool Marketplace Discovery MCP Tools
  * @description MCP tools for search, recommendations, trending, and bundles
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

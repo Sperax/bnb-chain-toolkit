@@ -11,7 +11,7 @@ universal-crypto-mcp is an open-source project by nirholas. Universal MCP server
 - URL: https://github.com/nirholas/universal-crypto-mcp
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

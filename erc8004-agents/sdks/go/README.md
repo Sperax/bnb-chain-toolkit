@@ -5,7 +5,7 @@
 ## Installation
 
 ```bash
-go get github.com/nirholas/erc8004-agent-creator/sdks/go
+go get github.com/Sperax/erc8004-agents/sdks/go
 ```
 
 ## Quick Start
@@ -18,7 +18,7 @@ import (
     "fmt"
     "log"
 
-    erc8004 "github.com/nirholas/erc8004-agent-creator/sdks/go"
+    erc8004 "github.com/Sperax/erc8004-agents/sdks/go"
 )
 
 func main() {

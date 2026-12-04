@@ -2,7 +2,7 @@
 # Add branding header to key TypeScript files
 #
 # Author: nich
-# GitHub: https://github.com/nirholas
+# GitHub: https://github.com/Sperax
 # Twitter: https://x.com/nichxbt
 
 HEADER='/**

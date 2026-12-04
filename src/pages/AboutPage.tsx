@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 You're part of something special 🎪
  */
 
@@ -333,7 +333,7 @@ export default function AboutPage() {
                   @nichxbt
                 </a>
                 <a
-                  href="https://github.com/nirholas"
+                  href="https://github.com/Sperax"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm text-gray-500 hover:text-[#F0B90B] transition-colors"
@@ -387,7 +387,7 @@ export default function AboutPage() {
               containerClassName="h-12"
               className="bg-black dark:bg-white text-white dark:text-black font-semibold"
               {...{
-                href: "https://github.com/nirholas/bnb-chain-toolkit",
+                href: "https://github.com/Sperax/bnb-chain-toolkit",
                 target: "_blank",
                 rel: "noopener noreferrer",
               } as Record<string, string>}

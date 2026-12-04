@@ -1,7 +1,7 @@
 /**
  * Verification Workers
  * @description Background workers for periodic verification checks using Bull queue
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

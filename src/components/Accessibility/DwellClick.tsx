@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 🖱️ Dwell Click - Click by hovering for motor impairments
  * 💫 Essential for users who cannot perform physical clicks
  */

@@ -5,7 +5,7 @@ edition = "2021"
 authors = ["nich <nich@erc8004.agency>"]
 description = "Rust SDK for ERC-8004 Trustless AI Agent Registries"
 license = "Apache-2.0"
-repository = "https://github.com/nirholas/erc8004-agent-creator"
+repository = "https://github.com/Sperax/erc8004-agents"
 keywords = ["erc8004", "ai-agents", "web3", "ethereum", "bnb-chain"]
 categories = ["api-bindings", "web-programming"]
 

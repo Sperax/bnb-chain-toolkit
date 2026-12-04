@@ -1,7 +1,7 @@
 /**
  * AI Prediction MCP Tools
  * @description MCP tools for AI-powered crypto predictions via x402
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

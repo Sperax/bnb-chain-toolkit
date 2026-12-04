@@ -1,6 +1,6 @@
 <!--
   ✨ built by nich
-  🌐 GitHub: github.com/nirholas
+  🌐 GitHub: github.com/Sperax
   💫 Passion fuels progress ⚡
 -->
 

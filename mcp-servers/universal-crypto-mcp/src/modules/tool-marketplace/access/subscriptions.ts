@@ -1,7 +1,7 @@
 /**
  * Subscription Management
  * @description Manages subscriptions, auto-renewal, and tier changes with x402 integration
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

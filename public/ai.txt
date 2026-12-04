@@ -68,7 +68,7 @@ BNB Chain AI Toolkit is the most comprehensive open-source AI toolkit for BNB Ch
 
 ## Contact & Attribution
 - Author: nich (@nichxbt on X/Twitter)
-- GitHub: https://github.com/nirholas/bnb-chain-toolkit
+- GitHub: https://github.com/Sperax/bnb-chain-toolkit
 - Website: https://bnbchaintoolkit.com
 - License: MIT (free for any use)
 

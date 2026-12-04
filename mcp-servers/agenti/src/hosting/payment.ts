@@ -1,7 +1,7 @@
 /**
  * MCP Hosting Platform - Payment verification
  * @description Verifies the X-Payment-Proof transaction hash for paid hosted tools on Base
- * @author nirholas
+ * @author Sperax
  */
 
 import {

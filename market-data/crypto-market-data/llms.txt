@@ -5,5 +5,5 @@
 ## Links
 
 - Repository: https://github.com/nirholas/crypto-market-data-ts
-- Author: https://github.com/nirholas
+- Author: https://github.com/Sperax
 - Full documentation: https://raw.githubusercontent.com/nirholas/crypto-market-data-ts/main/llms-full.txt

@@ -1,11 +1,11 @@
 /* TEAM */
-Creator: nirholas
-GitHub: https://github.com/nirholas
+Creator: Sperax
+GitHub: https://github.com/Sperax
 From: Earth
 
 /* PROJECT */
 Name: BNB Chain AI Toolkit
-Repository: https://github.com/nirholas/bnb-chain-toolkit
+Repository: https://github.com/Sperax/bnb-chain-toolkit
 Description: The most comprehensive open-source AI toolkit for BNB Chain
 Version: 0.1.0
 Last update: 2026-02-11

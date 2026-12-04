@@ -1,6 +1,6 @@
 /**
  * @file index.ts
- * @author nirholas
+ * @author Sperax
  * @copyright (c) 2026 nichxbt
  * @repository universal-crypto-mcp
  * 

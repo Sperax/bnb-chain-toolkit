@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Your dedication inspires others 🌠
  */
 
@@ -344,7 +344,7 @@ export default function DocsPage() {
               View FAQ
             </MovingBorder>
             <a
-              href="https://github.com/nirholas/bnb-chain-toolkit/issues"
+              href="https://github.com/Sperax/bnb-chain-toolkit/issues"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-gray-300 dark:border-white/20 font-semibold hover:border-[#F0B90B]/50 transition-colors"

@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Clean code is happy code ✨
  *
  * ESLint Flat Config for BNB Chain AI Toolkit

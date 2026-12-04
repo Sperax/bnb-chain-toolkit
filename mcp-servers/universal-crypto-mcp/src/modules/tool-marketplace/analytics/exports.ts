@@ -1,7 +1,7 @@
 /**
  * Export & Reporting
  * @description CSV/JSON export, scheduled reports, webhooks, and Grafana-compatible metrics
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

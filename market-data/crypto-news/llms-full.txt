@@ -11,7 +11,7 @@ free-crypto-news is an open-source project by nirholas. Free crypto news API - r
 - URL: https://github.com/nirholas/free-crypto-news
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

@@ -1,7 +1,7 @@
 /**
  * @author Nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 import { type IQuotaProps, Long, VisibilityType } from "@bnb-chain/greenfield-js-sdk"

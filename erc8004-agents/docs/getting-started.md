@@ -119,7 +119,7 @@ After confirmation (speed varies by chain), you'll see:
 
 - Check [Troubleshooting](troubleshooting.md) for common issues
 - Read the [FAQ](faq.md)
-- Open an issue on [GitHub](https://github.com/nirholas/erc8004-agent-creator/issues)
+- Open an issue on [GitHub](https://github.com/Sperax/erc8004-agents/issues)
 
 ---
 

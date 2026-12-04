@@ -1,7 +1,7 @@
 /**
  * AI Prediction Marketplace Module
  * @description ML-powered crypto predictions monetized via x402
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * Transforms LSTM Bitcoin prediction models into a paid prediction service.

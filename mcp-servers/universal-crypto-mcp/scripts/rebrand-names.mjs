@@ -4,7 +4,7 @@
  * Updates all package names to use @nirholas scope
  * 
  * @author nich
- * @see https://github.com/nirholas
+ * @see https://github.com/Sperax
  * @see https://x.com/nichxbt
  */
 

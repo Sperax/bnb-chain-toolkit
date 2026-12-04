@@ -9,7 +9,7 @@
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/nirholas/erc8004-agent-creator.git", from: "0.1.0")
+    .package(url: "https://github.com/Sperax/erc8004-agents.git", from: "0.1.0")
 ]
 ```
 

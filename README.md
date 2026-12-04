@@ -20,11 +20,11 @@
 
 <br>
 
-<a href="https://github.com/nirholas/bnb-chain-toolkit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&labelColor=000" alt="MIT License" /></a>
-<a href="https://github.com/nirholas/bnb-chain-toolkit/stargazers"><img src="https://img.shields.io/github/stars/nirholas/bnb-chain-toolkit?style=for-the-badge&logo=github&color=yellow&labelColor=000" alt="Stars" /></a>
-<a href="https://github.com/nirholas/bnb-chain-toolkit/network/members"><img src="https://img.shields.io/github/forks/nirholas/bnb-chain-toolkit?style=for-the-badge&logo=github&color=purple&labelColor=000" alt="Forks" /></a>
-<a href="https://github.com/nirholas/bnb-chain-toolkit/issues"><img src="https://img.shields.io/github/issues/nirholas/bnb-chain-toolkit?style=for-the-badge&labelColor=000" alt="Issues" /></a>
-<a href="https://github.com/nirholas/bnb-chain-toolkit"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge&labelColor=000" alt="PRs Welcome" /></a>
+<a href="https://github.com/Sperax/bnb-chain-toolkit/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge&labelColor=000" alt="MIT License" /></a>
+<a href="https://github.com/Sperax/bnb-chain-toolkit/stargazers"><img src="https://img.shields.io/github/stars/Sperax/bnb-chain-toolkit?style=for-the-badge&logo=github&color=yellow&labelColor=000" alt="Stars" /></a>
+<a href="https://github.com/Sperax/bnb-chain-toolkit/network/members"><img src="https://img.shields.io/github/forks/Sperax/bnb-chain-toolkit?style=for-the-badge&logo=github&color=purple&labelColor=000" alt="Forks" /></a>
+<a href="https://github.com/Sperax/bnb-chain-toolkit/issues"><img src="https://img.shields.io/github/issues/Sperax/bnb-chain-toolkit?style=for-the-badge&labelColor=000" alt="Issues" /></a>
+<a href="https://github.com/Sperax/bnb-chain-toolkit"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge&labelColor=000" alt="PRs Welcome" /></a>
 <a href="https://bnb-chain-toolkit.vercel.app/"><img src="https://img.shields.io/badge/demo-live-00C853?style=for-the-badge&logo=vercel&labelColor=000" alt="Live Demo" /></a>
 
 <br>
@@ -36,7 +36,7 @@
 
 <br>
 
-<a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnirholas%2Fbnb-chain-toolkit&project-name=bnb-chain-toolkit&repository-name=bnb-chain-toolkit"><img src="https://vercel.com/button" alt="Deploy with Vercel" /></a>
+<a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FSperax%2Fbnb-chain-toolkit&project-name=bnb-chain-toolkit&repository-name=bnb-chain-toolkit"><img src="https://vercel.com/button" alt="Deploy with Vercel" /></a>
 
 <br><br>
 
@@ -82,7 +82,7 @@ It's a single repository with **everything** you need to build AI-powered applic
 
 ```bash
 # Clone
-git clone https://github.com/nirholas/bnb-chain-toolkit.git
+git clone https://github.com/Sperax/bnb-chain-toolkit.git
 cd bnb-chain-toolkit
 
 # Install & build
@@ -390,7 +390,7 @@ Contributions are welcome! Whether it's a new agent, a bug fix, documentation im
 2. Create your branch: `git checkout -b feat/my-improvement`
 3. Commit: `git commit -m "✨ feat: add amazing feature"`
 4. Push: `git push origin feat/my-improvement`
-5. [Open a Pull Request](https://github.com/nirholas/bnb-chain-toolkit/pulls)
+5. [Open a Pull Request](https://github.com/Sperax/bnb-chain-toolkit/pulls)
 
 > 📚 **Full guide:** [CONTRIBUTING.md](CONTRIBUTING.md)
 
@@ -411,8 +411,8 @@ MIT © [nirholas](https://github.com/nirholas)
   <br>
   ⭐ <b>Found this useful? Star the repo!</b> ⭐<br>
   <sub>It helps others discover this project and keeps development active</sub><br><br>
-  <a href="https://github.com/nirholas/bnb-chain-toolkit/stargazers">
-    <img src="https://img.shields.io/github/stars/nirholas/bnb-chain-toolkit?style=social" alt="Star on GitHub">
+  <a href="https://github.com/Sperax/bnb-chain-toolkit/stargazers">
+    <img src="https://img.shields.io/github/stars/Sperax/bnb-chain-toolkit?style=social" alt="Star on GitHub">
   </a>
 </p>
 

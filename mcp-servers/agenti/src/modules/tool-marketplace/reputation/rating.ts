@@ -1,7 +1,7 @@
 /**
  * Rating Service
  * @description Manages tool ratings and reviews with anti-manipulation measures
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

@@ -4,7 +4,7 @@
 
 If you discover a security vulnerability, please report it responsibly:
 
-1. **GitHub**: Open a private security advisory at https://github.com/nirholas/bnb-chain-toolkit/security/advisories
+1. **GitHub**: Open a private security advisory at https://github.com/Sperax/bnb-chain-toolkit/security/advisories
 2. **Twitter/X**: DM @nichxbt
 
 Please include:

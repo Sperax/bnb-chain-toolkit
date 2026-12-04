@@ -1,7 +1,7 @@
 /**
  * @file deploy-erc20.ts
  * @description ERC20 token deployment helper using viem
- * @author nirholas
+ * @author Sperax
  */
 
 import {

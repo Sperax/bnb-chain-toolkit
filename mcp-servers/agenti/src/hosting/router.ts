@@ -1,7 +1,7 @@
 /**
  * MCP Hosting Platform - Router
  * @description Express router for hosted MCP servers with subdomain handling
- * @author nirholas
+ * @author Sperax
  */
 
 import "dotenv/config"

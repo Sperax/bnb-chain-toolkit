@@ -11,7 +11,7 @@ defi-agents is an open-source project by nirholas. DeFi agent definitions JSON A
 - URL: https://github.com/nirholas/defi-agents
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

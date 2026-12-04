@@ -1,7 +1,7 @@
 /**
  * Global test setup for Universal Crypto MCP
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { vi, beforeAll, afterAll, afterEach } from "vitest"

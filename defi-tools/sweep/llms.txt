@@ -4,6 +4,6 @@
 
 ## Links
 
-- Repository: https://github.com/nirholas/sweep
-- Author: https://github.com/nirholas
-- Full documentation: https://raw.githubusercontent.com/nirholas/sweep/main/llms-full.txt
+- Repository: https://github.com/Sperax/sweep
+- Author: https://github.com/Sperax
+- Full documentation: https://raw.githubusercontent.com/Sperax/sweep/main/llms-full.txt

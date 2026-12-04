@@ -1,7 +1,7 @@
 /**
  * AI Prediction Client
  * @description x402-enabled client for paid prediction services
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * Wraps the LSTM model with x402 payment handling.

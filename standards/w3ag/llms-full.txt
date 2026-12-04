@@ -11,7 +11,7 @@ w3ag is an open-source project by nirholas. Web3 Accessibility Guidelines (W3AG)
 - URL: https://github.com/nirholas/w3ag
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

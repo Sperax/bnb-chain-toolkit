@@ -11,7 +11,7 @@ erc-8004-demo-agent is an open-source project by nirholas. A demo agent to showc
 - URL: https://github.com/nirholas/erc-8004-demo-agent
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

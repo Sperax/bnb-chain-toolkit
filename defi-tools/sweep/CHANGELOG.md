@@ -117,9 +117,9 @@ We use [Semantic Versioning](https://semver.org/):
 
 ## Links
 
-- [GitHub Releases](https://github.com/nirholas/sweep/releases)
-- [GitHub Issues](https://github.com/nirholas/sweep/issues)
+- [GitHub Releases](https://github.com/Sperax/sweep/releases)
+- [GitHub Issues](https://github.com/Sperax/sweep/issues)
 - [Documentation](./docs/README.md)
 
-[Unreleased]: https://github.com/nirholas/sweep/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/nirholas/sweep/releases/tag/v0.1.0
+[Unreleased]: https://github.com/Sperax/sweep/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Sperax/sweep/releases/tag/v0.1.0

@@ -36,7 +36,7 @@ export const meta = readJSONSync(metaPath); // 项目元数据
 
 // 外部链接配置
 export const host = 'https://bnb-chain-toolkit.vercel.app'; // 项目主站地址
-export const githubHomepage = 'https://github.com/nirholas/bnb-chain-toolkit'; // GitHub 仓库地址
+export const githubHomepage = 'https://github.com/Sperax/bnb-chain-toolkit'; // GitHub 仓库地址
 
 // README 分割标识符
 export const readmeSplit = '<!-- AWESOME PROMPTS -->';

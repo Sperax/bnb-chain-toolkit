@@ -3,7 +3,7 @@
  * Exports live data fetchers, enhanced CLI functions, and x402 tools
  *
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

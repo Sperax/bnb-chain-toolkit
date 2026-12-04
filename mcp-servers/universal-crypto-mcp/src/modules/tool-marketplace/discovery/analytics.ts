@@ -1,7 +1,7 @@
 /**
  * Search Analytics
  * @description Track search queries, clicks, and conversions for discovery optimization
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

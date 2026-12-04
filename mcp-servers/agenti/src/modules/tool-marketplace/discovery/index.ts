@@ -1,7 +1,7 @@
 /**
  * Tool Marketplace Discovery Module
  * @description Exports all discovery and recommendation engine components
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

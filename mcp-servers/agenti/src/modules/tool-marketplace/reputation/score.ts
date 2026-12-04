@@ -1,7 +1,7 @@
 /**
  * Reputation Score Service
  * @description Calculates composite reputation scores and manages badges
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

@@ -4,10 +4,10 @@ type: software
 title: "BNB Chain AI Toolkit"
 abstract: "The most comprehensive open-source AI toolkit for BNB Chain. 78 AI agents, 6 MCP servers with 1,100+ tools, market data, DeFi tools, wallet utilities, and Web3 standards."
 authors:
-  - alias: nirholas
-    name: nirholas
-repository-code: "https://github.com/nirholas/bnb-chain-toolkit"
-url: "https://github.com/nirholas/bnb-chain-toolkit"
+  - alias: Sperax
+    name: Sperax
+repository-code: "https://github.com/Sperax/bnb-chain-toolkit"
+url: "https://github.com/Sperax/bnb-chain-toolkit"
 license: MIT
 version: "0.1.0"
 date-released: "2026-02-11"
@@ -18,5 +18,5 @@ keywords:
   - defi
   - web3
   - open-source
-  - nirholas
+  - sperax
 

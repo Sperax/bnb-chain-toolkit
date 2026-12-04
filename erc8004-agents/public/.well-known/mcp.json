@@ -3,7 +3,7 @@
   "description": "MCP server for ERC-8004 trustless AI agent on-chain identity. 11 tools for registering, discovering, and managing agents as ERC-721 NFTs across BSC, Ethereum, and EVM-compatible networks.",
   "version": "1.0.0",
   "homepage": "https://erc8004.agency",
-  "repository": "https://github.com/nirholas/erc8004-agent-creator",
+  "repository": "https://github.com/Sperax/erc8004-agents",
   "package": "@nirholas/erc8004-mcp",
   "install": {
     "npm": "npx @nirholas/erc8004-mcp",

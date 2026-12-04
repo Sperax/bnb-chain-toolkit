@@ -12,7 +12,7 @@
  * - Zero dependencies
  * 
  * @module @nirholas/crypto-market-data
- * @author nirholas
+ * @author Sperax
  * @license MIT
  */
 

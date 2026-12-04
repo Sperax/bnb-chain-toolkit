@@ -176,7 +176,7 @@
 1. **Check BscScan** — Verify the contract is live and your transactions are processing
 2. **Open browser console** — `F12` → Console tab → look for error messages
 3. **Try a different browser** — Chrome, Brave, or Firefox
-4. **Open an issue** — [GitHub Issues](https://github.com/nirholas/erc8004-agent-creator/issues) with:
+4. **Open an issue** — [GitHub Issues](https://github.com/Sperax/erc8004-agents/issues) with:
    - Browser and wallet version
    - Network (testnet/mainnet)
    - Error message or screenshot

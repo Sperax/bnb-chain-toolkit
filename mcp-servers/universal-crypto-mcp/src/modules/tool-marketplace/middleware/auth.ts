@@ -1,7 +1,7 @@
 /**
  * Marketplace Authentication Middleware
  * @description Express/Fastify middleware for API key validation and access control
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

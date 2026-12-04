@@ -1,6 +1,6 @@
 /* TEAM */
-Creator: nirholas
-GitHub: https://github.com/nirholas
+Creator: Sperax
+GitHub: https://github.com/Sperax
 From: Earth
 
 /* SITE */

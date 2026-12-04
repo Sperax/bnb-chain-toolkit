@@ -3,7 +3,7 @@
  * BNB CHAIN AI TOOLKIT - Navigation Bar Component
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit
+ * 📦 github.com/Sperax/bnb-chain-toolkit
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════

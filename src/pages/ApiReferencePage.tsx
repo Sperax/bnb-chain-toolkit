@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Every line of code is a step toward something amazing ✨
  */
 
@@ -336,7 +336,7 @@ export default function ApiReferencePage() {
             </pre>
             <p className="text-sm text-gray-500 dark:text-gray-400 mt-4">
               API keys are available for registered developers. Contact us on{' '}
-              <a href="https://github.com/nirholas/bnb-chain-toolkit/discussions" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
+              <a href="https://github.com/Sperax/bnb-chain-toolkit/discussions" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">
                 GitHub Discussions
               </a>{' '}
               to request access.
@@ -474,7 +474,7 @@ export default function ApiReferencePage() {
             <h3 className="font-bold mb-4">Need Help?</h3>
             <div className="flex flex-wrap gap-4">
               <a
-                href="https://github.com/nirholas/bnb-chain-toolkit/discussions"
+                href="https://github.com/Sperax/bnb-chain-toolkit/discussions"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center space-x-2 text-blue-600 dark:text-blue-400 hover:underline"

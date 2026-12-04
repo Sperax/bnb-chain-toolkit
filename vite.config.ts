@@ -3,7 +3,7 @@
  * BNB CHAIN AI TOOLKIT - Vite Configuration
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit | 🌐 https://bnb-chain-toolkit.vercel.app
+ * 📦 github.com/Sperax/bnb-chain-toolkit | 🌐 https://bnb-chain-toolkit.vercel.app
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -19,14 +19,14 @@ const banner = `/**
  * BNB CHAIN AI TOOLKIT - https://bnb-chain-toolkit.vercel.app
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit
+ * 📦 github.com/Sperax/bnb-chain-toolkit
  * Copyright (c) 2024-${new Date().getFullYear()} nirholas (nich) - MIT License
  * 
  * NOTICE: This code contains embedded watermarks and attribution markers.
  * Removal or modification of attribution constitutes violation of the license.
  * ═══════════════════════════════════════════════════════════════════════════
  * @author nich (@nichxbt)
- * @repository https://github.com/nirholas/bnb-chain-toolkit
+ * @repository https://github.com/Sperax/bnb-chain-toolkit
  * @preserve
  */`;
 

@@ -1,7 +1,7 @@
 /**
  * Revenue Tracking System for MCP Hosting Platform
  * @description Track payments, calculate revenue, and manage payouts for creators
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  *
  * Revenue Model:

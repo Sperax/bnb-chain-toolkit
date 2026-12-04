@@ -1,7 +1,7 @@
 /**
  * Creator Insights Dashboard
  * @description Comprehensive analytics dashboard for tool creators
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

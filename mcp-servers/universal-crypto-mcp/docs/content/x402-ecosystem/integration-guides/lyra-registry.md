@@ -665,5 +665,5 @@ describe("RegistryService", () => {
 ## Related Links
 
 - [x402-ecosystem package](../../packages/x402-ecosystem/)
-- [ToolRegistry.sol contract](https://github.com/nirholas/x402-stablecoin/contracts/ToolRegistry.sol)
+- [ToolRegistry.sol contract](https://github.com/Sperax/x402-stablecoin/contracts/ToolRegistry.sol)
 - [lyra-registry repository](https://github.com/nirholas/lyra-registry)

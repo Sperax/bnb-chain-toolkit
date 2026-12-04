@@ -4,8 +4,8 @@ type: software
 title: "erc-8004-contracts"
 abstract: "Registry contracts curated by the 8004 team"
 authors:
-  - alias: nirholas
-    name: nirholas
+  - alias: Sperax
+    name: Sperax
 repository-code: "https://github.com/nirholas/erc-8004-contracts"
 url: "https://github.com/nirholas/erc-8004-contracts"
 license: MIT
@@ -13,4 +13,4 @@ version: "1.0.0"
 date-released: "2026-02-11"
 keywords:
   - open-source
-  - nirholas
+  - sperax

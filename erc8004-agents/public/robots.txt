@@ -71,7 +71,7 @@ Sitemap: https://erc8004.agency/sitemap.xml
 # llms.txt: https://erc8004.agency/llms.txt
 # llms-full.txt: https://erc8004.agency/llms-full.txt
 # ai.txt: https://erc8004.agency/ai.txt
-# SKILL.md: https://github.com/nirholas/erc8004-agent-creator/blob/main/SKILL.md
+# SKILL.md: https://github.com/Sperax/erc8004-agents/blob/main/SKILL.md
 # .well-known/agent.json: https://erc8004.agency/.well-known/agent.json
 # .well-known/mcp.json: https://erc8004.agency/.well-known/mcp.json
 # .well-known/ai-plugin.json: https://erc8004.agency/.well-known/ai-plugin.json

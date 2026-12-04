@@ -1,7 +1,7 @@
 /**
  * Endpoint Verifier Service
  * @description Monitors tool endpoints for availability, performance, and SSL validity
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

@@ -1,7 +1,7 @@
 /**
  * Usage Quotas Manager
  * @description Monthly usage caps and overage handling for API keys
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

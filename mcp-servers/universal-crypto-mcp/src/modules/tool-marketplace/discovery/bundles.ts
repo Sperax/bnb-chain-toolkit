@@ -1,7 +1,7 @@
 /**
  * Tool Bundles
  * @description Pre-packaged tool combinations with bundle discounts
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

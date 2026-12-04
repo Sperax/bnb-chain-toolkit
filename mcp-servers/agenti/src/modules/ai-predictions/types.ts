@@ -1,7 +1,7 @@
 /**
  * AI Prediction Types
  * @description Type definitions for the AI prediction marketplace
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

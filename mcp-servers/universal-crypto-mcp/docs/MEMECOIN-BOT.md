@@ -216,7 +216,7 @@ All dependencies retain their original licenses.
 
 **nich** (@nirholas)
 - X: [x.com/nichxbt](https://x.com/nichxbt)
-- GitHub: [github.com/nirholas](https://github.com/nirholas)
+- GitHub: [github.com/Sperax](https://github.com/Sperax)
 
 ## 🤝 Contributing
 

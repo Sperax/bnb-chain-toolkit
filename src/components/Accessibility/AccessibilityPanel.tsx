@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 True accessibility is invisible to those who don't need it,
  *    but life-changing for those who do ♿
  */

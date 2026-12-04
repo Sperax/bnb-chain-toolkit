@@ -8,7 +8,7 @@ https://erc8004.agency
 
 ## Repository
 
-https://github.com/nirholas/erc8004-agent-creator
+https://github.com/Sperax/erc8004-agents
 
 ## What It Does
 

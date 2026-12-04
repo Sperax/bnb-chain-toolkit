@@ -1,7 +1,7 @@
 /**
  * Lyra Ecosystem MCP Tools
  * @description MCP tool definitions for Lyra services
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

@@ -34,7 +34,7 @@ The simplest way — embed the full creator in your page:
 Copy `index.html` into your project. It's a single file with zero dependencies.
 
 ```bash
-curl -o erc8004.html https://raw.githubusercontent.com/nirholas/erc8004-agent-creator/main/index.html
+curl -o erc8004.html https://raw.githubusercontent.com/Sperax/erc8004-agents/main/index.html
 ```
 
 ---

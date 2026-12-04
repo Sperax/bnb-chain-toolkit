@@ -240,8 +240,8 @@ const client = new CoinGecko({ cacheTtl: 60_000 }); // Cache for 60 seconds
 If none of the sections above matched your issue:
 
 1. **Check the [FAQ](faq.md)** — it covers conceptual questions the troubleshooting guide doesn't
-2. **Search [existing issues](https://github.com/nirholas/bnb-chain-toolkit/issues)** — someone may have hit the same problem
-3. **[Open a new issue](https://github.com/nirholas/bnb-chain-toolkit/issues/new)** with this template:
+2. **Search [existing issues](https://github.com/Sperax/bnb-chain-toolkit/issues)** — someone may have hit the same problem
+3. **[Open a new issue](https://github.com/Sperax/bnb-chain-toolkit/issues/new)** with this template:
 
 ```markdown
 **What I expected:** [describe the expected behavior]

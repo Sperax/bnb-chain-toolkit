@@ -34,7 +34,7 @@ publishing {
             pom {
                 name = 'ERC-8004 Java SDK'
                 description = 'Java SDK for ERC-8004 Trustless AI Agent Registries'
-                url = 'https://github.com/nirholas/erc8004-agent-creator'
+                url = 'https://github.com/Sperax/erc8004-agents'
                 licenses {
                     license {
                         name = 'Apache-2.0'

@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 The journey of a thousand apps begins with a single line 🛤️
  */
 
@@ -228,7 +228,7 @@ export default function PrivacyPage() {
                 please reach out.
               </p>
               <a 
-                href="https://github.com/nirholas/bnb-chain-toolkit/issues"
+                href="https://github.com/Sperax/bnb-chain-toolkit/issues"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
@@ -244,12 +244,12 @@ export default function PrivacyPage() {
           <p>
             BNB Chain AI Toolkit is open source. You can review our code at{' '}
             <a 
-              href="https://github.com/nirholas/bnb-chain-toolkit"
+              href="https://github.com/Sperax/bnb-chain-toolkit"
               className="text-blue-600 hover:underline"
               target="_blank"
               rel="noopener noreferrer"
             >
-              github.com/nirholas/bnb-chain-toolkit
+              github.com/Sperax/bnb-chain-toolkit
             </a>
           </p>
         </div>

@@ -9,7 +9,7 @@
  * - DeFi protocol data
  * 
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

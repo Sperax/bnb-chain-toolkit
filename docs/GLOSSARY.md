@@ -367,4 +367,4 @@ A TypeScript library for interacting with EVM blockchains. Used throughout the t
 - Start with [What Is This?](what-is-this.md) for a big-picture overview
 - Read the [Getting Started](getting-started.md) guide for hands-on setup
 - Check the [FAQ](faq.md) for common questions
-- Open an [issue](https://github.com/nirholas/bnb-chain-toolkit/issues) if something isn't clear enough — we'll add it here
+- Open an [issue](https://github.com/Sperax/bnb-chain-toolkit/issues) if something isn't clear enough — we'll add it here

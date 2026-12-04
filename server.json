@@ -7,17 +7,17 @@
   "authors": [
     {
       "name": "nich",
-      "url": "https://github.com/nirholas"
+      "url": "https://github.com/Sperax"
     }
   ],
   "repository": {
-    "url": "https://github.com/nirholas/bnb-chain-toolkit",
+    "url": "https://github.com/Sperax/bnb-chain-toolkit",
     "source": "github"
   },
   "version": "0.1.0",
   "links": {
     "homepage": "https://bnb-chain-toolkit.vercel.app/",
-    "bugs": "https://github.com/nirholas/bnb-chain-toolkit/issues"
+    "bugs": "https://github.com/Sperax/bnb-chain-toolkit/issues"
   },
   "icons": [
     {

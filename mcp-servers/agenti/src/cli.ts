@@ -4,7 +4,7 @@
  * Query crypto data directly from the command line
  *
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import readline from "readline"

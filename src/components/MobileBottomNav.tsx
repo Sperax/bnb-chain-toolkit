@@ -3,7 +3,7 @@
  * BNB CHAIN AI TOOLKIT - Mobile Bottom Navigation
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit
+ * 📦 github.com/Sperax/bnb-chain-toolkit
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════

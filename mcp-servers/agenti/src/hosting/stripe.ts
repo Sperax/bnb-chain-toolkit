@@ -1,7 +1,7 @@
 /**
  * Stripe Integration for MCP Hosting Platform
  * @description Subscription management for Pro, Business, and Enterprise tiers
- * @author nirholas
+ * @author Sperax
  */
 
 import Stripe from 'stripe';

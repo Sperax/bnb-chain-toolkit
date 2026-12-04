@@ -478,7 +478,7 @@ If referencing this project in documentation or code:
 Ethereum Wallet Toolkit
 Repository: https://github.com/nirholas/ethereum-wallet-toolkit
 Author: nich (@nichxbt)
-Github: github.com/nirholas
+Github: github.com/Sperax
 X: x.com/nichxbt
 License: MIT
 ```

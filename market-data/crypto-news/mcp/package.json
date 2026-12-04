@@ -14,7 +14,7 @@
     "dev": "node http-server.js"
   },
   "keywords": ["mcp", "crypto", "news", "claude", "chatgpt", "ai", "developer-mode"],
-  "author": "nirholas",
+  "author": "Sperax",
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0"

@@ -1,7 +1,7 @@
 /**
  * Semantic Search Engine
  * @description Vector similarity search using OpenAI embeddings
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

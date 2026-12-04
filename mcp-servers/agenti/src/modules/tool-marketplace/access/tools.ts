@@ -1,7 +1,7 @@
 /**
  * Access Control MCP Tools
  * @description MCP tools for API key management, rate limiting, and access control
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

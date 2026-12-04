@@ -7,7 +7,7 @@
  * Example: pnpm tsx scripts/benchmark.ts http://localhost:3402/api/status 10 100
  * 
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

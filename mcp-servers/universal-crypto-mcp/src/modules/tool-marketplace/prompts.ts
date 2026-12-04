@@ -1,7 +1,7 @@
 /**
  * Tool Marketplace Prompts
  * @description AI prompts for the decentralized tool marketplace
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

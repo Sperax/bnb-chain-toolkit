@@ -3,7 +3,7 @@
  * 
  * @author nich
  * @website https://x.com/nichxbt
- * @github https://github.com/nirholas
+ * @github https://github.com/Sperax
  * @license Apache-2.0
  */
 import { type McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";

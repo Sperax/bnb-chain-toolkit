@@ -1,7 +1,7 @@
 /**
  * Tool Registry Service
  * @description Core service for managing the decentralized tool marketplace
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

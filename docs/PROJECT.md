@@ -7,7 +7,7 @@
 | ------------- | ---------------------------------------------------------- |
 | **Project**   | BNB Chain AI Toolkit                                       |
 | **Author**    | nich (nirholas)                                            |
-| **GitHub**    | https://github.com/nirholas/bnb-chain-toolkit             |
+| **GitHub**    | https://github.com/Sperax/bnb-chain-toolkit             |
 | **Live Demo** | https://bnb-chain-toolkit.vercel.app/                      |
 | **Agent Creator** | https://erc8004.agency/                                |
 | **License**   | MIT                                                        |
@@ -294,7 +294,7 @@ The entire project is MIT licensed and designed for community contribution. We p
 
 ## References
 
-- [Repository](https://github.com/nirholas/bnb-chain-toolkit)
+- [Repository](https://github.com/Sperax/bnb-chain-toolkit)
 - [Live Demo](https://bnb-chain-toolkit.vercel.app/)
 - [Agent Creator (ERC-8004)](https://erc8004.agency/)
 - [ERC-8004 Specification](../erc8004.md)

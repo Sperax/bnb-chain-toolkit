@@ -4,7 +4,7 @@
  * Wrapper that adds real API calls to the CLI
  *
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import {

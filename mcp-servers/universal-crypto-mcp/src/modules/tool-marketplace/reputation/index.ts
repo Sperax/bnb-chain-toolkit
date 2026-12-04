@@ -1,7 +1,7 @@
 /**
  * Reputation Module Index
  * @description Exports for the tool reputation system
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

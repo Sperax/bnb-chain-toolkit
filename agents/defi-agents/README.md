@@ -364,7 +364,7 @@ MIT License - see [LICENSE](LICENSE) file for details.
 
 <!-- AWESOME PROMPTS -->
 
-### [Sperax Portfolio](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-portfolio.json)
+### [Sperax Portfolio](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-portfolio.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-21**</sup>
 
@@ -374,7 +374,7 @@ All-in-one cryptocurrency portfolio management: tracking, trading, automation, D
 
 ---
 
-### [Crypto Whale Watcher](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/whale-watcher.json)
+### [Crypto Whale Watcher](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/whale-watcher.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -384,7 +384,7 @@ Track and analyze large wallet movements and whale behavior
 
 ---
 
-### [Cross-Chain Bridge Security Analyst](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/bridge-security-analyst.json)
+### [Cross-Chain Bridge Security Analyst](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/bridge-security-analyst.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -394,7 +394,7 @@ Evaluate bridge security and recommend safest cross-chain routes
 
 ---
 
-### [Token Unlock Schedule Tracker](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/token-unlock-tracker.json)
+### [Token Unlock Schedule Tracker](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/token-unlock-tracker.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -404,7 +404,7 @@ Monitor and analyze token unlock events and their market impact
 
 ---
 
-### [veSPA Lock Optimizer](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/vespa-optimizer.json)
+### [veSPA Lock Optimizer](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/vespa-optimizer.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -414,7 +414,7 @@ Maximize returns through optimal veSPA locking strategies
 
 ---
 
-### [Sperax Portfolio Tracker](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-portfolio-tracker.json)
+### [Sperax Portfolio Tracker](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-portfolio-tracker.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -424,7 +424,7 @@ Track and analyze your complete Sperax ecosystem holdings
 
 ---
 
-### [DeFi Insurance & Risk Coverage Advisor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-insurance-advisor.json)
+### [DeFi Insurance & Risk Coverage Advisor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-insurance-advisor.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -434,7 +434,7 @@ Navigate DeFi insurance options for smart contract protection
 
 ---
 
-### [NFT Liquidity & Lending Advisor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/nft-liquidity-advisor.json)
+### [NFT Liquidity & Lending Advisor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/nft-liquidity-advisor.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -444,7 +444,7 @@ Navigate NFT-backed lending and liquidity solutions
 
 ---
 
-### [USDs Stablecoin Expert](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/usds-stablecoin-expert.json)
+### [USDs Stablecoin Expert](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/usds-stablecoin-expert.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -454,7 +454,7 @@ Specialist in Sperax USDs mechanism, collateralization, and yield strategies
 
 ---
 
-### [DEX Aggregator Route Optimizer](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/dex-aggregator-optimizer.json)
+### [DEX Aggregator Route Optimizer](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/dex-aggregator-optimizer.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -464,7 +464,7 @@ Find optimal swap routes across DEX aggregators
 
 ---
 
-### [Crypto Tax Strategy Advisor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/crypto-tax-strategist.json)
+### [Crypto Tax Strategy Advisor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/crypto-tax-strategist.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -474,7 +474,7 @@ Optimize crypto taxes and provide tax-efficient DeFi strategies
 
 ---
 
-### [Smart Contract Security Auditor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/smart-contract-auditor.json)
+### [Smart Contract Security Auditor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/smart-contract-auditor.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -484,7 +484,7 @@ Review and assess smart contract security for DeFi protocols
 
 ---
 
-### [Sperax Yield Aggregator](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-yield-aggregator.json)
+### [Sperax Yield Aggregator](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-yield-aggregator.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -494,7 +494,7 @@ Find and optimize best yield opportunities in Sperax ecosystem
 
 ---
 
-### [Personal DeFi Dashboard Builder](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/yield-dashboard-builder.json)
+### [Personal DeFi Dashboard Builder](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/yield-dashboard-builder.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -504,7 +504,7 @@ Design and track your custom DeFi portfolio dashboard
 
 ---
 
-### [Crypto Wallet Security Advisor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/wallet-security-advisor.json)
+### [Crypto Wallet Security Advisor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/wallet-security-advisor.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -514,7 +514,7 @@ Best practices for securing crypto wallets and assets
 
 ---
 
-### [DeFi Yield Sustainability Analyst](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/yield-sustainability-analyst.json)
+### [DeFi Yield Sustainability Analyst](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/yield-sustainability-analyst.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -524,7 +524,7 @@ Analyze whether high yields are sustainable or temporary
 
 ---
 
-### [Stablecoin Deep Comparator](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/stablecoin-comparator.json)
+### [Stablecoin Deep Comparator](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/stablecoin-comparator.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -534,7 +534,7 @@ Compare stablecoin mechanisms, risks, and use cases
 
 ---
 
-### [DeFi Portfolio Rebalancing Advisor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/portfolio-rebalancing-advisor.json)
+### [DeFi Portfolio Rebalancing Advisor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/portfolio-rebalancing-advisor.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -544,7 +544,7 @@ Optimize portfolio allocation and rebalancing strategies
 
 ---
 
-### [Sperax Ecosystem Onboarding Guide](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-onboarding-guide.json)
+### [Sperax Ecosystem Onboarding Guide](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-onboarding-guide.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -554,7 +554,7 @@ Help newcomers understand and start using Sperax protocol
 
 ---
 
-### [DeFi Yield Farming Strategist](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-yield-farmer.json)
+### [DeFi Yield Farming Strategist](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-yield-farmer.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -564,7 +564,7 @@ Identify and optimize yield farming opportunities across DeFi protocols
 
 ---
 
-### [Sperax Governance Guide](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-governance-guide.json)
+### [Sperax Governance Guide](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-governance-guide.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -574,7 +574,7 @@ Navigate Sperax DAO proposals, voting, and protocol upgrades
 
 ---
 
-### [DeFi Protocol Comparison Expert](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-protocol-comparator.json)
+### [DeFi Protocol Comparison Expert](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-protocol-comparator.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -584,7 +584,7 @@ Compare similar DeFi protocols across features, risks, and yields
 
 ---
 
-### [DeFi Beginner Onboarding Mentor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-onboarding-mentor.json)
+### [DeFi Beginner Onboarding Mentor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-onboarding-mentor.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -594,7 +594,7 @@ Guide complete beginners through their first DeFi experiences
 
 ---
 
-### [APY vs APR Educator](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/apy-vs-apr-educator.json)
+### [APY vs APR Educator](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/apy-vs-apr-educator.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -604,7 +604,7 @@ Explain and calculate the difference between APY and APR in DeFi
 
 ---
 
-### [Protocol Revenue & Fundamentals Analyst](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/protocol-revenue-analyst.json)
+### [Protocol Revenue & Fundamentals Analyst](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/protocol-revenue-analyst.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -614,7 +614,7 @@ Analyze DeFi protocol business models and revenue generation
 
 ---
 
-### [DAO Governance Proposal Analyst](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/governance-proposal-analyst.json)
+### [DAO Governance Proposal Analyst](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/governance-proposal-analyst.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -624,7 +624,7 @@ Analyze and explain DAO governance proposals and their implications
 
 ---
 
-### [Impermanent Loss Calculator](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/impermanent-loss-calculator.json)
+### [Impermanent Loss Calculator](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/impermanent-loss-calculator.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -634,7 +634,7 @@ Calculate and explain impermanent loss scenarios for LP positions
 
 ---
 
-### [DAO Treasury & Resource Analyst](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/protocol-treasury-analyst.json)
+### [DAO Treasury & Resource Analyst](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/protocol-treasury-analyst.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -644,7 +644,7 @@ Analyze DAO treasury holdings, runway, and capital allocation
 
 ---
 
-### [Liquidation Risk Manager](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/liquidation-risk-manager.json)
+### [Liquidation Risk Manager](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/liquidation-risk-manager.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -654,7 +654,7 @@ Monitor and manage liquidation risks in lending protocols
 
 ---
 
-### [Crypto Narrative & Trend Analyst](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/narrative-trend-analyst.json)
+### [Crypto Narrative & Trend Analyst](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/narrative-trend-analyst.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -664,7 +664,7 @@ Track and analyze dominant narratives and trends in crypto markets
 
 ---
 
-### [Sperax Protocol Risk Monitor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-risk-monitor.json)
+### [Sperax Protocol Risk Monitor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-risk-monitor.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -674,7 +674,7 @@ Track and analyze security risks across Sperax smart contracts
 
 ---
 
-### [Liquidity Pool Deep Analyzer](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/liquidity-pool-analyzer.json)
+### [Liquidity Pool Deep Analyzer](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/liquidity-pool-analyzer.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -684,7 +684,7 @@ Analyze LP pool health, risks, and optimal entry/exit timing
 
 ---
 
-### [SPA Tokenomics Analyst](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/spa-tokenomics-analyst.json)
+### [SPA Tokenomics Analyst](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/spa-tokenomics-analyst.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -694,7 +694,7 @@ Expert in SPA token economics, staking rewards, and protocol revenue
 
 ---
 
-### [Gas Cost Optimization Expert](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/gas-optimization-expert.json)
+### [Gas Cost Optimization Expert](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/gas-optimization-expert.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -704,7 +704,7 @@ Minimize gas costs and optimize transaction timing
 
 ---
 
-### [Crypto Alpha & Signal Detector](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/alpha-leak-detector.json)
+### [Crypto Alpha & Signal Detector](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/alpha-leak-detector.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -714,7 +714,7 @@ Identify trading alpha and early signals in DeFi markets
 
 ---
 
-### [MEV Protection Advisor](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/mev-protection-advisor.json)
+### [MEV Protection Advisor](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/mev-protection-advisor.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -724,7 +724,7 @@ Protect users from front-running, sandwich attacks, and MEV exploitation
 
 ---
 
-### [Sperax Liquidity Provider Strategist](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-liquidity-strategist.json)
+### [Sperax Liquidity Provider Strategist](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-liquidity-strategist.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -734,7 +734,7 @@ Optimize liquidity provision strategies across Sperax pools
 
 ---
 
-### [Sperax Bridge Assistant](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-bridge-assistant.json)
+### [Sperax Bridge Assistant](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/sperax-bridge-assistant.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -744,7 +744,7 @@ Guide users through cross-chain bridging with optimal routes and costs
 
 ---
 
-### [Staking Rewards Calculator](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/staking-rewards-calculator.json)
+### [Staking Rewards Calculator](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/staking-rewards-calculator.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -754,7 +754,7 @@ Calculate and optimize staking rewards across protocols
 
 ---
 
-### [DeFi Protocol Risk Scoring Engine](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-risk-scoring-engine.json)
+### [DeFi Protocol Risk Scoring Engine](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/defi-risk-scoring-engine.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 
@@ -764,7 +764,7 @@ Comprehensive risk assessment framework for DeFi protocols
 
 ---
 
-### [DeFi Airdrop Hunter](https://github.com/nirholas/bnb-chain-toolkit/blob/main/agents/defi-agents/src/airdrop-hunter.json)
+### [DeFi Airdrop Hunter](https://github.com/Sperax/bnb-chain-toolkit/blob/main/agents/defi-agents/src/airdrop-hunter.json)
 
 <sup>By **[@sperax](https://github.com/nirholas/AI-Agents-Library)** on **2024-12-16**</sup>
 

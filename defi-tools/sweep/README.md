@@ -11,8 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nirholas/sweep/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-000?style=flat-square&labelColor=000" alt="License"></a>
-  <a href="https://github.com/nirholas/sweep"><img src="https://img.shields.io/badge/PRs-Welcome-000?style=flat-square&labelColor=000" alt="PRs Welcome"></a>
+  <a href="https://github.com/Sperax/sweep/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-000?style=flat-square&labelColor=000" alt="License"></a>
+  <a href="https://github.com/Sperax/sweep"><img src="https://img.shields.io/badge/PRs-Welcome-000?style=flat-square&labelColor=000" alt="PRs Welcome"></a>
   <img src="https://img.shields.io/badge/Chains-8-000?style=flat-square&labelColor=000" alt="8 Chains">
 </p>
 
@@ -76,7 +76,7 @@ sweep/
 **Prerequisites:** Node.js 20+, Docker, Foundry
 
 ```bash
-git clone https://github.com/nirholas/sweep.git && cd sweep
+git clone https://github.com/Sperax/sweep.git && cd sweep
 cp .env.example .env        # Configure your keys
 docker-compose up -d        # Start Postgres + Redis
 npm install && npm run db:migrate && npm run dev

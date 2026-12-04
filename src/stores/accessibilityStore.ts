@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💫 Accessibility is not a feature, it's a right ♿
  * 
  * Cutting-edge accessibility settings store

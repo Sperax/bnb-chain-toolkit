@@ -1,7 +1,7 @@
 /**
  * Verification Module Index
  * @description Exports for the tool verification system
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

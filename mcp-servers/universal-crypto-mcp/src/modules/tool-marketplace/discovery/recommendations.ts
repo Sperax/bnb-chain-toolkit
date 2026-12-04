@@ -1,7 +1,7 @@
 /**
  * Recommendation Engine
  * @description Collaborative filtering, content-based, and personalized recommendations
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

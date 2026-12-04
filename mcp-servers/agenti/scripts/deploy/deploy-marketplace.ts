@@ -1,6 +1,6 @@
 /**
  * @file deploy-marketplace.ts
- * @author nirholas
+ * @author Sperax
  * @copyright (c) 2026 nichxbt
  * @repository universal-crypto-mcp
  * @version 0.4.14.3

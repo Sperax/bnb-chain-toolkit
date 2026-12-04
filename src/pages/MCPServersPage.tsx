@@ -3,7 +3,7 @@
  * BNB CHAIN AI TOOLKIT - MCP Servers Explorer (Browse Page)
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit | 🌐 https://bnb-chain-toolkit.vercel.app
+ * 📦 github.com/Sperax/bnb-chain-toolkit | 🌐 https://bnb-chain-toolkit.vercel.app
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -38,7 +38,7 @@ import { mcpServers, allServersConfig } from '@/data/mcpServers';
 import { useSEO } from '@/hooks/useSEO';
 import { cn } from '@/lib/utils';
 
-const GITHUB_BASE = 'https://github.com/nirholas/bnb-chain-toolkit/tree/main/';
+const GITHUB_BASE = 'https://github.com/Sperax/bnb-chain-toolkit/tree/main/';
 
 /* ── Stat items ──────────────────────────────────────────────────────── */
 const stats = [

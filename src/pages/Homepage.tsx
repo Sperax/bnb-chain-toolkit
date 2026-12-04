@@ -3,7 +3,7 @@
  * BNB CHAIN AI TOOLKIT - Homepage
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit
+ * 📦 github.com/Sperax/bnb-chain-toolkit
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -195,7 +195,7 @@ function SectionHeading({ badge, badgeIcon: BadgeIcon, title, subtitle }: {
 // ═══════════════════════════════════════════════════════════════
 
 const quickStartCode = `# Clone the toolkit
-git clone https://github.com/nirholas/bnb-chain-toolkit.git
+git clone https://github.com/Sperax/bnb-chain-toolkit.git
 cd bnb-chain-toolkit
 bun install && bun run build
 cd mcp-servers/bnbchain-mcp && bun start`;
@@ -307,7 +307,7 @@ export default function Homepage() {
                             {t('home.start_building')}
                         </Link>
                         <a
-                            href="https://github.com/nirholas/bnb-chain-toolkit"
+                            href="https://github.com/Sperax/bnb-chain-toolkit"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group inline-flex items-center gap-2.5 px-7 py-3.5 font-semibold rounded-xl transition-all duration-300 border border-neutral-200 dark:border-white/[0.1] text-neutral-600 dark:text-neutral-300 hover:border-[#F0B90B]/40 hover:text-[#F0B90B] hover:-translate-y-0.5 bg-white/50 dark:bg-white/[0.02] backdrop-blur-sm"
@@ -881,7 +881,7 @@ export default function Homepage() {
                             <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                         </Link>
                         <a
-                            href="https://github.com/nirholas/bnb-chain-toolkit"
+                            href="https://github.com/Sperax/bnb-chain-toolkit"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="group inline-flex items-center gap-2.5 px-8 py-4 font-bold rounded-xl transition-all duration-300 border border-white/[0.12] text-white hover:border-[#F0B90B]/50 hover:text-[#F0B90B] hover:-translate-y-0.5"

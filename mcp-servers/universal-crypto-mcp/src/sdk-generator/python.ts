@@ -3,7 +3,7 @@
  * Generates Python client SDKs for x402-enabled APIs
  *
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

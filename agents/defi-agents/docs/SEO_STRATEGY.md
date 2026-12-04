@@ -200,7 +200,7 @@ In your built `public/index.html`:
     "author": {
       "@type": "Person",
       "name": "nich",
-      "url": "https://github.com/nirholas"
+      "url": "https://github.com/Sperax"
     },
     "description": "Production-ready AI agent definitions for Web3 and DeFi",
     "name": "DeFi Agents API",

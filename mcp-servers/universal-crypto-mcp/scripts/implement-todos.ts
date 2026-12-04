@@ -2,7 +2,7 @@
 /**
  * @file implement-todos.ts
  * @description Master script to implement all TODO items across the codebase
- * @author nirholas
+ * @author Sperax
  * @version 1.0.0
  * 
  * This script generates the actual implementations for all TODO items
@@ -1116,7 +1116,7 @@ function writeImplementation(relativePath: string, content: string): void {
   // Add license header
   const header = `/**
  * @file ${path.basename(relativePath)}
- * @author nirholas
+ * @author Sperax
  * @copyright (c) 2026 nichxbt
  * @repository universal-crypto-mcp
  * @version 0.4.14.3

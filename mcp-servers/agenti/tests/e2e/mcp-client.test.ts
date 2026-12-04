@@ -5,7 +5,7 @@
  * Verifies that the server correctly handles MCP messages and responses.
  * 
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 import { describe, it, expect, beforeAll, afterAll } from "vitest"

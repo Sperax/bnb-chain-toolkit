@@ -43,9 +43,9 @@ dev = [
 
 [project.urls]
 Homepage = "https://erc8004.agency"
-Repository = "https://github.com/nirholas/erc8004-agent-creator"
-Documentation = "https://github.com/nirholas/erc8004-agent-creator/tree/main/sdks/python"
-Issues = "https://github.com/nirholas/erc8004-agent-creator/issues"
+Repository = "https://github.com/Sperax/erc8004-agents"
+Documentation = "https://github.com/Sperax/erc8004-agents/tree/main/sdks/python"
+Issues = "https://github.com/Sperax/erc8004-agents/issues"
 
 [tool.ruff]
 target-version = "py310"

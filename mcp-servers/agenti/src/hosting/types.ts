@@ -1,7 +1,7 @@
 /**
  * MCP Hosting Platform - "Shopify of MCP"
  * @description Allow users to create and host their own MCP servers under agenti.cash subdomains
- * @author nirholas
+ * @author Sperax
  * 
  * Business Model:
  * - Free tier: 1 MCP server, 1000 calls/month, agenti branding

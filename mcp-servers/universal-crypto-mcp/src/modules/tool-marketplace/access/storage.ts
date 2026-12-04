@@ -1,7 +1,7 @@
 /**
  * In-Memory Storage Adapter
  * @description In-memory storage implementation for development/MVP
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

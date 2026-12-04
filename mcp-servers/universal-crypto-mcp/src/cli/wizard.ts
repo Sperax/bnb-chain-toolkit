@@ -3,7 +3,7 @@
  * Guides users through creating and deploying paid APIs
  *
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

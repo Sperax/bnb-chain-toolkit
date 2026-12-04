@@ -1,6 +1,6 @@
 # BNB Chain AI Toolkit — Full Documentation
 
-> https://github.com/nirholas/bnb-chain-toolkit
+> https://github.com/Sperax/bnb-chain-toolkit
 
 The most comprehensive open-source AI toolkit for BNB Chain, BSC, opBNB, and the Binance ecosystem. 78 AI agents, 6 MCP servers with 1,100+ tools, market data pipelines, DeFi tools, wallet utilities, and Web3 standards.
 
@@ -181,7 +181,7 @@ BNB Smart Chain (BSC), opBNB, BNB Greenfield, Ethereum, Polygon, Arbitrum, Base,
 ## Quick Start
 
 ```bash
-git clone https://github.com/nirholas/bnb-chain-toolkit.git
+git clone https://github.com/Sperax/bnb-chain-toolkit.git
 cd bnb-chain-toolkit
 bun install
 bun run build
@@ -208,5 +208,5 @@ cd mcp-servers/bnbchain-mcp && bun install && bun start
 
 ## License
 
-MIT — https://github.com/nirholas/bnb-chain-toolkit/blob/main/LICENSE
+MIT — https://github.com/Sperax/bnb-chain-toolkit/blob/main/LICENSE
 

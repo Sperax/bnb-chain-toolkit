@@ -1,6 +1,6 @@
 # BNB Chain AI Toolkit — Complete Documentation
 
-> https://github.com/nirholas/bnb-chain-toolkit
+> https://github.com/Sperax/bnb-chain-toolkit
 > Live Demo: https://bnb-chain-toolkit.vercel.app/
 > Agent Creator: https://erc8004.agency/
 > License: MIT
@@ -196,7 +196,7 @@ You do NOT need: a crypto wallet, any cryptocurrency, API keys, or Docker for ba
 ### Install & Build
 
 ```bash
-git clone https://github.com/nirholas/bnb-chain-toolkit.git
+git clone https://github.com/Sperax/bnb-chain-toolkit.git
 cd bnb-chain-toolkit
 bun install
 bun run build
@@ -286,7 +286,7 @@ Pre-configured personality definitions for AI assistants. Each agent is a JSON f
 ```json
 {
   "identifier": "unique-agent-id",
-  "author": "nirholas",
+  "author": "Sperax",
   "createdAt": "2025-12-21",
   "meta": {
     "title": "Agent Display Name",
@@ -1261,7 +1261,7 @@ viem — TypeScript library for EVM blockchain interaction.
 
 ### Project Links
 
-- GitHub: https://github.com/nirholas/bnb-chain-toolkit
+- GitHub: https://github.com/Sperax/bnb-chain-toolkit
 - Live Demo: https://bnb-chain-toolkit.vercel.app/
 - Agent Creator (ERC-8004): https://erc8004.agency/
 - ERC-8004 Specification: erc8004.md
@@ -1314,6 +1314,6 @@ viem — TypeScript library for EVM blockchain interaction.
 
 ## License
 
-MIT — https://github.com/nirholas/bnb-chain-toolkit/blob/main/LICENSE
+MIT — https://github.com/Sperax/bnb-chain-toolkit/blob/main/LICENSE
 
 78 agents · 6 MCP servers · 1,100+ tools · 30+ languages · 24 on-chain deployments

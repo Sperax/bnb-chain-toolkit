@@ -194,7 +194,7 @@ No API keys are required for basic setup. Optional variables for extended featur
 ### Install & Build
 
 ```bash
-git clone https://github.com/nirholas/bnb-chain-toolkit.git
+git clone https://github.com/Sperax/bnb-chain-toolkit.git
 cd bnb-chain-toolkit
 bun install
 bun run build
@@ -365,6 +365,6 @@ journey
 | Live Demo | [bnb-chain-toolkit.vercel.app](https://bnb-chain-toolkit.vercel.app/) |
 | Agent Creator | [erc8004.agency](https://erc8004.agency/) |
 | MCP Playground | `mcp.ucai.tech` _(temporarily unavailable)_ |
-| GitHub | [github.com/nirholas/bnb-chain-toolkit](https://github.com/nirholas/bnb-chain-toolkit) |
+| GitHub | [github.com/Sperax/bnb-chain-toolkit](https://github.com/Sperax/bnb-chain-toolkit) |
 | ERC-8004 Contract | [BscScan](https://bscscan.com/address/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432) |
 | BSC Testnet Faucet | [testnet.bnbchain.org/faucet-smart](https://testnet.bnbchain.org/faucet-smart) |

@@ -11,7 +11,7 @@ erc-8004-contracts is an open-source project by nirholas. Registry contracts cur
 - URL: https://github.com/nirholas/erc-8004-contracts
 - Language: TypeScript
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

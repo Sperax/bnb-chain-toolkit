@@ -1,7 +1,7 @@
 /**
  * Analytics MCP Tools
  * @description MCP tools for marketplace analytics and insights
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

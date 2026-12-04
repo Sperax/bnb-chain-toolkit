@@ -1,7 +1,7 @@
 /**
  * Analytics Module Index
  * @description Exports all analytics components for the tool marketplace
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

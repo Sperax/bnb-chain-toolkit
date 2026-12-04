@@ -3,7 +3,7 @@
  * BNB CHAIN AI TOOLKIT - Agent Browser
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit | 🌐 https://bnb-chain-toolkit.vercel.app
+ * 📦 github.com/Sperax/bnb-chain-toolkit | 🌐 https://bnb-chain-toolkit.vercel.app
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -1083,7 +1083,7 @@ export default function AgentBrowserPage() {
                   borderRadius="0.75rem"
                   containerClassName="h-auto rounded-xl"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#F0B90B] px-6 py-3 text-sm font-semibold text-black"
-                  {...({ href: 'https://github.com/nirholas/bnb-chain-toolkit/blob/main/agent-template.json', target: '_blank', rel: 'noopener noreferrer' } as Record<string, string>)}
+                  {...({ href: 'https://github.com/Sperax/bnb-chain-toolkit/blob/main/agent-template.json', target: '_blank', rel: 'noopener noreferrer' } as Record<string, string>)}
                   aria-label="Build your own agent on GitHub"
                 >
                   <Wrench className="h-4 w-4" />
@@ -1099,7 +1099,7 @@ export default function AgentBrowserPage() {
                   Browse MCP Servers
                 </Link>
                 <a
-                  href="https://github.com/nirholas/bnb-chain-toolkit"
+                  href="https://github.com/Sperax/bnb-chain-toolkit"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-6 py-3 text-sm font-semibold text-gray-700 transition-colors hover:bg-gray-50 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-neutral-300 dark:hover:bg-white/[0.06]"

@@ -5,8 +5,8 @@
  *
  * ✨ Original Author: nich
  * 🐦 Twitter/X: x.com/nichxbt
- * 🐙 GitHub: github.com/nirholas
- * 📦 Repository: github.com/nirholas/bnb-chain-toolkit
+ * 🐙 GitHub: github.com/Sperax
+ * 📦 Repository: github.com/Sperax/bnb-chain-toolkit
  *
  * Copyright (c) 2024-2026 nirholas (nich)
  * Licensed under MIT License

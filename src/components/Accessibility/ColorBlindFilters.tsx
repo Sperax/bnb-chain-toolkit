@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 🎨 SVG filters for color blindness simulation
  * 💫 Helping colorblind users see the web in their optimal colors
  */

@@ -8,10 +8,10 @@ sweep is an open-source project by nirholas. Multi-chain dust sweeper that conso
 
 ## Repository
 
-- URL: https://github.com/nirholas/sweep
+- URL: https://github.com/Sperax/sweep
 - Language: Solidity
 - License: MIT
-- Author: nirholas
+- Author: Sperax
 
 ## Contributing
 

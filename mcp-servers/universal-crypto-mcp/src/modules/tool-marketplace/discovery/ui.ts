@@ -1,7 +1,7 @@
 /**
  * Discovery UI Helpers
  * @description Rich formatting helpers for AI responses
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 

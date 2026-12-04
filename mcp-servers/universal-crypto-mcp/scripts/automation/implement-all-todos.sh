@@ -6,7 +6,7 @@
 # Usage:
 #   ./scripts/automation/implement-all-todos.sh [--dry-run] [--category=<name>]
 #
-# Author: nirholas
+# Author: Sperax
 # Version: 1.0.0
 
 set -euo pipefail

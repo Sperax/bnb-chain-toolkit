@@ -1,6 +1,6 @@
 /**
  * ✨ built by nich
- * 🌐 GitHub: github.com/nirholas
+ * 🌐 GitHub: github.com/Sperax
  * 💛 Floating Accessibility Button - Always accessible, never intrusive
  * 💫 One-click access to inclusive features
  */

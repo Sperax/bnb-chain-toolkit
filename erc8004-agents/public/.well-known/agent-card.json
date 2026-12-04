@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "provider": {
     "organization": "ERC-8004",
-    "url": "https://github.com/nirholas/erc8004-agent-creator"
+    "url": "https://github.com/Sperax/erc8004-agents"
   },
   "capabilities": {
     "agent_registration": true,
@@ -47,7 +47,7 @@
   },
   "links": {
     "web_ui": "https://erc8004.agency",
-    "github": "https://github.com/nirholas/erc8004-agent-creator",
+    "github": "https://github.com/Sperax/erc8004-agents",
     "eip": "https://eips.ethereum.org/EIPS/eip-8004",
     "contracts": "https://github.com/erc-8004/erc-8004-contracts",
     "docs": "https://erc8004.agency/docs"

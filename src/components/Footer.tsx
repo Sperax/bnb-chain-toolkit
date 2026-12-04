@@ -3,7 +3,7 @@
  * BNB CHAIN AI TOOLKIT - Footer Component
  * ═══════════════════════════════════════════════════════════════════════════
  * ✨ Author: nich | 🐦 x.com/nichxbt | 🐙 github.com/nirholas
- * 📦 github.com/nirholas/bnb-chain-toolkit
+ * 📦 github.com/Sperax/bnb-chain-toolkit
  * Copyright (c) 2024-2026 nirholas (nich) - MIT License
  * @preserve
  * ═══════════════════════════════════════════════════════════════════════════
@@ -17,7 +17,7 @@ import useI18n from '@/stores/i18nStore';
 const socialLinks = [
   {
     label: 'GitHub',
-    href: 'https://github.com/nirholas/bnb-chain-toolkit',
+    href: 'https://github.com/Sperax/bnb-chain-toolkit',
     icon: Github,
   },
   {

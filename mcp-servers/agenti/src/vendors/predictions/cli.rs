@@ -2,7 +2,7 @@
 //!
 //! @author nich
 //! @website https://x.com/nichxbt
-//! @github https://github.com/nirholas
+//! @github https://github.com/Sperax
 //! @license Apache-2.0
 //!
 //! Provides command-line interface for all MCP tools, allowing direct

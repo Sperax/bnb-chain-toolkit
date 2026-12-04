@@ -6,7 +6,7 @@ Created an automated system to discover, clone, integrate, and rebrand top crypt
 
 **Author**: nirholas (nich)  
 **Twitter/X**: [@nichxbt](https://x.com/nichxbt)  
-**GitHub**: [github.com/nirholas](https://github.com/nirholas)  
+**GitHub**: [github.com/Sperax](https://github.com/Sperax)  
 **Date**: January 29, 2026
 
 ## Files Created
@@ -60,7 +60,7 @@ Original: [repo]
 License: MIT
 Integrated by: nirholas (nich)
 Twitter: x.com/nichxbt
-GitHub: github.com/nirholas
+GitHub: github.com/Sperax
 ```
 
 ### 4. Restructure
@@ -100,7 +100,7 @@ All files are automatically updated with:
 ### Author Information
 - **Name**: nirholas (nich)
 - **Email**: nich@nichxbt.com
-- **GitHub**: https://github.com/nirholas
+- **GitHub**: https://github.com/Sperax
 - **Twitter**: x.com/nichxbt
 
 ### Package Scoping
@@ -296,5 +296,5 @@ Ready to run: `pnpm run integrate:mcp-servers`
 
 **Author**: nich (@nirholas)  
 **Twitter**: https://x.com/nichxbt  
-**GitHub**: https://github.com/nirholas  
+**GitHub**: https://github.com/Sperax  
 **Repository**: https://github.com/nirholas/universal-crypto-mcp

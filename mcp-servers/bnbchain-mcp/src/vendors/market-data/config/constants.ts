@@ -1,7 +1,7 @@
 /**
  * @author Nich
  * @website x.com/nichxbt
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license MIT
  */
 export const UNIVERSAL_CRYPTO_API_BASE = 'https://openapiv1.universal-crypto.app';

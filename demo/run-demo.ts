@@ -66,7 +66,7 @@ async function main() {
         capabilities: ['chat', 'analysis', 'on-chain-execution'],
         protocols: ['a2a', 'x402', 'mcp'],
         chain: 'bsc-testnet',
-        toolkit: 'https://github.com/nirholas/bnb-chain-toolkit',
+        toolkit: 'https://github.com/Sperax/bnb-chain-toolkit',
       }),
     );
 

@@ -18,7 +18,7 @@ This will automatically:
 ### Your Information Applied
 - **Author**: nirholas (nich)
 - **Twitter**: x.com/nichxbt
-- **GitHub**: github.com/nirholas
+- **GitHub**: github.com/Sperax
 - **Email**: nich@nichxbt.com
 
 ### Files Modified

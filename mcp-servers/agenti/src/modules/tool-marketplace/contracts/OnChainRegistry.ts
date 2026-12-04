@@ -1,6 +1,6 @@
 /**
  * @file OnChainRegistry.ts
- * @author nirholas
+ * @author Sperax
  * @copyright (c) 2026 nichxbt
  * @repository universal-crypto-mcp
  * @version 0.4.14.3
@@ -98,7 +98,7 @@ const CHAIN_CONFIG: Record<ChainId, Chain> = {
 
 /**
  * TypeScript SDK for interacting with the on-chain tool registry
- * @author nirholas
+ * @author Sperax
  */
 export class OnChainRegistry {
   private publicClient: PublicClient;

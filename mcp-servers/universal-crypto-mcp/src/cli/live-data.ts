@@ -4,7 +4,7 @@
  * Real API integrations for production use
  *
  * @author nich
- * @github github.com/nirholas
+ * @github github.com/Sperax
  * @license Apache-2.0
  */
 

@@ -1,7 +1,7 @@
 /**
  * Tool Marketplace Module
  * @description Decentralized marketplace for paid AI tools using x402 payments
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  * 
  * This module provides:

@@ -28,7 +28,7 @@ import { getServerById } from '@/data/mcpServers';
 import { useSEO } from '@/hooks/useSEO';
 import { cn } from '@/lib/utils';
 
-const GITHUB_BASE = 'https://github.com/nirholas/bnb-chain-toolkit/tree/main/';
+const GITHUB_BASE = 'https://github.com/Sperax/bnb-chain-toolkit/tree/main/';
 
 export default function MCPServerPage() {
   const { serverId } = useParams<{ serverId: string }>();

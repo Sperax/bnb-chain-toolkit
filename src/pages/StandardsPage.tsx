@@ -5,8 +5,8 @@
  *
  * ✨ Original Author: nich
  * 🐦 Twitter/X: x.com/nichxbt
- * 🐙 GitHub: github.com/nirholas
- * 📦 Repository: github.com/nirholas/bnb-chain-toolkit
+ * 🐙 GitHub: github.com/Sperax
+ * 📦 Repository: github.com/Sperax/bnb-chain-toolkit
  *
  * Copyright (c) 2024-2026 nirholas (nich)
  * Licensed under MIT License
@@ -57,7 +57,7 @@ import type { TimelineEvent, ConformanceLevel, AccessibleComponent } from '@/dat
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-const GITHUB_BASE = 'https://github.com/nirholas/bnb-chain-toolkit';
+const GITHUB_BASE = 'https://github.com/Sperax/bnb-chain-toolkit';
 
 const TYPE_COLORS: Record<TimelineEvent['type'], string> = {
   milestone: 'bg-[#F0B90B]/20 text-[#F0B90B] border-[#F0B90B]/30',

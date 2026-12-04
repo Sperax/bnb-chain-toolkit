@@ -72,4 +72,4 @@
 ---
 
 > **Can't find what you need?** Check the [FAQ](faq.md) first, then the [Troubleshooting](troubleshooting.md) guide.
-> If you're still stuck, [open an issue](https://github.com/nirholas/bnb-chain-toolkit/issues/new).
+> If you're still stuck, [open an issue](https://github.com/Sperax/bnb-chain-toolkit/issues/new).

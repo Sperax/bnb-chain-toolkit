@@ -1,7 +1,7 @@
 /**
  * Access Tiers Configuration
  * @description Default access tier definitions for the marketplace
- * @author nirholas
+ * @author Sperax
  * @license Apache-2.0
  */
 
