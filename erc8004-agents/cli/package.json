@@ -47,5 +47,9 @@
     "bnb-chain",
     "blockchain",
     "cli"
-  ]
+  ],
+  "overrides": {
+    "ws": "^8.23.1",
+    "serialize-javascript": "^7.1.3"
+  }
 }

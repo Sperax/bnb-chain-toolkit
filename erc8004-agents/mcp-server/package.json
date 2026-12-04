@@ -48,7 +48,7 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.1",
     "ethers": "^6.13.4",
-    "zod": "^3.24.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -66,5 +66,8 @@
   "homepage": "https://erc8004.agency",
   "bugs": {
     "url": "https://github.com/Sperax/erc8004-agents/issues"
+  },
+  "overrides": {
+    "ws": "^8.23.1"
   }
 }
