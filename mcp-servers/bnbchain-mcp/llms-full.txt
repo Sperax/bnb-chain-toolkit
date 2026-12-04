@@ -2322,7 +2322,7 @@ AI uses:
 
 ## Links & Resources
 
-- **Documentation**: https://bnb-chain-mcp.vercel.app
+- **Documentation**: https://github.com/Sperax/bnb-chain-toolkit/tree/main/mcp-servers/bnbchain-mcp/docs/content
 - **GitHub**: https://github.com/nirholas/bnb-chain-mcp
 - **npm Package**: @nirholas/bnb-chain-mcp
 - **Author**: [nich](https://x.com/nichxbt)

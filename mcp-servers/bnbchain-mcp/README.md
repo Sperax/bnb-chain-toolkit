@@ -48,7 +48,7 @@
 
 <br/>
 
-[📖 Documentation](https://bnb-chain-mcp.vercel.app) • [🚀 Quick Start](#-quick-start) • [🛠️ Features](#-features-overview) • [📊 Roadmap](#️-roadmap) • [🤝 Contributing](#-contributing)
+[📖 Documentation](https://github.com/Sperax/bnb-chain-toolkit/tree/main/mcp-servers/bnbchain-mcp/docs/content) • [🚀 Quick Start](#-quick-start) • [🛠️ Features](#-features-overview) • [📊 Roadmap](#️-roadmap) • [🤝 Contributing](#-contributing)
 
 </div>
 
@@ -231,7 +231,7 @@ Add to your MCP settings:
 4. Enter your server URL: `http://localhost:3001/mcp`
 5. Select the app in conversations via **Developer mode** menu
 
-📖 [Full ChatGPT Setup Guide](https://bnb-chain-mcp.vercel.app/mcp-server/chatgpt-setup/)
+📖 [Full ChatGPT Setup Guide](https://github.com/Sperax/bnb-chain-toolkit/blob/main/mcp-servers/bnbchain-mcp/docs/content/mcp-server/chatgpt-setup.md)
 
 ### Option 4: npx Instant Start
 
@@ -293,7 +293,7 @@ npx @nirholas/bnb-chain-mcp@latest --sse
 | `estimate_gas` | Estimate gas for transaction |
 | `get_balance` | Get native/token balance |
 | `call_contract` | Call view/pure contract functions |
-| ... | [See full list →](https://bnb-chain-mcp.vercel.app/tools/blockchain) |
+| ... | [See full list →](https://github.com/Sperax/bnb-chain-toolkit/blob/main/mcp-servers/bnbchain-mcp/docs/content/mcp-server/tools.md) |
 
 </details>
 
@@ -308,7 +308,7 @@ npx @nirholas/bnb-chain-mcp@latest --sse
 | `approve_token` | Approve spending allowance |
 | `get_nft_metadata` | Get NFT metadata and traits |
 | `transfer_nft` | Transfer ERC-721 NFT |
-| ... | [See full list →](https://bnb-chain-mcp.vercel.app/tools/tokens) |
+| ... | [See full list →](https://github.com/Sperax/bnb-chain-toolkit/blob/main/mcp-servers/bnbchain-mcp/docs/content/mcp-server/tools.md) |
 
 </details>
 
@@ -323,7 +323,7 @@ npx @nirholas/bnb-chain-mcp@latest --sse
 | `get_lending_rates` | Get Aave/Compound rates |
 | `supply_to_lending` | Supply assets to lending protocol |
 | `get_farming_apy` | Get yield farming APY |
-| ... | [See full list →](https://bnb-chain-mcp.vercel.app/tools/defi) |
+| ... | [See full list →](https://github.com/Sperax/bnb-chain-toolkit/blob/main/mcp-servers/bnbchain-mcp/docs/content/mcp-server/tools.md) |
 
 </details>
 
@@ -338,7 +338,7 @@ npx @nirholas/bnb-chain-mcp@latest --sse
 | `get_holder_distribution` | Get top holder breakdown |
 | `check_contract_verified` | Verify contract source |
 | `screen_address` | Check address risk score |
-| ... | [See full list →](https://bnb-chain-mcp.vercel.app/tools/security) |
+| ... | [See full list →](https://github.com/Sperax/bnb-chain-toolkit/blob/main/mcp-servers/bnbchain-mcp/docs/content/mcp-server/tools.md) |
 
 </details>
 
@@ -353,7 +353,7 @@ npx @nirholas/bnb-chain-mcp@latest --sse
 | `get_tvl` | Get protocol TVL from DefiLlama |
 | `get_dex_pools` | Get DEX pool data |
 | `get_social_metrics` | Get LunarCrush sentiment |
-| ... | [See full list →](https://bnb-chain-mcp.vercel.app/tools/market-data) |
+| ... | [See full list →](https://github.com/Sperax/bnb-chain-toolkit/blob/main/mcp-servers/bnbchain-mcp/docs/content/mcp-server/tools.md) |
 
 </details>
 
@@ -1772,7 +1772,7 @@ curl -X POST https://modelcontextprotocol.name/mcp/bnbchain-mcp \
 
 ### Also Available On
 
-- **[SperaxOS](https://speraxos.vercel.app)** — Browse and install from the [MCP marketplace](https://speraxos.vercel.app/community/mcp)
+- **[SperaxOS](https://chat.sperax.io)** — Browse and install from the [MCP marketplace](https://chat.sperax.io/community/mcp)
 - **All 27 MCP servers** — See the full catalog at [modelcontextprotocol.name](https://modelcontextprotocol.name)
 
 > Powered by [modelcontextprotocol.name](https://modelcontextprotocol.name) — the open MCP HTTP gateway

@@ -365,7 +365,7 @@ export default function MCPServerPage() {
               </a>
               <span className="text-gray-300 dark:text-gray-700">|</span>
               <a
-                href="https://speraxos.vercel.app/community/mcp"
+                href="https://chat.sperax.io/community/mcp"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-gray-500 hover:text-[#F0B90B] dark:text-gray-400"

@@ -1038,7 +1038,7 @@ const MOCK_DATA = {
 ## 📚 Additional Resources
 
 - **GitHub Repository:** https://github.com/nirholas/bnbchain-mcp
-- **Documentation:** https://bnbchain-mcp.vercel.app
+- **Documentation:** https://github.com/Sperax/bnb-chain-toolkit/tree/main/mcp-servers/bnbchain-mcp/docs/content
 - **MCP Specification:** https://modelcontextprotocol.io
 - **Skills Reference:** [SKILLS.md](./SKILLS.md)
 
