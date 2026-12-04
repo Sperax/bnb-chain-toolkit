@@ -7,6 +7,7 @@
 import { Router } from 'express';
 import { deployContract } from '../services/deployer.js';
 import { strictRateLimiter } from '../middleware/rateLimiter.js';
+import { requireDeployKey } from '../middleware/deployAuth.js';
 
 const router = Router();
 
@@ -14,7 +15,7 @@ const router = Router();
 const ALLOWED_NETWORKS = ['bsc-testnet', 'opbnb-testnet', 'sepolia'];
 
 // Deploy compiled contract
-router.post('/', strictRateLimiter, async (req, res, next) => {
+router.post('/', strictRateLimiter, requireDeployKey, async (req, res, next) => {
   try {
     const { bytecode, abi, network, constructorArgs } = req.body;
 
