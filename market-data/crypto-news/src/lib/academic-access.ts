@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 /**
  * Academic Access Program
  *
@@ -475,9 +476,7 @@ export async function registerResearcher(
 
 function generateAcademicApiKey(researcherId: string): string {
   const prefix = 'acad_';
-  const random = Array.from({ length: 32 }, () =>
-    Math.random().toString(36).charAt(2)
-  ).join('');
+  const random = randomBytes(24).toString('base64url');
   return `${prefix}${random}`;
 }
 
