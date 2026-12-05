@@ -65,11 +65,11 @@
     "@binance/staking": "^2.0.0",
     "@binance/wallet": "^2.0.1",
     "@binance/vip-loan": "^2.0.0",
-    "@modelcontextprotocol/sdk": "^1.11.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "cors": "^2.8.5",
     "dotenv": "^16.5.0",
     "express": "^4.18.2",
-    "zod": "^3.22.4"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/cors": "^2.8.17",
