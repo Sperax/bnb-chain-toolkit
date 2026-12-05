@@ -1,10 +1,10 @@
+#!/usr/bin/env node
 /**
  * @author Nich
  * @website x.com/nichxbt
  * @github github.com/Sperax
  * @license MIT
  */
-#!/usr/bin/env node
 // MCP Bitnovo Pay Integration Server Entry Point
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
