@@ -16,6 +16,7 @@
  * Revenue Split: 70% to content sources, 30% platform fee
  */
 
+import { newsUpstreamError, resolveNewsApiBase } from "./api-base.js"
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { z } from "zod"
 import { mcpToolRes } from "@/utils/helper.js"
@@ -29,8 +30,7 @@ import Logger from "@/utils/logger.js"
 // =============================================================================
 
 /** Premium News API base URL */
-const PREMIUM_NEWS_API_BASE =
-  process.env.PREMIUM_NEWS_API_URL || "https://free-crypto-news.vercel.app"
+const premiumNewsApiBase = (): string => resolveNewsApiBase()
 
 /** Premium pricing tiers (in USD) */
 export const PREMIUM_PRICING = {
@@ -201,7 +201,7 @@ async function premiumFetch<T>(
   } = {}
 ): Promise<T> {
   const client = getX402Client()
-  const url = `${PREMIUM_NEWS_API_BASE}${endpoint}`
+  const url = `${premiumNewsApiBase()}${endpoint}`
   const { method = "GET", body, maxPayment = "1.00" } = options
   const maxPaymentFloat = parseFloat(maxPayment)
 
@@ -220,7 +220,7 @@ async function premiumFetch<T>(
     }
 
     if (!response.ok) {
-      throw new Error(`API request failed: ${response.status} ${response.statusText}`)
+      throw newsUpstreamError(response.status, response.statusText, premiumNewsApiBase(), endpoint)
     }
 
     return response.json() as Promise<T>
@@ -252,7 +252,9 @@ async function premiumFetch<T>(
 
   if (!response.ok) {
     const errorText = await response.text().catch(() => "Unknown error")
-    throw new Error(`Premium API request failed: ${response.status} - ${errorText}`)
+    throw new Error(
+      `${newsUpstreamError(response.status, response.statusText, premiumNewsApiBase(), endpoint).message} Detail: ${errorText}`
+    )
   }
 
   return response.json() as Promise<T>

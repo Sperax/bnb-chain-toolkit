@@ -21,6 +21,7 @@
  * ```
  */
 
+import { newsUpstreamError, resolveNewsApiBase } from "./api-base.js"
 import { X402Client } from "@/x402/sdk/client.js"
 import { fetchWith402Handling } from "@/x402/sdk/http/handler.js"
 import type { X402Chain } from "@/x402/sdk/types.js"
@@ -30,11 +31,10 @@ import type { X402Chain } from "@/x402/sdk/types.js"
 // =============================================================================
 
 /** Default API base URL */
-const DEFAULT_API_BASE = "https://free-crypto-news.vercel.app"
 
 /** Client configuration options */
 export interface NewsClientConfig {
-  /** API base URL (defaults to free-crypto-news.vercel.app) */
+  /** API base URL (defaults to CRYPTO_NEWS_API_URL or https://cryptocurrency.cv) */
   apiUrl?: string
   /** EVM private key for x402 payments (enables premium features) */
   privateKey?: `0x${string}`
@@ -206,7 +206,7 @@ export class NewsClient {
   private readonly timeout: number
 
   constructor(config: NewsClientConfig = {}) {
-    this.apiUrl = config.apiUrl || DEFAULT_API_BASE
+    this.apiUrl = config.apiUrl || resolveNewsApiBase()
     this.maxPayment = config.maxPaymentPerRequest || "1.00"
     this.timeout = config.timeout || 30000
 
@@ -271,7 +271,9 @@ export class NewsClient {
 
       if (!response.ok) {
         const error = await response.text().catch(() => "Request failed")
-        throw new Error(`API Error ${response.status}: ${error}`)
+        throw new Error(
+          `${newsUpstreamError(response.status, response.statusText, this.apiUrl, endpoint).message} Detail: ${error}`
+        )
       }
 
       return response.json() as Promise<T>
@@ -288,7 +290,9 @@ export class NewsClient {
 
     if (!response.ok) {
       const error = await response.text().catch(() => "Request failed")
-      throw new Error(`API Error ${response.status}: ${error}`)
+      throw new Error(
+          `${newsUpstreamError(response.status, response.statusText, this.apiUrl, endpoint).message} Detail: ${error}`
+        )
     }
 
     return response.json() as Promise<T>

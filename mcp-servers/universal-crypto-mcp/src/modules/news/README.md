@@ -336,7 +336,7 @@ X402_PRIVATE_KEY=0x...  # EVM private key (with USDC balance)
 
 # Optional
 X402_CHAIN=base-sepolia  # Default chain (use 'base' for mainnet)
-PREMIUM_NEWS_API_URL=https://free-crypto-news.vercel.app
+CRYPTO_NEWS_API_URL=https://cryptocurrency.cv  # https required (http only for localhost); PREMIUM_NEWS_API_URL is the older alias
 ```
 
 ### Chain Options
