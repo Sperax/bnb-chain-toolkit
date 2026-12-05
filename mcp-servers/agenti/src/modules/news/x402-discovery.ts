@@ -8,6 +8,7 @@
  *
  * @see https://x402scan.com - x402 resource explorer
  */
+import { resolveNewsApiBase } from "./api-base.js"
 
 // =============================================================================
 // V2 SCHEMA TYPES (x402scan compliant)
@@ -67,7 +68,7 @@ export interface X402DiscoveryDocument {
 // =============================================================================
 
 /** Base URL for the API */
-const BASE_URL = process.env.PREMIUM_NEWS_API_URL || "https://free-crypto-news.vercel.app"
+const baseUrl = (): string => resolveNewsApiBase()
 
 /** Payment recipient address */
 const PAY_TO_ADDRESS = process.env.X402_PAY_TO_ADDRESS || "0x0000000000000000000000000000000000000000"
@@ -133,7 +134,7 @@ export const PREMIUM_NEWS_RESOURCES: X402Response[] = [
       },
     ],
     resource: {
-      url: `${BASE_URL}/api/premium/firehose/subscribe`,
+      url: `${baseUrl()}/api/premium/firehose/subscribe`,
       description:
         "Subscribe to real-time crypto news firehose. WebSocket feed with <1 second latency from all major sources.",
       mimeType: "application/json",
@@ -191,7 +192,7 @@ export const PREMIUM_NEWS_RESOURCES: X402Response[] = [
       },
     ],
     resource: {
-      url: `${BASE_URL}/api/premium/ai/summarize`,
+      url: `${baseUrl()}/api/premium/ai/summarize`,
       description:
         "AI-powered article summary with key points, sentiment analysis, and entity extraction.",
       mimeType: "application/json",
@@ -259,7 +260,7 @@ export const PREMIUM_NEWS_RESOURCES: X402Response[] = [
       },
     ],
     resource: {
-      url: `${BASE_URL}/api/premium/ai/batch-summarize`,
+      url: `${baseUrl()}/api/premium/ai/batch-summarize`,
       description: "Batch summarize multiple articles efficiently. $0.001 per article.",
       mimeType: "application/json",
     },
@@ -340,7 +341,7 @@ export const PREMIUM_NEWS_RESOURCES: X402Response[] = [
       },
     ],
     resource: {
-      url: `${BASE_URL}/api/premium/alerts/configure`,
+      url: `${baseUrl()}/api/premium/alerts/configure`,
       description:
         "Configure breaking news alerts via Discord, Telegram, SMS, or webhooks with custom filters.",
       mimeType: "application/json",
@@ -411,7 +412,7 @@ export const PREMIUM_NEWS_RESOURCES: X402Response[] = [
       },
     ],
     resource: {
-      url: `${BASE_URL}/api/premium/news/historical`,
+      url: `${baseUrl()}/api/premium/news/historical`,
       description:
         "Search full historical news archive with advanced filters, Boolean operators, and sentiment analysis.",
       mimeType: "application/json",
@@ -480,7 +481,7 @@ export const PREMIUM_NEWS_RESOURCES: X402Response[] = [
       },
     ],
     resource: {
-      url: `${BASE_URL}/api/premium/news/export`,
+      url: `${baseUrl()}/api/premium/news/export`,
       description: "Export news data in CSV or JSON format for analysis and reporting.",
       mimeType: "application/json",
     },
@@ -536,7 +537,7 @@ export const PREMIUM_NEWS_RESOURCES: X402Response[] = [
       },
     ],
     resource: {
-      url: `${BASE_URL}/api/premium/feeds/create`,
+      url: `${baseUrl()}/api/premium/feeds/create`,
       description:
         "Create a custom news feed with your keywords and source preferences. Dedicated JSON/RSS/Atom endpoints.",
       mimeType: "application/json",
@@ -594,7 +595,7 @@ export const PREMIUM_NEWS_RESOURCES: X402Response[] = [
       },
     ],
     resource: {
-      url: `${BASE_URL}/api/premium/ai/impact`,
+      url: `${baseUrl()}/api/premium/ai/impact`,
       description:
         "AI analysis of news impact on crypto prices. Includes affected coins, magnitude, and risk factors.",
       mimeType: "application/json",
@@ -653,7 +654,7 @@ export function generateDiscoveryDocument(): X402DiscoveryDocument {
     description:
       "Premium crypto news features powered by x402 micropayments. Real-time firehose, AI summaries, breaking alerts, historical archive, and custom feeds.",
     version: "2.0.0",
-    homepage: "https://free-crypto-news.vercel.app",
+    homepage: baseUrl(),
     documentation: "https://github.com/nirholas/free-crypto-news",
     contact: "https://x.com/nichxbt",
     resources: PREMIUM_NEWS_RESOURCES,
