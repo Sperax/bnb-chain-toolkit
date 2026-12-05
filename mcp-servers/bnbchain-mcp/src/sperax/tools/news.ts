@@ -5,17 +5,17 @@
  * Aggregates real-time news from 7 major crypto news sources:
  * CoinDesk, The Block, Decrypt, CoinTelegraph, Bitcoin Magazine, Blockworks, The Defiant
  *
- * API: https://free-crypto-news.vercel.app
+ * API: CRYPTO_NEWS_API_URL (default https://cryptocurrency.cv)
  * Repository: https://github.com/speraxos/crypto-news
  */
 
+import { newsUpstreamError, resolveNewsApiBase } from '../../modules/news/api-base.js';
 import { z } from 'zod';
 
 // ============================================================================
 // Constants
 // ============================================================================
 
-const NEWS_API_BASE = 'https://free-crypto-news.vercel.app';
 
 const NEWS_SOURCES = [
   'coindesk',
@@ -72,7 +72,8 @@ interface SourceInfo {
 // ============================================================================
 
 async function fetchNews(endpoint: string): Promise<NewsResponse> {
-  const response = await fetch(`${NEWS_API_BASE}${endpoint}`, {
+  const base = resolveNewsApiBase();
+  const response = await fetch(`${base}${endpoint}`, {
     headers: {
       'Accept': 'application/json',
       'User-Agent': 'SperaxOS-MCP/1.0',
@@ -80,7 +81,7 @@ async function fetchNews(endpoint: string): Promise<NewsResponse> {
   });
 
   if (!response.ok) {
-    throw new Error(`News API error: ${response.status} ${response.statusText}`);
+    throw newsUpstreamError(response.status, response.statusText, base, endpoint);
   }
 
   return response.json();
@@ -342,49 +343,12 @@ export const newsTools = [
       'Get information about all available news sources including their names, categories, and current status.',
     inputSchema: z.object({}),
     handler: async () => {
-      try {
-        const response = await fetch(`${NEWS_API_BASE}/api/sources`, {
-          headers: {
-            'Accept': 'application/json',
-            'User-Agent': 'SperaxOS-MCP/1.0',
-          },
-        });
-
-        if (!response.ok) {
-          // Fallback to static data if API fails
-          return {
-            sources: Object.entries(SOURCE_INFO).map(([key, info]) => ({
-              key,
-              name: info.name,
-              category: info.category,
-              emoji: info.emoji,
-              status: 'active',
-            })),
-            totalSources: Object.keys(SOURCE_INFO).length,
-            apiBase: NEWS_API_BASE,
-          };
-        }
-
-        const data = await response.json();
-        return {
-          sources: data.sources,
-          totalSources: data.sources.length,
-          apiBase: NEWS_API_BASE,
-        };
-      } catch (error) {
-        // Fallback to static data
-        return {
-          sources: Object.entries(SOURCE_INFO).map(([key, info]) => ({
-            key,
-            name: info.name,
-            category: info.category,
-            emoji: info.emoji,
-            status: 'active',
-          })),
-          totalSources: Object.keys(SOURCE_INFO).length,
-          apiBase: NEWS_API_BASE,
-        };
-      }
+      const data = (await fetchNews('/api/sources')) as unknown as { sources: unknown[] };
+      return {
+        sources: data.sources,
+        totalSources: data.sources.length,
+        apiBase: resolveNewsApiBase(),
+      };
     },
   },
 

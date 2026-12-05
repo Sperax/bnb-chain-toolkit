@@ -4,13 +4,13 @@
  * @github github.com/Sperax
  * @license MIT
  */
+import { newsUpstreamError, resolveNewsApiBase } from "./api-base.js"
 import { type McpServer } from "@modelcontextprotocol/sdk/server/mcp.js"
 import { z } from "zod"
 
 import { mcpToolRes } from "@/utils/helper.js"
 
 // Free Crypto News API base URL
-const CRYPTO_NEWS_API_BASE = "https://free-crypto-news.vercel.app"
 
 // News article interface
 interface NewsArticle {
@@ -43,9 +43,10 @@ interface SourceInfo {
 
 // Fetch helper function
 async function fetchNews(endpoint: string): Promise<any> {
-  const response = await fetch(`${CRYPTO_NEWS_API_BASE}${endpoint}`)
+  const base = resolveNewsApiBase()
+  const response = await fetch(`${base}${endpoint}`)
   if (!response.ok) {
-    throw new Error(`Failed to fetch from ${endpoint}: ${response.statusText}`)
+    throw newsUpstreamError(response.status, response.statusText, base, endpoint)
   }
   return response.json()
 }
