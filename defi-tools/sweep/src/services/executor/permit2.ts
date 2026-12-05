@@ -1,3 +1,4 @@
+import { randomInt } from "node:crypto";
 import {
   type Address,
   type Hex,
@@ -165,7 +166,7 @@ export class Permit2Service {
   generateNonce(): bigint {
     // Use timestamp + random for uniqueness
     const timestamp = BigInt(Date.now());
-    const random = BigInt(Math.floor(Math.random() * 256));
+    const random = BigInt(randomInt(256));
     return (timestamp << 8n) | random;
   }
 
