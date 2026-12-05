@@ -25,7 +25,7 @@
     "winston": "^3.17.0",
     "zod": "^3.24.1",
     "bs58": "^6.0.0",
-    "uuid": "^11.0.4"
+    "uuid": "^11.1.1"
   },
   "devDependencies": {
     "@types/node": "^20.17.16",
@@ -34,7 +34,7 @@
     "@types/uuid": "^10.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3",
-    "vitest": "^2.1.8"
+    "vitest": "^4.1.12"
   },
   "author": "nich",
   "license": "Apache-2.0"
