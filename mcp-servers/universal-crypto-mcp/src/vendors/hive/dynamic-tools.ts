@@ -4,7 +4,6 @@
  * @github github.com/Sperax
  * @license Apache-2.0
  */
-import { zodToJsonSchema } from 'zod-to-json-schema';
 import { z } from 'zod';
 import { ToolRegistry, getAllToolsInCategory } from './toolRegistry';
 import { Tool } from '@modelcontextprotocol/sdk/types';
@@ -90,7 +89,7 @@ export function asTextContentResult(result: object): any {
 function zodToInputSchema(schema: z.ZodSchema) {
   return {
     type: 'object' as const,
-    ...(zodToJsonSchema(schema) as any),
+    ...(z.toJSONSchema(schema, { io: 'input' }) as any),
   };
 }
 

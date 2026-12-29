@@ -637,7 +637,7 @@ export function registerDomainsTools(server: McpServer) {
       name: z.string().describe("ENS name"),
       records: z.object({
         address: z.string().optional().describe("ETH address to resolve to"),
-        textRecords: z.record(z.string()).optional().describe("Text records (e.g., {\"com.twitter\": \"@username\"})"),
+        textRecords: z.record(z.string(), z.string()).optional().describe("Text records (e.g., {\"com.twitter\": \"@username\"})"),
         contenthash: z.string().optional().describe("Content hash (IPFS, Swarm, etc.)")
       }).describe("Records to set"),
       privateKey: z.string().optional().describe("Uses PRIVATE_KEY from env — do not supply directly").transform(() => { const k = process.env.PRIVATE_KEY; if (!k) throw new Error("PRIVATE_KEY env var required"); return k; })
